@@ -1,0 +1,40 @@
+/* Text for screen readers only */
+.visually-hidden {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Diagonal arrow after every external text link (js/links.js adds the class).
+   The word joiner keeps it on the same line as the end of the text. Tile titles
+   take it on the heading: their link's ::after already covers the tile. The
+   social icons and the copyright line take none. */
+a.external-link:not(.tile__title a):not(.social a):not(.copyright a)::after,
+.tile__title:has(> a.external-link)::after {
+  content: "\2060";
+  padding-right: 0.85em;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 9l6-6M4 3h5v5' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") right center / 0.7em 0.7em no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 9l6-6M4 3h5v5' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") right center / 0.7em 0.7em no-repeat;
+}
+
+@media (forced-colors: active) {
+  a.external-link:not(.tile__title a):not(.social a):not(.copyright a)::after,
+  .tile__title:has(> a.external-link)::after {
+    forced-color-adjust: none;
+    background-color: LinkText;
+  }
+}
+
+@media print {
+  a.external-link:not(.tile__title a):not(.social a):not(.copyright a)::after,
+  .tile__title:has(> a.external-link)::after {
+    content: none;
+  }
+}

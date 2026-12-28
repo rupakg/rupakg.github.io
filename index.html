@@ -7,7 +7,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta http-equiv="Cache-Control" content="public" />
 <!-- Enable responsiveness on mobile devices -->
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Hugo 0.48" />
 
     
@@ -31,6 +31,16 @@
 <meta property="og:url" content="https://rupakganguly.com/" />
 <meta property="og:updated_time" content="2026-12-24T17:44:08&#43;00:00"/>
 
+    <!-- Color scheme: apply the reader's choice before the page paints -->
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#14181b" media="(prefers-color-scheme: dark)">
+    <script>
+        try {
+            var theme = localStorage.getItem('theme');
+            if (theme === 'light' || theme === 'dark') document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+    </script>
     
 
 
@@ -38,24 +48,21 @@
 
 
 
+<link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=12ec8f7f">
+<link rel="stylesheet" href="/css/links.css?v=9e4264b0">
+<link rel="stylesheet" href="/css/print.css?v=ecb3d382" media="print">
 
-<link rel="stylesheet" href="/css/hyde-hyde.css">
-<link rel="stylesheet" href="/css/print.css" media="print">
-
-    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
-    <!--[if lt IE 9]>
-    <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
-    <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-    <![endif]-->
+    <script src="/js/links.js?v=63086015" defer></script>
+    <script src="/js/theme.js?v=04d766b6" defer></script>
     <!-- Icons -->
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
-    <meta name="msapplication-TileColor" content="#da532c">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="msapplication-TileColor" content="#47788d">
     <meta name="google-site-verification" content="t4B-VbWwIgx08UYUnRJPT-5OUp8bhO6ccpmBcco6olI" />    
     
 
@@ -63,16 +70,13 @@
 <link href="https://rupakganguly.com/index.xml" rel="feed" type="application/rss+xml" title="Rupak Ganguly" />
 
 
-    <script type='text/javascript' 
-    src='//platform-api.sharethis.com/js/sharethis.js#property=5b92d9d729b61c0011779d44&product=social-ab'
-    async='async'>
-</script>
 </head>
 
 
     <body class="theme-base-0d ">
+        <a class="skip-link" href="#main">Skip to main content</a>
         
-<div class="sidebar">
+<header class="sidebar">
   <div class="container ">
     
     <div class="sidebar-about">
@@ -92,971 +96,500 @@
 </div>
 
     
-    <div class="collapsible-menu">
-      <input type="checkbox" id="menuToggle">
-      <label for="menuToggle">Rupak Ganguly</label>
-      <div class="menu-content">
-        <div>
+    <div class="mobile-bar">
+      <a class="mobile-bar__name" href="https://rupakganguly.com/">Rupak Ganguly</a>
+      <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Dark mode" hidden>
+        <span class="theme-switch__track">
+          <span class="theme-switch__knob">
+            <span class="theme-switch__sun"><svg class="icon" width="1em" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M274.835 12.646l25.516 62.393c4.213 10.301 16.671 14.349 26.134 8.492l57.316-35.479c15.49-9.588 34.808 4.447 30.475 22.142l-16.03 65.475c-2.647 10.81 5.053 21.408 16.152 22.231l67.224 4.987c18.167 1.348 25.546 24.057 11.641 35.826L441.81 242.26c-8.495 7.19-8.495 20.289 0 27.479l51.454 43.548c13.906 11.769 6.527 34.478-11.641 35.826l-67.224 4.987c-11.099.823-18.799 11.421-16.152 22.231l16.03 65.475c4.332 17.695-14.986 31.73-30.475 22.142l-57.316-35.479c-9.463-5.858-21.922-1.81-26.134 8.492l-25.516 62.393c-6.896 16.862-30.774 16.862-37.67 0l-25.516-62.393c-4.213-10.301-16.671-14.349-26.134-8.492l-57.317 35.479c-15.49 9.588-34.808-4.447-30.475-22.142l16.03-65.475c2.647-10.81-5.053-21.408-16.152-22.231l-67.224-4.987c-18.167-1.348-25.546-24.057-11.641-35.826L70.19 269.74c8.495-7.19 8.495-20.289 0-27.479l-51.454-43.548c-13.906-11.769-6.527-34.478 11.641-35.826l67.224-4.987c11.099-.823 18.799-11.421 16.152-22.231l-16.03-65.475c-4.332-17.695 14.986-31.73 30.475-22.142l57.317 35.479c9.463 5.858 21.921 1.81 26.134-8.492l25.516-62.393c6.896-16.861 30.774-16.861 37.67 0zM392 256c0-74.991-61.01-136-136-136-74.991 0-136 61.009-136 136s61.009 136 136 136c74.99 0 136-61.009 136-136zm-32 0c0 57.346-46.654 104-104 104s-104-46.654-104-104 46.654-104 104-104 104 46.654 104 104z"/></svg>
+</span>
+            <span class="theme-switch__moon"><svg class="icon" width="1em" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M283.211 512c78.962 0 151.079-35.925 198.857-94.792 7.068-8.708-.639-21.43-11.562-19.35-124.203 23.654-238.262-71.576-238.262-196.954 0-72.222 38.662-138.635 101.498-174.394 9.686-5.512 7.25-20.197-3.756-22.23A258.156 258.156 0 0 0 283.211 0c-141.309 0-256 114.511-256 256 0 141.309 114.511 256 256 256z"/></svg>
+</span>
+          </span>
+        </span>
+      </button>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar-menu">Menu</button>
+    </div>
+    
+    <div id="sidebar-menu" class="menu-content">
+      <nav aria-label="Primary">
 	<ul class="sidebar-nav">
-		 
-		 
-			 
-				<li>
-					<a href="/posts/">
-						<span>Posts</span>
-					</a>
-				</li>
-			 
-		 
-			 
-				<li>
-					<a href="/glossary/">
-						<span>Glossaries</span>
-					</a>
-				</li>
-			 
-		 
-			 
-				<li>
-					<a href="/webinars/">
-						<span>Webinars</span>
-					</a>
-				</li>
-			 
-		 
-			 
-				<li>
-					<a href="/talks/">
-						<span>Talks</span>
-					</a>
-				</li>
-			 
-		 
-			 
-				<li>
-					<a href="/about/">
-						<span>About Me</span>
-					</a>
-				</li>
-			 
 		
-		</li>
+		
+			 
+			<li>
+				
+				<a href="/posts/">
+					<span>Posts</span>
+				</a>
+			</li>
+			
+		
+			 
+			<li>
+				
+				<a href="/glossary/">
+					<span>Glossaries</span>
+				</a>
+			</li>
+			
+		
+			 
+			<li>
+				
+				<a href="/webinars/">
+					<span>Webinars</span>
+				</a>
+			</li>
+			
+		
+			 
+			<li>
+				
+				<a href="/talks/">
+					<span>Talks</span>
+				</a>
+			</li>
+			
+		
+			 
+			<li>
+				
+				<a href="/about/">
+					<span>About Me</span>
+				</a>
+			</li>
+			
+		
 	</ul>
-</div>
+</nav>
 
-        <section class="social">
+      <section class="social">
+	<!-- Icons: Font Awesome Free, CC BY 4.0, https://fontawesome.com/license -->
 	
-	<a href="https://twitter.com/rupakg" rel="me"><i class="fab fa-twitter fa-lg" aria-hidden="true"></i></a>
-	
-	
-	
-	&nbsp;<a href="https://github.com/rupakg" rel="me"><i class="fab fa-github fa-lg" aria-hidden="true"></i></a>
-	
+	<a href="https://twitter.com/rupakg" rel="me" aria-label="Twitter"><svg class="icon icon--lg" width="1em" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M459.37 151.716c.325 4.548.325 9.097.325 13.645 0 138.72-105.583 298.558-298.558 298.558-59.452 0-114.68-17.219-161.137-47.106 8.447.974 16.568 1.299 25.34 1.299 49.055 0 94.213-16.568 130.274-44.832-46.132-.975-84.792-31.188-98.112-72.772 6.498.974 12.995 1.624 19.818 1.624 9.421 0 18.843-1.3 27.614-3.573-48.081-9.747-84.143-51.98-84.143-102.985v-1.299c13.969 7.797 30.214 12.67 47.431 13.319-28.264-18.843-46.781-51.005-46.781-87.391 0-19.492 5.197-37.36 14.294-52.954 51.655 63.675 129.3 105.258 216.365 109.807-1.624-7.797-2.599-15.918-2.599-24.04 0-57.828 46.782-104.934 104.934-104.934 30.213 0 57.502 12.67 76.67 33.137 23.715-4.548 46.456-13.32 66.599-25.34-7.798 24.366-24.366 44.833-46.132 57.827 21.117-2.273 41.584-8.122 60.426-16.243-14.292 20.791-32.161 39.308-52.628 54.253z"/></svg>
+
+</a>
 	
 	
 	
-	
-	&nbsp;<a href="https://linkedin.com/in/rupakg" rel="me"><i class="fab fa-linkedin fa-lg" aria-hidden="true"></i></a>
-	
-	
-	
-	&nbsp;<a href="https://medium.com/@rupakg" rel="me"><i class="fab fa-medium fa-lg" aria-hidden="true"></i></a>
+	&nbsp;<a href="https://github.com/rupakg" rel="me" aria-label="GitHub"><svg class="icon icon--lg" width="1em" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+
+</a>
 	
 	
 	
 	
 	
-	&nbsp;<a href="mailto:biz@rupakganguly.com" rel="me"><i class="fas fa-at fa-lg" aria-hidden="true"></i></a>
+	&nbsp;<a href="https://linkedin.com/in/rupakg" rel="me" aria-label="LinkedIn"><svg class="icon icon--lg" width="0.875em" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg>
+
+</a>
+	
+	
+	
+	&nbsp;<a href="https://medium.com/@rupakg" rel="me" aria-label="Medium"><svg class="icon icon--lg" width="0.875em" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M0 32v448h448V32H0zm372.2 106.1l-24 23c-2.1 1.6-3.1 4.2-2.7 6.7v169.3c-.4 2.6.6 5.2 2.7 6.7l23.5 23v5.1h-118V367l24.3-23.6c2.4-2.4 2.4-3.1 2.4-6.7V199.8l-67.6 171.6h-9.1L125 199.8v115c-.7 4.8 1 9.7 4.4 13.2l31.6 38.3v5.1H71.2v-5.1l31.6-38.3c3.4-3.5 4.9-8.4 4.1-13.2v-133c.4-3.7-1-7.3-3.8-9.8L75 138.1V133h87.3l67.4 148L289 133.1h83.2v5z"/></svg>
+
+</a>
+	
+	
+	
+	
+	
+	&nbsp;<a href="mailto:biz@rupakganguly.com" rel="me" aria-label="Email"><svg class="icon icon--lg" width="1em" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 8C118.941 8 8 118.919 8 256c0 137.059 110.919 248 248 248 48.154 0 95.342-14.14 135.408-40.223 12.005-7.815 14.625-24.288 5.552-35.372l-10.177-12.433c-7.671-9.371-21.179-11.667-31.373-5.129C325.92 429.757 291.314 440 256 440c-101.458 0-184-82.542-184-184S154.542 72 256 72c100.139 0 184 57.619 184 160 0 38.786-21.093 79.742-58.17 83.693-17.349-.454-16.91-12.857-13.476-30.024l23.433-121.11C394.653 149.75 383.308 136 368.225 136h-44.981a13.518 13.518 0 0 0-13.432 11.993l-.01.092c-14.697-17.901-40.448-21.775-59.971-21.775-74.58 0-137.831 62.234-137.831 151.46 0 65.303 36.785 105.87 96 105.87 26.984 0 57.369-15.637 74.991-38.333 9.522 34.104 40.613 34.103 70.71 34.103C462.609 379.41 504 307.798 504 232 504 95.653 394.023 8 256 8zm-21.68 304.43c-22.249 0-36.07-15.623-36.07-40.771 0-44.993 30.779-72.729 58.63-72.729 22.292 0 35.601 15.241 35.601 40.77 0 45.061-33.875 72.73-58.161 72.73z"/></svg>
+
+</a>
 	
 </section>
 
-      </div>
-    </div>
-    <div>
       
-      <p>
-  <iframe src="https://rupakganguly.substack.com/embed" width="100%" height="150" style="border:1px solid #6a9fb5; background:#6a9fb5;" frameborder="0" scrolling="no"></iframe>
+      <div class="sidebar-newsletter">
+        <p>
+  <iframe title="Subscribe to the weekly newsletter" src="https://rupakganguly.substack.com/embed" width="100%" height="150" style="border:1px solid #47788d; background:#47788d;" frameborder="0"></iframe>
 </p>
+      </div>
     </div>
     
     <div class="copyright">
   &copy; 2026 Rupak Ganguly.
   <a href="https://creativecommons.org/licenses/by-sa/4.0">Some Rights Reserved</a>.
-  Built with <a href="https://gohugo.io">Hugo</a> ❤️ <a href="https://github.com/htr3n/hyde-hyde">hyde-hyde</a>.
+  Built with <a href="https://gohugo.io">Hugo</a>.
   
 </div>
 
   </div>
-  <div>
+  <script>
+    
+    (function () {
+      var header = document.querySelector('.sidebar');
+      var button = header.querySelector('.menu-button');
+      function setOpen(open) {
+        button.setAttribute('aria-expanded', open);
+        header.classList.toggle('menu-open', open);
+      }
+      header.classList.add('has-menu-button');
+      button.addEventListener('click', function () {
+        setOpen(button.getAttribute('aria-expanded') !== 'true');
+      });
+      header.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && header.classList.contains('menu-open')) {
+          setOpen(false);
+          button.focus();
+        }
+      });
+    })();
+  </script>
+</header>
+
+        <main id="main" class="content container content--wide" tabindex="-1">
+            
+  
+  
+  
+  
+  
+  
+  
+  
+
+  
+  <div class="hero">
+    <h1 class="hero__title">Practical AI for developers &amp; enthusiasts</h1>
+    <p class="hero__intro">Step-by-step tutorials, working examples, honest comparisons and lessons from building with AI agents.</p>
+    <p class="hero__actions">
+      <a class="hero__button" href="https://rupakganguly.substack.com">Subscribe</a>
+      <a href="/posts/">Browse all posts <span aria-hidden="true">&rarr;</span></a>
+    </p>
   </div>
+  
+
+  
+    
+    <article class="tile tile--featured">
+      <p class="tile__label">
+        <span class="pill pill--featured">Featured</span>
+        
+
+  
+  <span class="pill">AI</span>
+  <span class="pill">Development</span>
+
+
+      </p>
+      <h2 class="tile__title">
+        <a href="/posts/i-havent-missed-a-week-in-2026-what-it-took-will-surprise-you/">I Haven&#39;t Missed a Week in 2026. What It Took Will Surprise You</a>
+        
+      </h2>
+      
+<p class="tile__text">51 weekly newsletter issues in 2026, zero skipped weeks. What actually kept the streak alive: flexibility, repetition through automation, and keeping judgment while automating the rest.</p>
+
+
+      <p class="tile__meta">
+        <time datetime="2026-12-24">Dec 24, 2026</time>
+        &middot; 5 min read
+      </p>
+    </article>
+    
+    <h2 class="visually-hidden">More posts</h2>
+  
+
+  <div class="tiles">
+    
+    <article class="tile">
+      <p class="tile__label">
+
+  
+  <span class="pill">AI</span>
+  <span class="pill">Development</span>
+
+</p>
+      <h3 class="tile__title">
+        <a href="/posts/playing-santa-gifts-unwrapped-free-gift-apps-one-a-day/">Playing Santa: Gifts Unwrapped - Free Gift Apps, One a Day</a>
+        
+      </h3>
+      
+<p class="tile__text">Playing Santa this holiday season: a free gift app, unwrapped each day, to share with friends, family, and fellow developers.</p>
+
+
+      <p class="tile__meta">
+        <time datetime="2026-12-18">Dec 18, 2026</time>
+        &middot; 5 min read
+      </p>
+    </article>
+    
+    <article class="tile">
+      <p class="tile__label">
+
+  
+  <span class="pill">AI</span>
+  <span class="pill">Development</span>
+
+</p>
+      <h3 class="tile__title">
+        <a href="/posts/what-gets-published-what-broke-and-how-to-build-this-for-your-own-workflow/">What Gets Published What Broke and How to Build This for Your Own Workflow</a>
+        
+      </h3>
+      
+<p class="tile__text">Part 4 of the AI newsletter automation series: what the pipeline publishes, what broke along the way, and how to build your own AI agent workflow.</p>
+
+
+      <p class="tile__meta">
+        <time datetime="2026-10-14">Oct 14, 2026</time>
+        &middot; 11 min read
+      </p>
+    </article>
+    
+    <article class="tile">
+      <p class="tile__label">
+
+  
+  <span class="pill">AI</span>
+  <span class="pill">Development</span>
+
+</p>
+      <h3 class="tile__title">
+        <a href="/posts/meet-the-team-four-ai-agents-one-pipeline/">Meet the Team: Four AI Agents, One Pipeline</a>
+        
+      </h3>
+      
+<p class="tile__text">Part 3 of the AI newsletter automation series: how four specialist agents — a researcher, writer, publisher, and hero image generator — each own a single job with strict boundaries, and why a human review step in the middle keeps the pipeline honest.</p>
+
+
+      <p class="tile__meta">
+        <time datetime="2026-09-09">Sep 9, 2026</time>
+        &middot; 9 min read
+      </p>
+    </article>
+    
+    <article class="tile">
+      <p class="tile__label">
+
+  
+  <span class="pill">AI</span>
+  <span class="pill">Development</span>
+
+</p>
+      <h3 class="tile__title">
+        <a href="/posts/one-command-to-run-it-all-how-the-ai-newsletter-skill-works/">One Command to Run It All: How the `/ai-newsletter` Skill Works</a>
+        
+      </h3>
+      
+<p class="tile__text">Part 2 of the newsletter automation series: how the /ai-newsletter Claude Code skill routes commands, checks for existing drafts, and uses plain-text markers to give you editorial control without writing any code.</p>
+
+
+      <p class="tile__meta">
+        <time datetime="2026-08-05">Aug 5, 2026</time>
+        &middot; 7 min read
+      </p>
+    </article>
+    
+    <article class="tile">
+      <p class="tile__label">
+
+  
+  <span class="pill">AI</span>
+  <span class="pill">Development</span>
+
+</p>
+      <h3 class="tile__title">
+        <a href="/posts/the-blueprint-writing-a-directive-that-acts-like-an-employee-manual/">The Blueprint: Writing a Directive That Acts Like an Employee Manual</a>
+        
+      </h3>
+      
+<p class="tile__text">Why &#39;just ask ChatGPT&#39; fails for repeating workflows, and how a Markdown directive — a permanent employee manual for your AI agents — turns a probabilistic model into a reliable, self-improving system. Part 2 of the AI newsletter automation series.</p>
+
+
+      <p class="tile__meta">
+        <time datetime="2026-07-29">Jul 29, 2026</time>
+        &middot; 10 min read
+      </p>
+    </article>
+    
+    <article class="tile">
+      <p class="tile__label">
+
+  
+  <span class="pill">AI</span>
+  <span class="pill">Development</span>
+
+</p>
+      <h3 class="tile__title">
+        <a href="/posts/i-stopped-writing-my-newsletter-an-ai-system-does-it-now/">I Stopped Writing My Newsletter. An AI System Does It Now.</a>
+        
+      </h3>
+      
+<p class="tile__text">I replaced a 3-4 hour weekly newsletter grind with an AI system I designed: a directive, four specialist agents, and a human review step that keeps me in the editorial seat. Here&#39;s the 3-layer architecture behind it.</p>
+
+
+      <p class="tile__meta">
+        <time datetime="2026-07-22">Jul 22, 2026</time>
+        &middot; 7 min read
+      </p>
+    </article>
+    
+    <article class="tile">
+      <p class="tile__label">
+
+  
+  <span class="pill">AI</span>
+  <span class="pill">Development</span>
+
+</p>
+      <h3 class="tile__title">
+        <a href="/posts/designing-backends-for-ai-agents-first-humans-second-the-architecture-nobody-taught-you/">Designing Backends for AI Agents First Humans Second - The Architecture Nobody Taught You</a>
+        
+      </h3>
+      
+<p class="tile__text">Most backend APIs were designed for developers — humans who read docs, ask questions, and adapt when something breaks. AI agents can&#39;t do any of that. This post walks through the real gaps: undocumented side effects that fool agents into firing live emails in test runs, request-count rate limiting that looks like a DDoS to a bursty agent workflow, and the surprising difference a capability registry makes when an agent needs to plan before it acts. Includes practical patterns like x-side-effects OpenAPI extensions, consumption-based metering, and the A2A protocol — and how Stripe, Twilio, and Google are already building with them.</p>
+
+
+      <p class="tile__meta">
+        <time datetime="2026-05-21">May 21, 2026</time>
+        &middot; 11 min read
+      </p>
+    </article>
+    
+    <article class="tile">
+      <p class="tile__label">
+
+  
+  <span class="pill">books</span>
+  
+
+</p>
+      <h3 class="tile__title">
+        <a href="/posts/how-i-read-38-books-in-2025-simple-habits-anyone-can-start-today/">How I Read 38 Books in 2025: Simple Habits Anyone Can Start Today</a>
+        
+      </h3>
+      
+<p class="tile__text">A personal reading journey through 38 books in 2025, countless lessons, and the simple joy of reading every single day.</p>
+
+
+      <p class="tile__meta">
+        <time datetime="2025-12-30">Dec 30, 2025</time>
+        &middot; 8 min read
+      </p>
+    </article>
+    
+    <article class="tile">
+      <p class="tile__label">
+
+  
+  <span class="pill">AI</span>
+  
+
+</p>
+      <h3 class="tile__title">
+        <a href="/posts/how-to-run-a-profitable-business-as-a-solo-founder-with-ai-as-your-cofounder/">How to Run a Profitable Business as a Solo Founder With AI as Your Co‑founder</a>
+        
+      </h3>
+      
+<p class="tile__text">A prescriptive guide into running a small medium business or a startup using AI as an aide to the business owner or solo founder. Why AI Isn&#39;t Just an Option Anymore—It&#39;s Your Co-Founder.</p>
+
+
+      <p class="tile__meta">
+        <time datetime="2025-12-24">Dec 24, 2025</time>
+        &middot; 13 min read
+      </p>
+    </article>
+    
+    <article class="tile">
+      <p class="tile__label">
+
+  
+  <span class="pill">AI</span>
+  <span class="pill">Development</span>
+
+</p>
+      <h3 class="tile__title">
+        <a href="/posts/comparing-agentic-commerce-protocol-vs-computer-use-and-browser-use/">Comparing Agentic Commerce Protocol vs Computer Use and Browser Use</a>
+        
+      </h3>
+      
+<p class="tile__text">The article contrasts traditional computer-use and browser-use automation with the Agentic Commerce Protocol (ACP), arguing that ACP is a purpose-built, programmatic foundation for agent-driven commerce.</p>
+
+
+      <p class="tile__meta">
+        <time datetime="2025-11-01">Nov 1, 2025</time>
+        &middot; 5 min read
+      </p>
+    </article>
+    
+    <article class="tile">
+      <p class="tile__label">
+
+  
+  <span class="pill">AI</span>
+  <span class="pill">Development</span>
+
+</p>
+      <h3 class="tile__title">
+        <a href="/posts/agentic-commerce-protocol-the-future-of-ai-powered-transactions/">Agentic Commerce Protocol (ACP): The Future of AI-Powered Transactions</a>
+        
+      </h3>
+      
+<p class="tile__text">Redefining shopping with AI Agents and instant checkout with Agentic Commerce Protocol (ACP)</p>
+
+
+      <p class="tile__meta">
+        <time datetime="2025-10-15">Oct 15, 2025</time>
+        &middot; 3 min read
+      </p>
+    </article>
+    
+    <article class="tile">
+      <p class="tile__label">
+
+  
+  <span class="pill">AI</span>
+  <span class="pill">Development</span>
+
+</p>
+      <h3 class="tile__title">
+        <a href="/posts/agent.ai-mcp-server-integration-with-claude-desktop-a-step-by-step-tutorial/">Agent.ai MCP Server Integration with Claude Desktop: A Step-by-Step Tutorial</a>
+        
+      </h3>
+      
+<p class="tile__text">A step-by-step tutorial to set up an Agent.ai MCP Server in Claude Desktop and explore the various possibilities MCP integration offers.</p>
+
+
+      <p class="tile__meta">
+        <time datetime="2025-03-14">Mar 14, 2025</time>
+        &middot; 8 min read
+      </p>
+    </article>
+    
+  </div>
+
+  
+
+<nav aria-label="Pagination">
+  <ul class="pagination">
+    
+    
+    <li><a href="/" aria-label="Page 1" aria-current="page">1</a></li>
+    
+    <li><a href="/page/2/" aria-label="Page 2">2</a></li>
+    
+    <li><a href="/page/3/" aria-label="Page 3">3</a></li>
+    
+    <li><a href="/page/4/" aria-label="Page 4">4</a></li>
+    
+    <li><a href="/page/2/" rel="next">Older <span aria-hidden="true">&raquo;</span></a></li>
+  </ul>
+</nav>
+
+
+
+        </main>
+        <footer class="page-footer">
+            <div class="copyright">
+  &copy; 2026 Rupak Ganguly.
+  <a href="https://creativecommons.org/licenses/by-sa/4.0">Some Rights Reserved</a>.
+  Built with <a href="https://gohugo.io">Hugo</a>.
+  
 </div>
 
-        <base target="_blank">
-        <div class="content container">
-            
-  <div class="post-list">
-    
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/i-havent-missed-a-week-in-2026-what-it-took-will-surprise-you/">I Haven&#39;t Missed a Week in 2026. What It Took Will Surprise You</a>
-          
-        </span>
-        <span class="item__date">
-          Dec 24, 2026
-        </span>
-        <p>I&rsquo;ve published 51 issues of my newsletter this year. The first one covered the week of January 2nd. The latest covered the week of December 18th. Number 52 is next on the calendar.</p>
-
-<p>Not one week skipped.</p>
-
-<p>I&rsquo;m not telling you this to brag. I&rsquo;m telling you because I&rsquo;ve started and abandoned more weekly projects than I&rsquo;d like to admit, and this is the first one that made it through a full calendar year. I wanted to figure out why.</p>
-
-<p></p>
-        
-        <div class="read-more-link">
-            <a href="/posts/i-havent-missed-a-week-in-2026-what-it-took-will-surprise-you/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/playing-santa-gifts-unwrapped-free-gift-apps-one-a-day/">Playing Santa: Gifts Unwrapped - Free Gift Apps, One a Day</a>
-          
-        </span>
-        <span class="item__date">
-          Dec 18, 2026
-        </span>
-        <p><strong>Sixteen small gifts, one box a day, all free.</strong> Here is what&rsquo;s inside, how I&rsquo;m making them, and where to open &amp; get them.</p>
-
-<p></p>
-        
-        <div class="read-more-link">
-            <a href="/posts/playing-santa-gifts-unwrapped-free-gift-apps-one-a-day/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/what-gets-published-what-broke-and-how-to-build-this-for-your-own-workflow/">What Gets Published What Broke and How to Build This for Your Own Workflow</a>
-          
-        </span>
-        <span class="item__date">
-          Oct 14, 2026
-        </span>
-        <p>I want to be clear about something before we get into the wins.</p>
-
-<p>This system did not work the way I expected when I first built it. Several things broke in ways that were embarrassing and time-consuming to debug. At least one broke in production: meaning I published something that should have been caught. I&rsquo;m going to walk through all of it, because the honest account of what broke and how I fixed it is more useful than a polished tour of what works.</p>
-
-<p></p>
-        
-        <div class="read-more-link">
-            <a href="/posts/what-gets-published-what-broke-and-how-to-build-this-for-your-own-workflow/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/meet-the-team-four-ai-agents-one-pipeline/">Meet the Team: Four AI Agents, One Pipeline</a>
-          
-        </span>
-        <span class="item__date">
-          Sep 9, 2026
-        </span>
-        <p>The directive defines the rules. The skill activates the pipeline. But the actual work — scanning the web, writing the newsletter, publishing it, generating the cover image — gets done by four specialist agents. Each one has a single job, a specific set of tools, and explicit limits on what it&rsquo;s not allowed to touch.</p>
-
-<p>That last part is the design insight that took me the longest to internalize. Giving an agent broad capabilities feels like giving it more power. In practice, it&rsquo;s the opposite. An agent that does everything also fails at everything, because errors in one stage contaminate every stage that follows. The specialist model forces you to think carefully about what each step in the pipeline actually needs. And when something breaks, you know exactly where.</p>
-
-<p></p>
-        
-        <div class="read-more-link">
-            <a href="/posts/meet-the-team-four-ai-agents-one-pipeline/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/one-command-to-run-it-all-how-the-ai-newsletter-skill-works/">One Command to Run It All: How the `/ai-newsletter` Skill Works</a>
-          
-        </span>
-        <span class="item__date">
-          Aug 5, 2026
-        </span>
-        <p>The directive tells the system what to do. But a directive sitting in a file doesn&rsquo;t run anything. You need something that activates it. Something you can type once and walk away from.</p>
-
-<p>That&rsquo;s what a skill is.</p>
-
-<p>In Claude Code, a skill is a Markdown file that lives in <code>.claude/skills/</code>. It defines commands, routes work to agents, and holds the workflow logic. When you type <code>/ai-newsletter</code>, Claude reads that file, figures out what you want, and starts making decisions. You don&rsquo;t touch any code. You don&rsquo;t configure any pipeline. You just type the command.</p>
-
-<p>The difference between a prompt and a skill is the difference between a one-shot request and a repeatable, stateful workflow manager. A prompt is &ldquo;write me a newsletter.&rdquo; A skill is a system that knows where to look for existing work, what to do based on what it finds, and how to route the right task to the right agent depending on context.</p>
-
-<p></p>
-        
-        <div class="read-more-link">
-            <a href="/posts/one-command-to-run-it-all-how-the-ai-newsletter-skill-works/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/the-blueprint-writing-a-directive-that-acts-like-an-employee-manual/">The Blueprint: Writing a Directive That Acts Like an Employee Manual</a>
-          
-        </span>
-        <span class="item__date">
-          Jul 29, 2026
-        </span>
-        <p>Six months ago, I tried the obvious thing: I pasted my newsletter template into ChatGPT and asked it to research and write the week&rsquo;s edition.</p>
-
-<p>It gave me something that looked like a newsletter. Professional formatting. Five sections. Even a few bullet points with numbers in them. But it was wrong in ways that were subtle and maddening. It included stories from two weeks ago. It repeated an item I&rsquo;d covered in the previous edition. The summary and the bullets said the same thing in different words. The tone was off. It didn&rsquo;t sound like me.</p>
-
-<p>I fixed it manually. And the next week, I did the same thing again. And the week after that.</p>
-
-<p>The problem wasn&rsquo;t the model. The problem was that I was treating a repeating process like a one-time prompt.</p>
-
-<p></p>
-        
-        <div class="read-more-link">
-            <a href="/posts/the-blueprint-writing-a-directive-that-acts-like-an-employee-manual/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/i-stopped-writing-my-newsletter-an-ai-system-does-it-now/">I Stopped Writing My Newsletter. An AI System Does It Now.</a>
-          
-        </span>
-        <span class="item__date">
-          Jul 22, 2026
-        </span>
-        <p>Last Thursday I opened my laptop at 7am, and I saw that my scheduled AI newsletter workflow in Claude was completed while I was still in bed. It ran the <code>/ai-newsletter</code> research and write steps, and the draft was waiting for me. I edited it, cut two items, added one I&rsquo;d spotted on my own, and typed <code>/ai-newsletter publish all</code>. The newsletter went to Notion, queued as a draft on Substack, generated a hero image, and created social posts for X, Facebook and LinkedIn. The whole thing, including my review time, took about 15 minutes.</p>
-
-<p>Six months ago, that same workflow took me three to four hours. Every single week.</p>
-
-<p></p>
-        
-        <div class="read-more-link">
-            <a href="/posts/i-stopped-writing-my-newsletter-an-ai-system-does-it-now/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/designing-backends-for-ai-agents-first-humans-second-the-architecture-nobody-taught-you/">Designing Backends for AI Agents First Humans Second - The Architecture Nobody Taught You</a>
-          
-        </span>
-        <span class="item__date">
-          May 21, 2026
-        </span>
-        <p>I had a bad dream&hellip; a disturbing one&hellip;</p>
-
-<p>I plugged an AI agent into a production internal API. The API had been running in production for many years. Solid REST design, reasonable error handling, decent OpenAPI coverage. By every measure we used when we built it, it was a good API.</p>
-
-<p><strong>The agent broke it in about four minutes.</strong></p>
-
-<p></p>
-        
-        <div class="read-more-link">
-            <a href="/posts/designing-backends-for-ai-agents-first-humans-second-the-architecture-nobody-taught-you/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/how-i-read-38-books-in-2025-simple-habits-anyone-can-start-today/">How I Read 38 Books in 2025: Simple Habits Anyone Can Start Today</a>
-          
-        </span>
-        <span class="item__date">
-          Dec 30, 2025
-        </span>
-        <p>You know that feeling when you finish a book and you just sit there for a moment, letting it all sink in? That happened to me 38 times this year. Thirty-eight books. Thirty-eight different worlds. Thirty-eight opportunities to learn something new, to be challenged, to grow.</p>
-
-<p>I set out to read 36 books in 2025 and surprised myself by reading 38. But here&rsquo;s what I&rsquo;ve learned over the years: it&rsquo;s not really about the number. It&rsquo;s about showing up, every single day, with a book in hand and curiosity in your heart.
-</p>
-        
-        <div class="read-more-link">
-            <a href="/posts/how-i-read-38-books-in-2025-simple-habits-anyone-can-start-today/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/how-to-run-a-profitable-business-as-a-solo-founder-with-ai-as-your-cofounder/">How to Run a Profitable Business as a Solo Founder With AI as Your Co‑founder</a>
-          
-        </span>
-        <span class="item__date">
-          Dec 24, 2025
-        </span>
-        <p>I&rsquo;ll be honest with you: when I first heard about founders running entire businesses with AI, I was skeptical. How could software replace the human touch that makes a business thrive? But here&rsquo;s what I&rsquo;ve learned—AI isn&rsquo;t about replacing humanity. It&rsquo;s about amplifying and complementing what one person can accomplish.</p>
-
-<p>For small and medium business founders like us, AI represents something revolutionary: the ability to compete with companies ten times our size without hiring a massive team. We&rsquo;re living in an era where a non-technical founder can orchestrate an entire business operation from their laptop, with AI handling everything from customer inquiries to product development. This isn&rsquo;t science fiction—it&rsquo;s happening right now, and founders who embrace this shift early will have an enormous competitive advantage.</p>
-
-<p>The beauty of AI-powered business operations lies in its accessibility. You don&rsquo;t need a computer science degree or a hefty budget. What you need is curiosity, willingness to experiment, and the right toolkit. Let me walk you through how different departments can be transformed by AI, and how I see this working in practice.</p>
-
-<p>But, what happens to the human factor? The conscience, the emotional intelligence, the critical decision making, the final call…
-</p>
-        
-        <div class="read-more-link">
-            <a href="/posts/how-to-run-a-profitable-business-as-a-solo-founder-with-ai-as-your-cofounder/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/comparing-agentic-commerce-protocol-vs-computer-use-and-browser-use/">Comparing Agentic Commerce Protocol vs Computer Use and Browser Use</a>
-          
-        </span>
-        <span class="item__date">
-          Nov 1, 2025
-        </span>
-        <p>The Agentic Commerce Protocol (ACP) represents a major shift from conventional computer-use and browser-use in shopping and online transactions. ACP creates a universal language for AI agents, merchants, and payment providers to interact programmatically, fundamentally improving reliability, security, and scalability in e-commerce compared to older methods.</p>
-
-<p>The article contrasts traditional computer-use and browser-use automation with the Agentic Commerce Protocol (ACP), arguing that ACP is a purpose-built, programmatic foundation for agent-driven commerce.
-</p>
-        
-        <div class="read-more-link">
-            <a href="/posts/comparing-agentic-commerce-protocol-vs-computer-use-and-browser-use/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/agentic-commerce-protocol-the-future-of-ai-powered-transactions/">Agentic Commerce Protocol (ACP): The Future of AI-Powered Transactions</a>
-          
-        </span>
-        <span class="item__date">
-          Oct 15, 2025
-        </span>
-        <p>The <strong>Agentic Commerce Protocol (ACP)</strong> is shaking up how we interact with online stores. Instead of clicking through web pages, imagine instructing an AI agent—like ChatGPT—to shop for you, handling everything from product discovery to checkout, all within a single conversation.</p>
-
-<p>ACP is an open standard that enables secure, seamless transactions between buyers (and their AI agents) and businesses, ensuring each party stays in control and informed throughout the process. It can let an AI agent discover products, validate availability, collect consent, and complete checkout using a retailer’s systems. The retailer is still in charge of the actual transaction details like availability, tax, fulfillment and delivery but the assistants help with the conversation and capturing the customer&rsquo;s intent.
-</p>
-        
-        <div class="read-more-link">
-            <a href="/posts/agentic-commerce-protocol-the-future-of-ai-powered-transactions/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/agent.ai-mcp-server-integration-with-claude-desktop-a-step-by-step-tutorial/">Agent.ai MCP Server Integration with Claude Desktop: A Step-by-Step Tutorial</a>
-          
-        </span>
-        <span class="item__date">
-          Mar 14, 2025
-        </span>
-        <p>In this article, we will set up an Agent.ai MCP Server in Claude Desktop and explore the various possibilities MCP integration offers.</p>
-
-<p>The Model Context Protocol (MCP) significantly advances how Large Language Models (LLMs) interact with external tools and services. At its core, MCP is a standardized communication protocol that enables AI models to seamlessly integrate with various tools, expanding their capabilities beyond basic text generation.</p>
-
-<p>MCP works by establishing a structured framework for tools to register their capabilities with LLMs and for LLMs to understand and utilize these tools effectively. When an LLM like Claude encounters a query that could benefit from external tools, it can identify the appropriate MCP-compatible tool, request permission to use it, and incorporate the retrieved information into its response. This creates a more dynamic and capable AI system that can access real-time data, perform complex calculations, or interact with external services.
-</p>
-        
-        <div class="read-more-link">
-            <a href="/posts/agent.ai-mcp-server-integration-with-claude-desktop-a-step-by-step-tutorial/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/building-a-habit-tracker-app-with-lovable-ai-a-step-by-step-tutorial/">Building a Habit Tracker App With Lovable AI: A Step-by-Step Tutorial</a>
-          
-        </span>
-        <span class="item__date">
-          Feb 14, 2025
-        </span>
-        <p>In this article, we&rsquo;ll explore the development of a modern habit-tracking application built with Node.js. Using <strong>Lovable</strong>, a powerful <strong>AI code assistant</strong> platform, we&rsquo;ll create a feature-rich application that combines intuitive design with practical functionality.</p>
-
-<p>The application showcases essential features like customizable activity scheduling, streak tracking, and a visual calendar interface. We&rsquo;ll walk through the development process, from initial setup to implementing advanced features, while addressing various technical challenges and improvements along the way. We will explore the technical aspects of building an application with Lovable AI coding assistant and provide valuable insights into the development process and the final product.</p>
-
-<p>Through this journey, we&rsquo;ll see how we used Lovable AI to combine thoughtful design, user-friendly features, and robust technical implementation to create a modern habit-tracking app.
-</p>
-        
-        <div class="read-more-link">
-            <a href="/posts/building-a-habit-tracker-app-with-lovable-ai-a-step-by-step-tutorial/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/exploring-v0-ai-powered-code-assistant-building-a-flashcard-app/">Exploring V0 AI-Powered Code Assistant: Building a Flashcard App</a>
-          
-        </span>
-        <span class="item__date">
-          Feb 5, 2025
-        </span>
-        <p>This article documents my experience exploring V0 AI, a powerful AI-powered code assistant &amp; web development tool. V0 offers a seamless development experience, allowing me to create a flashcard application from scratch using Next.js, styled with Tailwind CSS.</p>
-
-<p>Through this journey, I tested various features including basic app creation, project file management, import/export functionality, and UI enhancements. The documentation covers both the successes and challenges encountered while building with V0, providing insights into its capabilities, limitations, and overall development experience.
-</p>
-        
-        <div class="read-more-link">
-            <a href="/posts/exploring-v0-ai-powered-code-assistant-building-a-flashcard-app/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/exploring-ai-assistants-building-a-rails-app-with-cline-and-deepseek-model/">Exploring AI Assistants: Building a Rails app With Cline AI and Deepseek Model</a>
-          
-        </span>
-        <span class="item__date">
-          Jan 31, 2025
-        </span>
-        <p>In this detailed walkthrough, we&rsquo;ll explore how to build a Ruby on Rails application from scratch using Cline AI powered by the Deepseek model. We&rsquo;ll examine Cline&rsquo;s capabilities in planning, reasoning, and code generation while setting up a Rails app with authentication using Devise.</p>
-
-<p>The article provides a hands-on exploration of using Cline in:</p>
-
-<ul>
-<li>Creating a new Rails application with specific configurations</li>
-<li>Setting up authentication using Devise</li>
-<li>Working with Cline&rsquo;s Plan and Act modes</li>
-<li>Understanding Cline&rsquo;s interface and cost structure</li>
-<li>Analyzing the strengths and limitations of the Deepseek model</li>
-</ul>
-
-<p>Throughout this journey, we&rsquo;ll see how Cline handles various tasks, from basic setup to error resolution, while keeping track of costs and providing transparent feedback about its operations. Whether you&rsquo;re new to Rails or an experienced developer, this exploration offers valuable insights into how AI can assist in web application development.
-</p>
-        
-        <div class="read-more-link">
-            <a href="/posts/exploring-ai-assistants-building-a-rails-app-with-cline-and-deepseek-model/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/reflections-for-the-year-2024/">Reflections for the Year 2024</a>
-          
-        </span>
-        <span class="item__date">
-          Jan 4, 2025
-        </span>
-        <p>I have always taken the time to analyze my thoughts and reflect on the past year. Since last year, I  started writing about my reflections on the past year.</p>
-
-<p>Taking time to assess my yearly objectives, measure my progress, and analyze my time management has become a valuable practice. This exercise consistently brings a fresh perspective for the upcoming year. There&rsquo;s an inherent thrill in both maintaining ongoing projects and embarking on new ventures - it creates anticipation for what&rsquo;s ahead. The process of documenting these thoughts reveals areas needing adjustment and helps identify necessary changes in direction. Moreover, it provides an opportunity to celebrate successes, pinpoint areas for growth, and acknowledge the many blessings for which I&rsquo;m appreciative.
-</p>
-        
-        <div class="read-more-link">
-            <a href="/posts/reflections-for-the-year-2024/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/2024-reading-challenge-building-a-daily-reading-habit-one-book-at-a-time/">2024 Reading Challenge: Building a Daily Reading Habit One Book at a Time</a>
-          
-        </span>
-        <span class="item__date">
-          Dec 31, 2024
-        </span>
-        <p>I failed my reading challenge in 2024. I read 32 of 48 books. I <a href="https://rupakganguly.com/posts/challenge-yourself-into-a-reading-habit/">read 56 books in 2023 and challenged myself</a>, and 25 books in 2022. I think I have found my sweet spot: 36 books a year, which is three books a month. I like a challenge, so I always have a stretch goal. I hope to surprise myself!</p>
-
-<p>But, I feel it is not about the number of books you read. It’s about the discipline and the routine to find time, to read, everyday. Even if it is 10 mins a day.</p>
-
-<p>If you are thinking of forming a good habit in 2025, start reading. I wrote about my mindset, strategies, challenges, apps, and tools on <a href="https://rupakganguly.com/posts/how-to-read-24-or-more-books-in-a-year/">How to Read 24 or More Books in a Year</a>. Create a reading list, set a reading challenge, read every day, and track your progress. You will thank yourself later.</p>
-
-<p><a href="https://www.goodreads.com/friend/i?feature=friend-invite-url&amp;invite_token=MDU1YzMxYzktMjViYy00MTNjLTlkYjYtOGE0MDY0OTZhNzlk">Be friends with me on Goodreads</a>; we can share our reading lists and be each others’ accountability partners.
-</p>
-        
-        <div class="read-more-link">
-            <a href="/posts/2024-reading-challenge-building-a-daily-reading-habit-one-book-at-a-time/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/practical-guide-to-ai-assisted-development-enhancing-a-web-app-with-cursor-ai/">Practical Guide to AI Assisted Development: Enhancing a Web App With Cursor AI</a>
-          
-        </span>
-        <span class="item__date">
-          Dec 17, 2024
-        </span>
-        <p>AI-powered development tools are revolutionizing how developers write and maintain code. In this hands-on tutorial, we&rsquo;ll explore how to use Cursor AI Assistant to enhance a simple Todo list application with new features and improvements. Whether you&rsquo;re new to AI coding assistants or looking to level up your development workflow, this guide will show you practical examples of using Cursor AI for iterative development, debugging, and feature implementation.</p>
-
-<p>We&rsquo;ll take an existing Todo list application and walk through adding new functionality like filtering, improving the UI layout, implementing a color theme, and fixing runtime errors - all with the help of Cursor AI. You&rsquo;ll learn how to effectively prompt Cursor AI, review suggested changes, and validate the results. By the end, you&rsquo;ll have a good understanding of how AI assistants like Cursor AI can accelerate your development process while maintaining code quality.
-</p>
-        
-        <div class="read-more-link">
-            <a href="/posts/practical-guide-to-ai-assisted-development-enhancing-a-web-app-with-cursor-ai/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/the-comprehensive-guide-to-leveraging-ai-tools-from-chatbots-to-code-assistants/">The Comprehensive Guide to Leveraging AI Tools: From Chatbots to Code Assistants</a>
-          
-        </span>
-        <span class="item__date">
-          Dec 12, 2024
-        </span>
-        <p>AI has been the hype since Chat-GPT commoditized the use of its AI chatbot. Soon after, many AI chatbots followed suit, including Microsoft Copilot, Google Gemini, Anthropic Claude, etc. Many new applications and startups using these AI APIs sprung up as well.</p>
-
-<p>There are a lot of terminologies in play, and it gets confusing very fast. My goal has always been to make complex things easy to understand and break them into small digestible chunks that can be then delved into individually.</p>
-
-<p>The article&rsquo;s core focus is on making AI accessible and practical for everyone, breaking down complex concepts, and emphasizing that AI is not just another tech hype but a revolutionary technology that everyone should understand. I also list some of the AI tools that I have been playing with that will give you an idea of the leverage you can get with using these tools.</p>
-
-<p>AI is a huge revolution, and it should not be limited to the technical folks but should be understood and leveraged by everyone.
-</p>
-        
-        <div class="read-more-link">
-            <a href="/posts/the-comprehensive-guide-to-leveraging-ai-tools-from-chatbots-to-code-assistants/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/exploring-ai-assisted-development-building-a-feature-rich-web-app-with-bolt/">Exploring AI Assisted Development: Building a Feature Rich Web App With Bolt.new</a>
-          
-        </span>
-        <span class="item__date">
-          Dec 10, 2024
-        </span>
-        <p>In the rapidly evolving landscape of software development, AI-powered coding assistants are emerging as powerful tools for accelerating application development. This article explores the capabilities of Bolt.new, an AI coding assistant by StackBlitz, through the practical exercise of building a dynamic Todo List application using Next.js and nothing else but prompts.</p>
-
-<p>The demonstration showcases how Bolt.new can not only generate a basic application from scratch but also iteratively add complex features through simple prompts. We&rsquo;ll examine the assistant&rsquo;s ability to handle various development tasks, from implementing UI components to managing data structures, while also highlighting both its strengths and limitations.</p>
-
-<p>Throughout this hands-on exploration, we&rsquo;ll see how Bolt.new handles different challenges, including error resolution and code refactoring, providing valuable insights into the current state of AI-assisted development and its practical applications in real-world scenarios.
-</p>
-        
-        <div class="read-more-link">
-            <a href="/posts/exploring-ai-assisted-development-building-a-feature-rich-web-app-with-bolt/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/master-ai-the-ultimate-learning-plan-for-beginners-2024-guide/">Master AI: The Ultimate Learning Plan for Beginners (2024 Guide)</a>
-          
-        </span>
-        <span class="item__date">
-          Dec 5, 2024
-        </span>
-        <p>It is overwhelming to start anything, but getting started in a large and diverse space like AI has been challenging for many. The AI technology space is advancing at an accelerated speed, so the time to get started is now. This article is a set of recommendations, suggestions, and ideas for an AI learning plan for beginners. I hope you find this article useful if you have been wondering when and how to start.</p>
-
-<p>The article&rsquo;s core focus is on providing a structured learning path for AI beginners, covering everything from programming fundamentals to advanced AI technologies.
-</p>
-        
-        <div class="read-more-link">
-            <a href="/posts/master-ai-the-ultimate-learning-plan-for-beginners-2024-guide/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/building-a-web-app-using-ai-without-the-prompt-engineering-headaches/">Building a web app using AI without the prompt engineering headaches</a>
-          
-        </span>
-        <span class="item__date">
-          Nov 16, 2024
-        </span>
-        <p>With the advent of AI chatbots, many have been using it to write code and develop apps. But, in reality (at least in my experience), it has been a huge disappointment. The technology is great but works well in the hands of people who know how to use it. A lot has been talked about ‘prompt engineering’ which is at the core of making these AI chatbots respond in a more productive way.</p>
-
-<p>I have tried creating apps using these AI chatbots but it is a pain. It is a nerve wreaking back and forth prompt writing in chat, and copy/paste in the code base. And, the code never works as expected. It is tough to progressively build on your app using the chatbots because the chatbots are unaware of your full code base.</p>
-
-<p></p>
-        
-        <div class="read-more-link">
-            <a href="/posts/building-a-web-app-using-ai-without-the-prompt-engineering-headaches/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/comparing-chatgpt-gemini-copilot-and-claude-ai-chatbots/">Comparing Chat GPT, Gemini, Copilot and Claude AI Chatbots</a>
-          
-        </span>
-        <span class="item__date">
-          Mar 10, 2024
-        </span>
-        <p>As I dove into AI head first, I learned a lot. In discussions around AI with several people, I realized that an article rounding up and comparing the major AI chat bots in the ecosystem will help a lot of people, not only understand AI chat bots but encourage them to use these, based on their use cases.</p>
-
-<p>Starting with an introduction, I cover an overview of the AI chat bots, discuss the comparison criteria &amp; their impacts, do a detailed comparison, touch upon their image generation capabilities, illustrate some use cases &amp; best-case scenarios and finally finish off with a section on future developments of the AI chat bots.</p>
-
-<p></p>
-        
-        <div class="read-more-link">
-            <a href="/posts/comparing-chatgpt-gemini-copilot-and-claude-ai-chatbots/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/reflections-for-the-year-2023/">Reflections for the Year 2023</a>
-          
-        </span>
-        <span class="item__date">
-          Dec 29, 2023
-        </span>
-        <p>I have been reflecting on my past year for a few years now, but I did not publish them. This year I wanted to start the trend. Reflecting on my goals for the year, evaluating how I did, and rethinking how I spent my time. It has always provided me with clarity for the next year. Continuing what I started and starting something new has always been exciting for me, something to look forward to. Writing down the reflections, helps me see the gaps and the course corrections I need to make. It also helps me reflect on what went well, and what to improve on, and for all the things I am thankful &amp; grateful for.
-</p>
-        
-        <div class="read-more-link">
-            <a href="/posts/reflections-for-the-year-2023/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/challenge-yourself-into-a-reading-habit/">Challenge Yourself Into a Reading Habit</a>
-          
-        </span>
-        <span class="item__date">
-          Dec 22, 2023
-        </span>
-        <p>One of my goals every year has been to read at least two books a month, but in 2023 I challenged myself to read 3 books a month. I surprised myself, and I surpassed my expectations by reading 56 books in 2023 with an average of 4.5 books per month.</p>
-
-<p>In 2022, I wrote about <a href="/posts/how-to-read-24-or-more-books-in-a-year/">how to read 24 or more books in a year</a>. I touched upon tools, apps, and ideas to keep me motivated and read more books. I talked about reading consistently throughout the year, and I found that most of us want to read, but we lack the motivation, discipline, structure, and cadence to keep reading.</p>
-
-<p><em>What would it take you to go from reading zero to one book per month? Or read one more book per month?</em></p>
-
-<p>In this article, I add to my process for overcoming some hurdles to keep reading throughout the year. I hope this helps you achieve your reading goals for the upcoming year.
-</p>
-        
-        <div class="read-more-link">
-            <a href="/posts/challenge-yourself-into-a-reading-habit/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/how-to-programmatically-manage-website-content-using-strapi-cms/">How to Programmatically Manage Website Content Using Strapi CMS</a>
-          
-        </span>
-        <span class="item__date">
-          Feb 26, 2023
-        </span>
-        <p>In this Part 2 article, we will build upon the Strapi app we built in the Part 1 article <a href="/posts/how-to-create-a-strapi-cms-app-to-manage-content/">How to create a Strapi CMS app to manage content</a>. But, instead of using the Strapi Dashboard Admin UI to manage content, we will take a deep dive into exploring how we can programmatically create content types, manage content, and consume the content via the Strapi CLI and APIs. We will also look at the anatomy of the Strapi app that is created and explore some of the functionalities that it provides out-of-the-box.
-</p>
-        
-        <div class="read-more-link">
-            <a href="/posts/how-to-programmatically-manage-website-content-using-strapi-cms/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/how-to-create-a-strapi-cms-app-to-manage-content/">How to create a Strapi CMS app to manage content</a>
-          
-        </span>
-        <span class="item__date">
-          Feb 19, 2023
-        </span>
-        <p>In this article, we will create a Strapi-powered app, to manage content using the Strapi CMS. To manage the content, we will use the Strapi Dashboard Admin UI to create the content types, create content data, set roles and permissions, and then expose the content via automatically generated APIs. Finally, we will access the APIs to retrieve the content data.
-</p>
-        
-        <div class="read-more-link">
-            <a href="/posts/how-to-create-a-strapi-cms-app-to-manage-content/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/how-to-read-24-or-more-books-in-a-year/">How to Read 24 or More Books in a Year</a>
-          
-        </span>
-        <span class="item__date">
-          Dec 31, 2022
-        </span>
-        <p>One of my goals every year has been to read at least two books a month. I have accomplished the goal by reading 25 books in 2022, and in the past years. While talking to several of my friends about reading consistently throughout the year, I found out that most of us want to read, but we lack the motivation, discipline, structure, and cadence to keep reading.</p>
-
-<p>In this article, I describe my process for overcoming some of the hurdles to keep reading throughout the year. I touch upon tools, apps, and ideas to keep us motivated and read more books. Hope this helps you achieve your reading goals for the upcoming year. Happy reading!
-</p>
-        
-        <div class="read-more-link">
-            <a href="/posts/how-to-read-24-or-more-books-in-a-year/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/how-to-better-yourself-during-this-covid-19-lockdown/">How to Better Yourself During This Covid-19 Lockdown</a>
-          
-        </span>
-        <span class="item__date">
-          May 2, 2020
-        </span>
-        <p>We are in a terrible crisis, and it has been very stressful for everyone. Some of us are on the front lines, some of us losing our jobs, some of us are in small businesses affected by the shutdown, and some of us are forced to work from home. Kids are missing school and adapting to online learning, missing out on proms and graduations, are missing going out and playing with their friends. Some of us are juggling work from home while taking care of our children. And to top it all, fear of catching the virus and being in a precarious health situation. Chaos - to simply put it. But we as humans have survived adversities in the past and we will get over this as well. There is light at the end of the tunnel.</p>
-
-<p>So what can we do with the situation we are in? How can we turn this adversity in our favor and make it a positive thing? How can we utilize the time we got and turn it into something productive and prepare for the future?
-</p>
-        
-        <div class="read-more-link">
-            <a href="/posts/how-to-better-yourself-during-this-covid-19-lockdown/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/dockercon-2019-oss-serverless/">DockerCon 2019: Opensource Summit Serverless</a>
-          
-        </span>
-        <span class="item__date">
-          May 6, 2019
-        </span>
-        <p>I had the opportunity to present and host the Opensource Summit Serverless session along with panelists Burton Rheutan &amp; Pav Jimanov representing OpenFaaS and Yaron Haviv representing Nuclio, at DockerCon 2019. Humbled to be part of the show.
-</p>
-        
-        <div class="read-more-link">
-            <a href="/posts/dockercon-2019-oss-serverless/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/excited-to-join-docker/">Excited to Join Docker</a>
-          
-        </span>
-        <span class="item__date">
-          Mar 5, 2019
-        </span>
-        <p>Due to a personal loss in my life, I took a few months of sabbatical to get through it. I got through the holidays with support from my family and friends. It was hard but as the year turned around, I had to move on with my life.</p>
-
-<p>I had a very interesting tenure at Serverless.com and I was looking for a more close interaction with customers at large enterprises. I wanted to remain hands-on technically, but not become a code monkey. I wanted to work on a variety of enterprise use cases yet did not want to become an &ldquo;on-the-road-Mon-to-Fri&rdquo; consultant. I wanted to ideally work remotely and travel occasionally.<br />
-</p>
-        
-        <div class="read-more-link">
-            <a href="/posts/excited-to-join-docker/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/curated-list-of-serverless-resources/">Curated list of serverless resources</a>
-          
-        </span>
-        <span class="item__date">
-          Dec 25, 2018
-        </span>
-        <p>A curated list of <strong>serverless</strong> resources, applications, workshops, tutorials, newsletters, blogs, and enterprise case studies. I started this list for my own use but I thought it might be useful for others as well. This is a live document ad I will be updating the page often, so bookmark it and come back to check it for newer content. Enjoy!
-</p>
-        
-        <div class="read-more-link">
-            <a href="/posts/curated-list-of-serverless-resources/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/aws-reinvent-2018-announcements/">AWS reInvent 2018 Announcements</a>
-          
-        </span>
-        <span class="item__date">
-          Nov 29, 2018
-        </span>
-        <p>As usual, AWS announced a slew of new services and updates to it&rsquo;s existing services at reInvent 2018. Here are the most significant ones that I am maintaining a list of. I will be updating the list as more services get announced. Werner Vogels is on stage right now announcing new Serverless services and updates.
-</p>
-        
-        <div class="read-more-link">
-            <a href="/posts/aws-reinvent-2018-announcements/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/how-to-build-long-running-serverless-apps-using-lambda-and-fargate-with-stackery/">How to build long-running serverless apps using Lambda and AWS Fargate with Stackery</a>
-          
-        </span>
-        <span class="item__date">
-          Oct 16, 2018
-        </span>
-        <p>This is a multi-part blog series that explores building serverless applications with Stackery. In the <a href="https://rupakganguly.com/posts/building-serverless-apps-using-stackery/">first part</a>, we discussed why Stackery is a great platform for visually building and deploying serverless applications on AWS.</p>
-
-<p>The application we will build is a video processing application that will take a video file dropped into a S3 bucket, along with some user-defined parameters and extract a thumbnail of the specified frame, and store it into another S3 bucket. Since the video processing bit is a long-running process, we will use AWS Fargate to process the video.
-</p>
-        
-        <div class="read-more-link">
-            <a href="/posts/how-to-build-long-running-serverless-apps-using-lambda-and-fargate-with-stackery/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/building-an-api-using-the-swagger-toolchain/">Building an API using the Swagger toolchain</a>
-          
-        </span>
-        <span class="item__date">
-          Oct 3, 2018
-        </span>
-        <p>We have been building APIs for ages, with varying standards and design styles - <a href="https://en.wikipedia.org/wiki/SOAP">SOAP</a> web services, <a href="https://en.wikipedia.org/wiki/GRPC">gRPC</a>, <a href="https://en.wikipedia.org/wiki/Representational_state_transfer">REST</a>, and until recently <a href="https://en.wikipedia.org/wiki/GraphQL">GraphQL</a>. Instead of declaring a winning design style, I believe that each one of these design styles stands its ground, and it depends on the use case <a href="https://nordicapis.com/when-to-use-what-rest-graphql-webhooks-grpc/">when to use which style</a>.
-</p>
-        
-        <div class="read-more-link">
-            <a href="/posts/building-an-api-using-the-swagger-toolchain/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/building-serverless-apps-using-stackery/">Building Serverless Apps Using Stackery</a>
-          
-        </span>
-        <span class="item__date">
-          Sep 21, 2018
-        </span>
-        This is a multi-part blog series that will explore building serverless application with Stackery. In this post, the first part in the series, we discuss why Stackery is a great platform for visually building and deploying serverless applications on AWS. We will also look at setting up Stackery, linking an AWS account securely with least privileges, and using a boilerplate template to build and deploy a serverless application to AWS.
-        
-        <div class="read-more-link">
-            <a href="/posts/building-serverless-apps-using-stackery/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/roundup-of-api-platforms-and-specifications/">Roundup of API Platforms and Specifications</a>
-          
-        </span>
-        <span class="item__date">
-          Aug 31, 2018
-        </span>
-        <p>While researching for full, end-to-end, lifecycle API management tools, I discovered many that fit the bill. In this post, I compare some popular API platforms and specification formats.
-</p>
-        
-        <div class="read-more-link">
-            <a href="/posts/roundup-of-api-platforms-and-specifications/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/how-to-build-a-serverless-alexa-skill/">How to build a Serverless Alexa Skill</a>
-          
-        </span>
-        <span class="item__date">
-          Aug 29, 2018
-        </span>
-        <p>When I was a kid, I was intrigued by the Starship Enterprise&rsquo;s onboard computer featured in the science fiction series Star Trek. Although cheeky at times in its portrayal of technologies beyond our imagination, the voice-controlled computer always made me wonder. And, here we are in the same lifetime, realizing similar technologies - inside our homes, on a small device&hellip; Amazing, I think! 🖖
-</p>
-        
-        <div class="read-more-link">
-            <a href="/posts/how-to-build-a-serverless-alexa-skill/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/personal-brand/">Personal Brand</a>
-          
-        </span>
-        <span class="item__date">
-          May 1, 2018
-        </span>
-        Over the years, I have built a lot of applications and written about software and its practices. Most of the applications were internally facing and hence could not be shared in public. Many articles I wrote were hosted on internal knowledge bases or those sites have evolved. Many of those applications and writings were never made public.
-Building a personal brand is crucial.
-So I have decided to post all my writings here and publish all my applications on Github.
-        
-        <div class="read-more-link">
-            <a href="/posts/personal-brand/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/monitoring-docker-services-with-prometheus/">Monitoring Docker Services With Prometheus</a>
-          
-        </span>
-        <span class="item__date">
-          Jul 21, 2015
-        </span>
-        With the advent of the &lsquo;micro-services&rsquo; architecture and the evolving trend for using Docker, monolithic applications are being broken up into smaller and independent services. The idea is to keep the services small so that small groups of developers can work on them, upgrade or patch them quickly, and build &amp; release them continuously. Although that vision is promising, it introduces complexity as the number of services grow. With that also grows the need to monitor these services around the clock, to maintain the healthy functioning of the application.
-        
-        <div class="read-more-link">
-            <a href="/posts/monitoring-docker-services-with-prometheus/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/centurylink-labs-goes-to-dockercon-2015/">CenturyLink Labs Goes to DockerCon 2015</a>
-          
-        </span>
-        <span class="item__date">
-          Jul 15, 2015
-        </span>
-        It was an exciting time for us again to be attending DockerCon 2015 this year. It was the 2nd DockerCon, and was way bigger than the first one. Our whole CenturyLink Labs team was there, excited to hear the new announcements from Docker and the rest of the community.
-The opening keynote by Ben Golub, CEO of Docker, was followed by Docker&rsquo;s Founder &amp; CTO, Solomon Hykes. The keynote session was followed by a variety of breakout tracks taking place throughout the day.
-        
-        <div class="read-more-link">
-            <a href="/posts/centurylink-labs-goes-to-dockercon-2015/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/lorry-io-pathway-to-docker-composable-apps/">Lorry.io: Pathway to Docker Composable Apps</a>
-          
-        </span>
-        <span class="item__date">
-          May 26, 2015
-        </span>
-        Recently, Docker released the Compose tool for defining and running complex applications with Docker. The basic component of that tool is the file, docker-compose.yml. We at CenturyLink were big fans of Fig, the basis for Compose and the docker-compose.yml, but always envisioned a utility that could facilitate creating the docker-compose.yml files easily and intuitively.
- From that idea, we are happy to announce our latest project, Lorry.io, a docker-compose.yml validator, editor and composer.
-        
-        <div class="read-more-link">
-            <a href="/posts/lorry-io-pathway-to-docker-composable-apps/">Read More…</a>
-        </div>
-        
-        </div>
-     
-      <div class="post-list__item">
-        <span class="item__title--big">
-          <a href="/posts/managing-application-code-in-linux-containers/">Managing Application Code in Linux Containers</a>
-          
-        </span>
-        <span class="item__date">
-          Oct 10, 2014
-        </span>
-        Many developers have heard of Linux containers and Docker. But how do you deploy your code to an application running in Linux containers?
-Let&rsquo;s go over that in this article, using a very simple yet effective workflow. We&rsquo;ll focus on WordPress, but these principles can be used with Ruby, Python, or even Go applications.
-I think most of the time, users need to manage Wordpress for adding/updating plugins, themes etc.
-        
-        <div class="read-more-link">
-            <a href="/posts/managing-application-code-in-linux-containers/">Read More…</a>
-        </div>
-        
-        </div>
-     
-  </div>
-
-        </div>
+        </footer>
         
   
   
@@ -1068,12 +601,6 @@ I think most of the time, users need to manage Wordpress for adding/updating plu
   gtag('js', new Date());
 
   gtag('config', 'G-JS2QC0T2RX');
-</script>
-
-
-<script defer src="https://use.fontawesome.com/releases/v5.2.0/js/all.js"
-  integrity="sha384-4oV5EgaV02iISL2ban6c/RmotsABqE4yZxZLcYMAdG7FAPsyHYAPpywE9PJo+Khy"
-  crossorigin="anonymous">
 </script>
 
 

@@ -1,3 +1,8 @@
+/* Paper is always light */
+:root,
+:root[data-theme] {
+  color-scheme: light; }
+
 @page {
   margin: 1cm !important; }
 
@@ -43,4 +48,3 @@ ul {
 #disqus_thread {
   display: none !important; }
 
-/*# sourceMappingURL=print.css.map */
