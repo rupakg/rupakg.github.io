@@ -69,12 +69,12 @@
 
 <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=12ec8f7f">
-<link rel="stylesheet" href="/css/links.css?v=9e4264b0">
-<link rel="stylesheet" href="/css/print.css?v=ecb3d382" media="print">
+<link rel="stylesheet" href="/css/site.min.825b250f5d580e2efd7c302fdaa35608b3e067320ed75549ab09fb9845a848e4.css">
+<link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
+<link rel="stylesheet" href="/css/print.min.cb0ec49620ed31a5117026fb5b156c3567edc039503053fe3a7256c81e298fb5.css" media="print">
 
-    <script src="/js/links.js?v=63086015" defer></script>
-    <script src="/js/theme.js?v=04d766b6" defer></script>
+    <script src="/js/links.min.99d882a733c468e372bf1047a6a0639c8e246ff46d423bae6ed417e0446ea093.js" defer></script>
+    <script src="/js/theme.min.954bbcf4523c4ab9f784b3b6c3974aa17a384ba5b657b167149c5de8ea18f067.js" defer></script>
     <!-- Icons -->
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -286,91 +286,89 @@
   
 
 
-
   <div class="post">
-    
-<p>While researching for full, end-to-end, lifecycle API management tools, I discovered many that fit the bill. In this post, I compare some popular API platforms and specification formats.</p>
+    <p>While researching for full, end-to-end, lifecycle API management tools, I discovered many that fit the bill. In this post, I compare some popular API platforms and specification formats.</p>
 <p><img src="https://user-images.githubusercontent.com/8188/44551953-a8dcac00-a6f6-11e8-8150-646e1c86a083.png" alt="image"></p>
 <p><em>Image Credit: Apigee</em></p>
 <h2 id="api-platforms">API Platforms</h2>
 <p>The market is full of API platforms. Without going into details, here is a feature comparison for some of the popular platforms. I have created a matrix of feature sets that are crucial in deciding on an API platform that will meet the needs.</p>
 <div class="table-scroll"><table>
-	<thead>
-			<tr>
-					<th>Platform</th>
-					<th>Design</th>
-					<th>Code Gen.</th>
-					<th>Documentation</th>
-					<th>Testing/Portal</th>
-					<th>Management</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><a href="https://www.3scale.net/">3Scale</a></td>
-					<td>Supports Swagger</td>
-					<td>None</td>
-					<td>ActiveDocs (Swagger compliant)</td>
-					<td>Developer Portal</td>
-					<td>Security, Analytics, Monetization, Dashboard, Traffic Mgmt.</td>
-			</tr>
-			<tr>
-					<td><a href="https://www.roguewave.com/products-services/akana">Akana</a></td>
-					<td>Graphical Designer. Supports Swagger, RAML, WADL, WSDL</td>
-					<td>Build Code</td>
-					<td>Document</td>
-					<td>Developer Portal</td>
-					<td>API Gateway, Security, Analytics, Orchestration, Transformation, Traffic Mgmt.</td>
-			</tr>
-			<tr>
-					<td><a href="https://apigee.com/">Apigee</a></td>
-					<td>Edge UI. Supports OpenAPI Specs</td>
-					<td>None</td>
-					<td><a href="https://apigee.com/api-management/#/product/developer-portal">Developer Portal</a></td>
-					<td><a href="https://apigee.com/api-management/#/product/developer-portal">Developer Portal</a></td>
-					<td>API Gateway, Security, Analytics, Monetization, Orchestration, Transformation, Traffic Mgmt., API Proxy Editor</td>
-			</tr>
-			<tr>
-					<td><a href="https://boomi.com/">Boomi</a></td>
-					<td><a href="https://boomi.com/platform/mediate/">Mediate</a></td>
-					<td>None</td>
-					<td>None</td>
-					<td>None</td>
-					<td><a href="https://boomi.com/platform/flow/">Workflow</a>, <a href="https://boomi.com/platform/exchange/">B2B/EDI Data Exchange</a>, <a href="https://boomi.com/platform/hub/">Data Hub</a>, <a href="https://boomi.com/platform/integrate/">Data Integration</a>, Traffic Mgmt., Usage Dashboard</td>
-			</tr>
-			<tr>
-					<td><a href="https://konghq.com/">Kong</a></td>
-					<td>None</td>
-					<td>None</td>
-					<td>None</td>
-					<td>None</td>
-					<td><a href="https://konghq.com/api-gateway/">API Gateway</a></td>
-			</tr>
-			<tr>
-					<td><a href="https://www.mashery.com/">Mashery</a></td>
-					<td>Visual API Modeling. Supports OpenAPI Specs</td>
-					<td>Build Code</td>
-					<td><a href="https://www.mashery.com/api/portal">API Developer Portal</a></td>
-					<td>Mocking and Testing</td>
-					<td><a href="https://www.mashery.com/api/gateway">API Gateway</a>, <a href="https://www.mashery.com/api/analytics">Analytics</a>, Traffic Mgmt., Security, Monetization,</td>
-			</tr>
-			<tr>
-					<td><a href="https://www.mulesoft.com/">MuleSoft</a></td>
-					<td><a href="https://www.mulesoft.com/platform/anypoint-design-center">Anypoint Design Center</a></td>
-					<td><a href="https://www.mulesoft.com/platform/studio">Anypoint Studio</a>, <a href="https://www.mulesoft.com/platform/devkit">Anypoint Connector DevKit</a></td>
-					<td><a href="https://www.mulesoft.com/platform/anypoint-design-center">Anypoint Design Center</a></td>
-					<td><a href="https://www.mulesoft.com/platform/munit-integration-testing">MUnit</a></td>
-					<td><a href="https://www.mulesoft.com/platform/anypoint-management-center">Anypoint Management Center</a>, <a href="https://www.mulesoft.com/platform/saas/cloudhub-ipaas-cloud-based-integration">CloudHub</a></td>
-			</tr>
-			<tr>
-					<td><a href="http://swagger.io">Swagger</a></td>
-					<td><a href="https://swagger.io/tools/swagger-editor/">Swagger Editor</a>, <a href="https://swagger.io/tools/swaggerhub/">SwaggerHub</a></td>
-					<td><a href="https://swagger.io/tools/swagger-codegen/">Swagger Codegen</a></td>
-					<td><a href="https://swagger.io/tools/swagger-ui/">Swagger UI</a>, <a href="https://swagger.io/tools/swaggerhub/">SwaggerHub</a>, <a href="https://swagger.io/tools/swagger-inspector/">Swagger Inspector</a></td>
-					<td><a href="https://swagger.io/tools/swagger-inspector/">Swagger Inspector</a></td>
-					<td>None</td>
-			</tr>
-	</tbody>
+  <thead>
+    <tr>
+      <th>Platform</th>
+      <th>Design</th>
+      <th>Code Gen.</th>
+      <th>Documentation</th>
+      <th>Testing/Portal</th>
+      <th>Management</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="https://www.3scale.net/">3Scale</a></td>
+      <td>Supports Swagger</td>
+      <td>None</td>
+      <td>ActiveDocs (Swagger compliant)</td>
+      <td>Developer Portal</td>
+      <td>Security, Analytics, Monetization, Dashboard, Traffic Mgmt.</td>
+    </tr>
+    <tr>
+      <td><a href="https://www.roguewave.com/products-services/akana">Akana</a></td>
+      <td>Graphical Designer. Supports Swagger, RAML, WADL, WSDL</td>
+      <td>Build Code</td>
+      <td>Document</td>
+      <td>Developer Portal</td>
+      <td>API Gateway, Security, Analytics, Orchestration, Transformation, Traffic Mgmt.</td>
+    </tr>
+    <tr>
+      <td><a href="https://apigee.com/">Apigee</a></td>
+      <td>Edge UI. Supports OpenAPI Specs</td>
+      <td>None</td>
+      <td><a href="https://apigee.com/api-management/#/product/developer-portal">Developer Portal</a></td>
+      <td><a href="https://apigee.com/api-management/#/product/developer-portal">Developer Portal</a></td>
+      <td>API Gateway, Security, Analytics, Monetization, Orchestration, Transformation, Traffic Mgmt., API Proxy Editor</td>
+    </tr>
+    <tr>
+      <td><a href="https://boomi.com/">Boomi</a></td>
+      <td><a href="https://boomi.com/platform/mediate/">Mediate</a></td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td><a href="https://boomi.com/platform/flow/">Workflow</a>, <a href="https://boomi.com/platform/exchange/">B2B/EDI Data Exchange</a>, <a href="https://boomi.com/platform/hub/">Data Hub</a>, <a href="https://boomi.com/platform/integrate/">Data Integration</a>, Traffic Mgmt., Usage Dashboard</td>
+    </tr>
+    <tr>
+      <td><a href="https://konghq.com/">Kong</a></td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td><a href="https://konghq.com/api-gateway/">API Gateway</a></td>
+    </tr>
+    <tr>
+      <td><a href="https://www.mashery.com/">Mashery</a></td>
+      <td>Visual API Modeling. Supports OpenAPI Specs</td>
+      <td>Build Code</td>
+      <td><a href="https://www.mashery.com/api/portal">API Developer Portal</a></td>
+      <td>Mocking and Testing</td>
+      <td><a href="https://www.mashery.com/api/gateway">API Gateway</a>, <a href="https://www.mashery.com/api/analytics">Analytics</a>, Traffic Mgmt., Security, Monetization,</td>
+    </tr>
+    <tr>
+      <td><a href="https://www.mulesoft.com/">MuleSoft</a></td>
+      <td><a href="https://www.mulesoft.com/platform/anypoint-design-center">Anypoint Design Center</a></td>
+      <td><a href="https://www.mulesoft.com/platform/studio">Anypoint Studio</a>, <a href="https://www.mulesoft.com/platform/devkit">Anypoint Connector DevKit</a></td>
+      <td><a href="https://www.mulesoft.com/platform/anypoint-design-center">Anypoint Design Center</a></td>
+      <td><a href="https://www.mulesoft.com/platform/munit-integration-testing">MUnit</a></td>
+      <td><a href="https://www.mulesoft.com/platform/anypoint-management-center">Anypoint Management Center</a>, <a href="https://www.mulesoft.com/platform/saas/cloudhub-ipaas-cloud-based-integration">CloudHub</a></td>
+    </tr>
+    <tr>
+      <td><a href="http://swagger.io">Swagger</a></td>
+      <td><a href="https://swagger.io/tools/swagger-editor/">Swagger Editor</a>, <a href="https://swagger.io/tools/swaggerhub/">SwaggerHub</a></td>
+      <td><a href="https://swagger.io/tools/swagger-codegen/">Swagger Codegen</a></td>
+      <td><a href="https://swagger.io/tools/swagger-ui/">Swagger UI</a>, <a href="https://swagger.io/tools/swaggerhub/">SwaggerHub</a>, <a href="https://swagger.io/tools/swagger-inspector/">Swagger Inspector</a></td>
+      <td><a href="https://swagger.io/tools/swagger-inspector/">Swagger Inspector</a></td>
+      <td>None</td>
+    </tr>
+  </tbody>
 </table></div>
 <blockquote>
 <p>See my post about <a href="/glossary/what-is-swagger-and-why-it-is-used/">What Is Swagger and Why It Is Used</a></p>
@@ -470,7 +468,7 @@
 
 
 </article>
-<script src="/js/article.js?v=f778f5fb" defer></script>
+<script src="/js/article.min.4cf64274806ae53331b2d451c167036b971ea7a6409e9416b2ee866aaebd7d5f.js" defer></script>
 
 
         </main>

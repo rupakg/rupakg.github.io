@@ -75,12 +75,12 @@
 
 <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=12ec8f7f">
-<link rel="stylesheet" href="/css/links.css?v=9e4264b0">
-<link rel="stylesheet" href="/css/print.css?v=ecb3d382" media="print">
+<link rel="stylesheet" href="/css/site.min.825b250f5d580e2efd7c302fdaa35608b3e067320ed75549ab09fb9845a848e4.css">
+<link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
+<link rel="stylesheet" href="/css/print.min.cb0ec49620ed31a5117026fb5b156c3567edc039503053fe3a7256c81e298fb5.css" media="print">
 
-    <script src="/js/links.js?v=63086015" defer></script>
-    <script src="/js/theme.js?v=04d766b6" defer></script>
+    <script src="/js/links.min.99d882a733c468e372bf1047a6a0639c8e246ff46d423bae6ed417e0446ea093.js" defer></script>
+    <script src="/js/theme.min.954bbcf4523c4ab9f784b3b6c3974aa17a384ba5b657b167149c5de8ea18f067.js" defer></script>
     <!-- Icons -->
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -319,10 +319,8 @@
   </nav>
 </details>
 
-
   <div class="post">
-    
-<p>The directive tells the system what to do. But a directive sitting in a file doesn&rsquo;t run anything. You need something that activates it. Something you can type once and walk away from.</p>
+    <p>The directive tells the system what to do. But a directive sitting in a file doesn&rsquo;t run anything. You need something that activates it. Something you can type once and walk away from.</p>
 <p>That&rsquo;s what a skill is.</p>
 <p>In Claude Code, a skill is a Markdown file that lives in <code>.claude/skills/</code>. It defines commands, routes work to agents, and holds the workflow logic. When you type <code>/ai-newsletter</code>, Claude reads that file, figures out what you want, and starts making decisions. You don&rsquo;t touch any code. You don&rsquo;t configure any pipeline. You just type the command.</p>
 <p>The difference between a prompt and a skill is the difference between a one-shot request and a repeatable, stateful workflow manager. A prompt is &ldquo;write me a newsletter.&rdquo; A skill is a system that knows where to look for existing work, what to do based on what it finds, and how to route the right task to the right agent depending on context.</p>
@@ -338,58 +336,58 @@
 <h2 id="the-command-map-ten-plus-commands-from-one-entry-point">The Command Map: Ten-Plus Commands from One Entry Point</h2>
 <p>The <code>/ai-newsletter</code> skill accepts sub-commands. Here&rsquo;s the full map:</p>
 <div class="table-scroll"><table>
-	<thead>
-			<tr>
-					<th>Command</th>
-					<th>What it does</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>/ai-newsletter</code></td>
-					<td>Full workflow: research → write → user review → publish</td>
-			</tr>
-			<tr>
-					<td><code>/ai-newsletter research</code></td>
-					<td>Gather news only, stop before writing</td>
-			</tr>
-			<tr>
-					<td><code>/ai-newsletter write</code></td>
-					<td>Format newsletter from saved research</td>
-			</tr>
-			<tr>
-					<td><code>/ai-newsletter publish disk</code></td>
-					<td>Generate Intro and Takeaways, save to disk</td>
-			</tr>
-			<tr>
-					<td><code>/ai-newsletter publish notion</code></td>
-					<td>Generate Intro and Takeaways, push to Notion</td>
-			</tr>
-			<tr>
-					<td><code>/ai-newsletter publish substack</code></td>
-					<td>Save newsletter as a Substack draft</td>
-			</tr>
-			<tr>
-					<td><code>/ai-newsletter publish both</code></td>
-					<td>Publish to disk and Notion</td>
-			</tr>
-			<tr>
-					<td><code>/ai-newsletter publish all</code></td>
-					<td>Publish to disk, Notion, and Substack draft</td>
-			</tr>
-			<tr>
-					<td><code>/ai-newsletter week &quot;2026-07-18&quot;</code></td>
-					<td>Run the full workflow for a specific Friday</td>
-			</tr>
-			<tr>
-					<td><code>/ai-newsletter hero &quot;kw1, kw2&quot;</code></td>
-					<td>Regenerate the hero cover image with custom keywords</td>
-			</tr>
-			<tr>
-					<td><code>/ai-newsletter help</code></td>
-					<td>Show the usage guide</td>
-			</tr>
-	</tbody>
+  <thead>
+    <tr>
+      <th>Command</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>/ai-newsletter</code></td>
+      <td>Full workflow: research → write → user review → publish</td>
+    </tr>
+    <tr>
+      <td><code>/ai-newsletter research</code></td>
+      <td>Gather news only, stop before writing</td>
+    </tr>
+    <tr>
+      <td><code>/ai-newsletter write</code></td>
+      <td>Format newsletter from saved research</td>
+    </tr>
+    <tr>
+      <td><code>/ai-newsletter publish disk</code></td>
+      <td>Generate Intro and Takeaways, save to disk</td>
+    </tr>
+    <tr>
+      <td><code>/ai-newsletter publish notion</code></td>
+      <td>Generate Intro and Takeaways, push to Notion</td>
+    </tr>
+    <tr>
+      <td><code>/ai-newsletter publish substack</code></td>
+      <td>Save newsletter as a Substack draft</td>
+    </tr>
+    <tr>
+      <td><code>/ai-newsletter publish both</code></td>
+      <td>Publish to disk and Notion</td>
+    </tr>
+    <tr>
+      <td><code>/ai-newsletter publish all</code></td>
+      <td>Publish to disk, Notion, and Substack draft</td>
+    </tr>
+    <tr>
+      <td><code>/ai-newsletter week &quot;2026-07-18&quot;</code></td>
+      <td>Run the full workflow for a specific Friday</td>
+    </tr>
+    <tr>
+      <td><code>/ai-newsletter hero &quot;kw1, kw2&quot;</code></td>
+      <td>Regenerate the hero cover image with custom keywords</td>
+    </tr>
+    <tr>
+      <td><code>/ai-newsletter help</code></td>
+      <td>Show the usage guide</td>
+    </tr>
+  </tbody>
 </table></div>
 <p>Natural language works just as well. &ldquo;Generate this week&rsquo;s newsletter&rdquo; triggers the full workflow. &ldquo;Just research AI news&rdquo; runs the researcher agent only. &ldquo;Publish to Notion&rdquo; routes to the publisher with Notion as the destination. &ldquo;Add a new item about the OpenAI announcement, here&rsquo;s the link&rdquo; adds a <code>[NEW ITEM]</code> marker and queues it for processing. You don&rsquo;t need to remember the exact command syntax. The skill interprets intent.</p>
 <p>This matters more than it might seem. The people I&rsquo;ve shown this to who are not engineers — content creators, operators, marketers — found the natural language interface more comfortable than memorizing slash commands. The skill handles both. Same routing logic underneath.</p>
@@ -605,7 +603,7 @@ Proceed? (yes to continue / no to cancel)
 
 
 </article>
-<script src="/js/article.js?v=f778f5fb" defer></script>
+<script src="/js/article.min.4cf64274806ae53331b2d451c167036b971ea7a6409e9416b2ee866aaebd7d5f.js" defer></script>
 
 
         </main>
