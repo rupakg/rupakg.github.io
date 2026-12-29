@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-us">
+<html lang="en-US">
     
     
 
@@ -11,7 +11,7 @@
 <meta http-equiv="Cache-Control" content="public" />
 <!-- Enable responsiveness on mobile devices -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="Hugo 0.48" />
+<meta name="generator" content="Hugo 0.173.2">
 
     
     
@@ -32,15 +32,26 @@
 <meta property="author" content="Rupak Ganguly">
 <meta property="article:author" content="Rupak Ganguly">
 
-<meta name="twitter:card" content="summary"/>
-<meta name="twitter:title" content="Roundup of API Platforms and Specifications"/>
-<meta name="twitter:description" content="Comparing some popular API platforms and specification formats."/>
 
-<meta property="og:title" content="Roundup of API Platforms and Specifications" />
-<meta property="og:description" content="Comparing some popular API platforms and specification formats." />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://rupakganguly.com/posts/roundup-of-api-platforms-and-specifications/" /><meta property="article:published_time" content="2018-08-31T12:59:38-04:00"/>
-<meta property="article:modified_time" content="2018-08-31T12:59:38-04:00"/>
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Roundup of API Platforms and Specifications">
+	<meta name="twitter:description" content="Comparing some popular API platforms and specification formats.">
+			<meta name="twitter:site" content="@rupakg">
+
+<meta property="og:url" content="https://rupakganguly.com/posts/roundup-of-api-platforms-and-specifications/">
+	<meta property="og:site_name" content="Rupak Ganguly">
+	<meta property="og:title" content="Roundup of API Platforms and Specifications">
+	<meta property="og:description" content="Comparing some popular API platforms and specification formats.">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2018-08-31T12:59:38-04:00">
+		<meta property="article:modified_time" content="2018-08-31T12:59:38-04:00">
+		<meta property="article:tag" content="API">
+		<meta property="article:tag" content="OpenAPI">
+		<meta property="article:tag" content="Swagger">
+
+
 
     <!-- Color scheme: apply the reader's choice before the page paints -->
     <meta name="color-scheme" content="light dark">
@@ -278,123 +289,102 @@
 
   <div class="post">
     
-<p>While researching for full, end-to-end, lifecycle API management tools, I discovered many that fit the bill. In this post, I compare some popular API platforms and specification formats.
-</p>
-
-<p><img src="https://user-images.githubusercontent.com/8188/44551953-a8dcac00-a6f6-11e8-8150-646e1c86a083.png" alt="image" /></p>
-
+<p>While researching for full, end-to-end, lifecycle API management tools, I discovered many that fit the bill. In this post, I compare some popular API platforms and specification formats.</p>
+<p><img src="https://user-images.githubusercontent.com/8188/44551953-a8dcac00-a6f6-11e8-8150-646e1c86a083.png" alt="image"></p>
 <p><em>Image Credit: Apigee</em></p>
-
 <h2 id="api-platforms">API Platforms</h2>
-
 <p>The market is full of API platforms. Without going into details, here is a feature comparison for some of the popular platforms. I have created a matrix of feature sets that are crucial in deciding on an API platform that will meet the needs.</p>
-
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>Platform</th>
-<th>Design</th>
-<th>Code Gen.</th>
-<th>Documentation</th>
-<th>Testing/Portal</th>
-<th>Management</th>
-</tr>
-</thead>
-
-<tbody>
-<tr>
-<td><a href="https://www.3scale.net/">3Scale</a></td>
-<td>Supports Swagger</td>
-<td>None</td>
-<td>ActiveDocs (Swagger compliant)</td>
-<td>Developer Portal</td>
-<td>Security, Analytics, Monetization, Dashboard, Traffic Mgmt.</td>
-</tr>
-
-<tr>
-<td><a href="https://www.roguewave.com/products-services/akana">Akana</a></td>
-<td>Graphical Designer. Supports Swagger, RAML, WADL, WSDL</td>
-<td>Build Code</td>
-<td>Document</td>
-<td>Developer Portal</td>
-<td>API Gateway, Security, Analytics, Orchestration, Transformation, Traffic Mgmt.</td>
-</tr>
-
-<tr>
-<td><a href="https://apigee.com/">Apigee</a></td>
-<td>Edge UI. Supports OpenAPI Specs</td>
-<td>None</td>
-<td><a href="https://apigee.com/api-management/#/product/developer-portal">Developer Portal</a></td>
-<td><a href="https://apigee.com/api-management/#/product/developer-portal">Developer Portal</a></td>
-<td>API Gateway, Security, Analytics, Monetization, Orchestration, Transformation, Traffic Mgmt., API Proxy Editor</td>
-</tr>
-
-<tr>
-<td><a href="https://boomi.com/">Boomi</a></td>
-<td><a href="https://boomi.com/platform/mediate/">Mediate</a></td>
-<td>None</td>
-<td>None</td>
-<td>None</td>
-<td><a href="https://boomi.com/platform/flow/">Workflow</a>, <a href="https://boomi.com/platform/exchange/">B2B/EDI Data Exchange</a>, <a href="https://boomi.com/platform/hub/">Data Hub</a>, <a href="https://boomi.com/platform/integrate/">Data Integration</a>, Traffic Mgmt., Usage Dashboard</td>
-</tr>
-
-<tr>
-<td><a href="https://konghq.com/">Kong</a></td>
-<td>None</td>
-<td>None</td>
-<td>None</td>
-<td>None</td>
-<td><a href="https://konghq.com/api-gateway/">API Gateway</a></td>
-</tr>
-
-<tr>
-<td><a href="https://www.mashery.com/">Mashery</a></td>
-<td>Visual API Modeling. Supports OpenAPI Specs</td>
-<td>Build Code</td>
-<td><a href="https://www.mashery.com/api/portal">API Developer Portal</a></td>
-<td>Mocking and Testing</td>
-<td><a href="https://www.mashery.com/api/gateway">API Gateway</a>, <a href="https://www.mashery.com/api/analytics">Analytics</a>, Traffic Mgmt., Security, Monetization,</td>
-</tr>
-
-<tr>
-<td><a href="https://www.mulesoft.com/">MuleSoft</a></td>
-<td><a href="https://www.mulesoft.com/platform/anypoint-design-center">Anypoint Design Center</a></td>
-<td><a href="https://www.mulesoft.com/platform/studio">Anypoint Studio</a>, <a href="https://www.mulesoft.com/platform/devkit">Anypoint Connector DevKit</a></td>
-<td><a href="https://www.mulesoft.com/platform/anypoint-design-center">Anypoint Design Center</a></td>
-<td><a href="https://www.mulesoft.com/platform/munit-integration-testing">MUnit</a></td>
-<td><a href="https://www.mulesoft.com/platform/anypoint-management-center">Anypoint Management Center</a>, <a href="https://www.mulesoft.com/platform/saas/cloudhub-ipaas-cloud-based-integration">CloudHub</a></td>
-</tr>
-
-<tr>
-<td><a href="http://swagger.io">Swagger</a></td>
-<td><a href="https://swagger.io/tools/swagger-editor/">Swagger Editor</a>, <a href="https://swagger.io/tools/swaggerhub/">SwaggerHub</a></td>
-<td><a href="https://swagger.io/tools/swagger-codegen/">Swagger Codegen</a></td>
-<td><a href="https://swagger.io/tools/swagger-ui/">Swagger UI</a>, <a href="https://swagger.io/tools/swaggerhub/">SwaggerHub</a>, <a href="https://swagger.io/tools/swagger-inspector/">Swagger Inspector</a></td>
-<td><a href="https://swagger.io/tools/swagger-inspector/">Swagger Inspector</a></td>
-<td>None</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Platform</th>
+					<th>Design</th>
+					<th>Code Gen.</th>
+					<th>Documentation</th>
+					<th>Testing/Portal</th>
+					<th>Management</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="https://www.3scale.net/">3Scale</a></td>
+					<td>Supports Swagger</td>
+					<td>None</td>
+					<td>ActiveDocs (Swagger compliant)</td>
+					<td>Developer Portal</td>
+					<td>Security, Analytics, Monetization, Dashboard, Traffic Mgmt.</td>
+			</tr>
+			<tr>
+					<td><a href="https://www.roguewave.com/products-services/akana">Akana</a></td>
+					<td>Graphical Designer. Supports Swagger, RAML, WADL, WSDL</td>
+					<td>Build Code</td>
+					<td>Document</td>
+					<td>Developer Portal</td>
+					<td>API Gateway, Security, Analytics, Orchestration, Transformation, Traffic Mgmt.</td>
+			</tr>
+			<tr>
+					<td><a href="https://apigee.com/">Apigee</a></td>
+					<td>Edge UI. Supports OpenAPI Specs</td>
+					<td>None</td>
+					<td><a href="https://apigee.com/api-management/#/product/developer-portal">Developer Portal</a></td>
+					<td><a href="https://apigee.com/api-management/#/product/developer-portal">Developer Portal</a></td>
+					<td>API Gateway, Security, Analytics, Monetization, Orchestration, Transformation, Traffic Mgmt., API Proxy Editor</td>
+			</tr>
+			<tr>
+					<td><a href="https://boomi.com/">Boomi</a></td>
+					<td><a href="https://boomi.com/platform/mediate/">Mediate</a></td>
+					<td>None</td>
+					<td>None</td>
+					<td>None</td>
+					<td><a href="https://boomi.com/platform/flow/">Workflow</a>, <a href="https://boomi.com/platform/exchange/">B2B/EDI Data Exchange</a>, <a href="https://boomi.com/platform/hub/">Data Hub</a>, <a href="https://boomi.com/platform/integrate/">Data Integration</a>, Traffic Mgmt., Usage Dashboard</td>
+			</tr>
+			<tr>
+					<td><a href="https://konghq.com/">Kong</a></td>
+					<td>None</td>
+					<td>None</td>
+					<td>None</td>
+					<td>None</td>
+					<td><a href="https://konghq.com/api-gateway/">API Gateway</a></td>
+			</tr>
+			<tr>
+					<td><a href="https://www.mashery.com/">Mashery</a></td>
+					<td>Visual API Modeling. Supports OpenAPI Specs</td>
+					<td>Build Code</td>
+					<td><a href="https://www.mashery.com/api/portal">API Developer Portal</a></td>
+					<td>Mocking and Testing</td>
+					<td><a href="https://www.mashery.com/api/gateway">API Gateway</a>, <a href="https://www.mashery.com/api/analytics">Analytics</a>, Traffic Mgmt., Security, Monetization,</td>
+			</tr>
+			<tr>
+					<td><a href="https://www.mulesoft.com/">MuleSoft</a></td>
+					<td><a href="https://www.mulesoft.com/platform/anypoint-design-center">Anypoint Design Center</a></td>
+					<td><a href="https://www.mulesoft.com/platform/studio">Anypoint Studio</a>, <a href="https://www.mulesoft.com/platform/devkit">Anypoint Connector DevKit</a></td>
+					<td><a href="https://www.mulesoft.com/platform/anypoint-design-center">Anypoint Design Center</a></td>
+					<td><a href="https://www.mulesoft.com/platform/munit-integration-testing">MUnit</a></td>
+					<td><a href="https://www.mulesoft.com/platform/anypoint-management-center">Anypoint Management Center</a>, <a href="https://www.mulesoft.com/platform/saas/cloudhub-ipaas-cloud-based-integration">CloudHub</a></td>
+			</tr>
+			<tr>
+					<td><a href="http://swagger.io">Swagger</a></td>
+					<td><a href="https://swagger.io/tools/swagger-editor/">Swagger Editor</a>, <a href="https://swagger.io/tools/swaggerhub/">SwaggerHub</a></td>
+					<td><a href="https://swagger.io/tools/swagger-codegen/">Swagger Codegen</a></td>
+					<td><a href="https://swagger.io/tools/swagger-ui/">Swagger UI</a>, <a href="https://swagger.io/tools/swaggerhub/">SwaggerHub</a>, <a href="https://swagger.io/tools/swagger-inspector/">Swagger Inspector</a></td>
+					<td><a href="https://swagger.io/tools/swagger-inspector/">Swagger Inspector</a></td>
+					<td>None</td>
+			</tr>
+	</tbody>
 </table></div>
-
 <blockquote>
 <p>See my post about <a href="/glossary/what-is-swagger-and-why-it-is-used/">What Is Swagger and Why It Is Used</a></p>
 </blockquote>
-
 <h2 id="api-specification-formats">API Specification Formats</h2>
-
 <p>I thought I will mention the popular API Specification formats as well. The OpenAPI Specifications (previously Swagger API Specs) and RAML are the most popular.</p>
-
 <ul>
 <li><a href="https://swagger.io/specification/">OpenAPI or Swagger</a></li>
 <li><a href="https://github.com/raml-org/raml-spec/blob/master/versions/raml-10/raml-10.md/">RAML</a></li>
 <li><a href="https://apiblueprint.org/documentation/specification.html">API Blueprint</a></li>
 <li><a href="https://en.wikipedia.org/wiki/Web_Application_Description_Language">WADL</a></li>
 </ul>
-
 <p>Hope you liked the comparison of the API platforms and various specification formats.</p>
-
 <p>I am working on an article that will cover building an API from scratch using the Swagger toolchain. So stay tuned!</p>
-
 <p>If you have any feedback, please let me know in the comments below.</p>
 
   </div>

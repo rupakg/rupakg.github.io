@@ -1,117 +1,80 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Development on Rupak Ganguly</title>
-    <link>https://rupakganguly.com/tags/development/</link>
-    <description>Recent content in Development on Rupak Ganguly</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>en-us</language>
-    <lastBuildDate>Tue, 17 Dec 2024 16:44:43 -0500</lastBuildDate>
-    
-	<atom:link href="https://rupakganguly.com/tags/development/index.xml" rel="self" type="application/rss+xml" />
-    
-    
-    <item>
-      <title>Practical Guide to AI Assisted Development: Enhancing a Web App With Cursor AI</title>
-      <link>https://rupakganguly.com/posts/practical-guide-to-ai-assisted-development-enhancing-a-web-app-with-cursor-ai/</link>
-      <pubDate>Tue, 17 Dec 2024 16:44:43 -0500</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/practical-guide-to-ai-assisted-development-enhancing-a-web-app-with-cursor-ai/</guid>
-      <description>&lt;p&gt;AI-powered development tools are revolutionizing how developers write and maintain code. In this hands-on tutorial, we&amp;rsquo;ll explore how to use Cursor AI Assistant to enhance a simple Todo list application with new features and improvements. Whether you&amp;rsquo;re new to AI coding assistants or looking to level up your development workflow, this guide will show you practical examples of using Cursor AI for iterative development, debugging, and feature implementation.&lt;/p&gt;
-
-&lt;p&gt;We&amp;rsquo;ll take an existing Todo list application and walk through adding new functionality like filtering, improving the UI layout, implementing a color theme, and fixing runtime errors - all with the help of Cursor AI. You&amp;rsquo;ll learn how to effectively prompt Cursor AI, review suggested changes, and validate the results. By the end, you&amp;rsquo;ll have a good understanding of how AI assistants like Cursor AI can accelerate your development process while maintaining code quality.
-&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>The Comprehensive Guide to Leveraging AI Tools: From Chatbots to Code Assistants</title>
-      <link>https://rupakganguly.com/posts/the-comprehensive-guide-to-leveraging-ai-tools-from-chatbots-to-code-assistants/</link>
-      <pubDate>Thu, 12 Dec 2024 17:54:10 -0500</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/the-comprehensive-guide-to-leveraging-ai-tools-from-chatbots-to-code-assistants/</guid>
-      <description>&lt;p&gt;AI has been the hype since Chat-GPT commoditized the use of its AI chatbot. Soon after, many AI chatbots followed suit, including Microsoft Copilot, Google Gemini, Anthropic Claude, etc. Many new applications and startups using these AI APIs sprung up as well.&lt;/p&gt;
-
-&lt;p&gt;There are a lot of terminologies in play, and it gets confusing very fast. My goal has always been to make complex things easy to understand and break them into small digestible chunks that can be then delved into individually.&lt;/p&gt;
-
-&lt;p&gt;The article&amp;rsquo;s core focus is on making AI accessible and practical for everyone, breaking down complex concepts, and emphasizing that AI is not just another tech hype but a revolutionary technology that everyone should understand. I also list some of the AI tools that I have been playing with that will give you an idea of the leverage you can get with using these tools.&lt;/p&gt;
-
-&lt;p&gt;AI is a huge revolution, and it should not be limited to the technical folks but should be understood and leveraged by everyone.
-&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>Master AI: The Ultimate Learning Plan for Beginners (2024 Guide)</title>
-      <link>https://rupakganguly.com/posts/master-ai-the-ultimate-learning-plan-for-beginners-2024-guide/</link>
-      <pubDate>Thu, 05 Dec 2024 12:46:50 -0500</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/master-ai-the-ultimate-learning-plan-for-beginners-2024-guide/</guid>
-      <description>&lt;p&gt;It is overwhelming to start anything, but getting started in a large and diverse space like AI has been challenging for many. The AI technology space is advancing at an accelerated speed, so the time to get started is now. This article is a set of recommendations, suggestions, and ideas for an AI learning plan for beginners. I hope you find this article useful if you have been wondering when and how to start.&lt;/p&gt;
-
-&lt;p&gt;The article&amp;rsquo;s core focus is on providing a structured learning path for AI beginners, covering everything from programming fundamentals to advanced AI technologies.
-&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>Building a web app using AI without the prompt engineering headaches</title>
-      <link>https://rupakganguly.com/posts/building-a-web-app-using-ai-without-the-prompt-engineering-headaches/</link>
-      <pubDate>Sat, 16 Nov 2024 15:12:52 -0500</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/building-a-web-app-using-ai-without-the-prompt-engineering-headaches/</guid>
-      <description>&lt;p&gt;With the advent of AI chatbots, many have been using it to write code and develop apps. But, in reality (at least in my experience), it has been a huge disappointment. The technology is great but works well in the hands of people who know how to use it. A lot has been talked about ‘prompt engineering’ which is at the core of making these AI chatbots respond in a more productive way.&lt;/p&gt;
-
-&lt;p&gt;I have tried creating apps using these AI chatbots but it is a pain. It is a nerve wreaking back and forth prompt writing in chat, and copy/paste in the code base. And, the code never works as expected. It is tough to progressively build on your app using the chatbots because the chatbots are unaware of your full code base.&lt;/p&gt;
-
-&lt;p&gt;&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>Building an API using the Swagger toolchain</title>
-      <link>https://rupakganguly.com/posts/building-an-api-using-the-swagger-toolchain/</link>
-      <pubDate>Wed, 03 Oct 2018 00:29:37 -0400</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/building-an-api-using-the-swagger-toolchain/</guid>
-      <description>&lt;p&gt;We have been building APIs for ages, with varying standards and design styles - &lt;a href=&#34;https://en.wikipedia.org/wiki/SOAP&#34;&gt;SOAP&lt;/a&gt; web services, &lt;a href=&#34;https://en.wikipedia.org/wiki/GRPC&#34;&gt;gRPC&lt;/a&gt;, &lt;a href=&#34;https://en.wikipedia.org/wiki/Representational_state_transfer&#34;&gt;REST&lt;/a&gt;, and until recently &lt;a href=&#34;https://en.wikipedia.org/wiki/GraphQL&#34;&gt;GraphQL&lt;/a&gt;. Instead of declaring a winning design style, I believe that each one of these design styles stands its ground, and it depends on the use case &lt;a href=&#34;https://nordicapis.com/when-to-use-what-rest-graphql-webhooks-grpc/&#34;&gt;when to use which style&lt;/a&gt;.
-&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>Building Serverless Apps Using Stackery</title>
-      <link>https://rupakganguly.com/posts/building-serverless-apps-using-stackery/</link>
-      <pubDate>Fri, 21 Sep 2018 14:52:28 -0400</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/building-serverless-apps-using-stackery/</guid>
-      <description>This is a multi-part blog series that will explore building serverless application with Stackery. In this post, the first part in the series, we discuss why Stackery is a great platform for visually building and deploying serverless applications on AWS. We will also look at setting up Stackery, linking an AWS account securely with least privileges, and using a boilerplate template to build and deploy a serverless application to AWS.</description>
-    </item>
-    
-    <item>
-      <title>Monitoring Docker Services With Prometheus</title>
-      <link>https://rupakganguly.com/posts/monitoring-docker-services-with-prometheus/</link>
-      <pubDate>Tue, 21 Jul 2015 14:08:43 -0400</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/monitoring-docker-services-with-prometheus/</guid>
-      <description>With the advent of the &amp;lsquo;micro-services&amp;rsquo; architecture and the evolving trend for using Docker, monolithic applications are being broken up into smaller and independent services. The idea is to keep the services small so that small groups of developers can work on them, upgrade or patch them quickly, and build &amp;amp; release them continuously. Although that vision is promising, it introduces complexity as the number of services grow. With that also grows the need to monitor these services around the clock, to maintain the healthy functioning of the application.</description>
-    </item>
-    
-    <item>
-      <title>Lorry.io: Pathway to Docker Composable Apps</title>
-      <link>https://rupakganguly.com/posts/lorry-io-pathway-to-docker-composable-apps/</link>
-      <pubDate>Tue, 26 May 2015 13:26:19 -0400</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/lorry-io-pathway-to-docker-composable-apps/</guid>
-      <description>Recently, Docker released the Compose tool for defining and running complex applications with Docker. The basic component of that tool is the file, docker-compose.yml. We at CenturyLink were big fans of Fig, the basis for Compose and the docker-compose.yml, but always envisioned a utility that could facilitate creating the docker-compose.yml files easily and intuitively.
- From that idea, we are happy to announce our latest project, Lorry.io, a docker-compose.yml validator, editor and composer.</description>
-    </item>
-    
-    <item>
-      <title>Managing Application Code in Linux Containers</title>
-      <link>https://rupakganguly.com/posts/managing-application-code-in-linux-containers/</link>
-      <pubDate>Fri, 10 Oct 2014 13:31:40 -0400</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/managing-application-code-in-linux-containers/</guid>
-      <description>Many developers have heard of Linux containers and Docker. But how do you deploy your code to an application running in Linux containers?
-Let&amp;rsquo;s go over that in this article, using a very simple yet effective workflow. We&amp;rsquo;ll focus on WordPress, but these principles can be used with Ruby, Python, or even Go applications.
-I think most of the time, users need to manage Wordpress for adding/updating plugins, themes etc.</description>
-    </item>
-    
-  </channel>
+	<channel>
+		<title>Development on Rupak Ganguly</title>
+		<link>https://rupakganguly.com/tags/development/</link>
+		<description>Recent content in Development on Rupak Ganguly</description>
+		<generator>Hugo</generator>
+		<language>en-US</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 17 Dec 2024 16:44:43 -0500</lastBuildDate>
+		
+			<atom:link href="https://rupakganguly.com/tags/development/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Practical Guide to AI Assisted Development: Enhancing a Web App With Cursor AI</title>
+				<link>https://rupakganguly.com/posts/practical-guide-to-ai-assisted-development-enhancing-a-web-app-with-cursor-ai/</link>
+				<pubDate>Tue, 17 Dec 2024 16:44:43 -0500</pubDate>
+				<guid>https://rupakganguly.com/posts/practical-guide-to-ai-assisted-development-enhancing-a-web-app-with-cursor-ai/</guid>
+				<description>&lt;p&gt;AI-powered development tools are revolutionizing how developers write and maintain code. In this hands-on tutorial, we&amp;rsquo;ll explore how to use Cursor AI Assistant to enhance a simple Todo list application with new features and improvements. Whether you&amp;rsquo;re new to AI coding assistants or looking to level up your development workflow, this guide will show you practical examples of using Cursor AI for iterative development, debugging, and feature implementation.&lt;/p&gt;&#xA;&lt;p&gt;We&amp;rsquo;ll take an existing Todo list application and walk through adding new functionality like filtering, improving the UI layout, implementing a color theme, and fixing runtime errors - all with the help of Cursor AI. You&amp;rsquo;ll learn how to effectively prompt Cursor AI, review suggested changes, and validate the results. By the end, you&amp;rsquo;ll have a good understanding of how AI assistants like Cursor AI can accelerate your development process while maintaining code quality.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>The Comprehensive Guide to Leveraging AI Tools: From Chatbots to Code Assistants</title>
+				<link>https://rupakganguly.com/posts/the-comprehensive-guide-to-leveraging-ai-tools-from-chatbots-to-code-assistants/</link>
+				<pubDate>Thu, 12 Dec 2024 17:54:10 -0500</pubDate>
+				<guid>https://rupakganguly.com/posts/the-comprehensive-guide-to-leveraging-ai-tools-from-chatbots-to-code-assistants/</guid>
+				<description>&lt;p&gt;AI has been the hype since Chat-GPT commoditized the use of its AI chatbot. Soon after, many AI chatbots followed suit, including Microsoft Copilot, Google Gemini, Anthropic Claude, etc. Many new applications and startups using these AI APIs sprung up as well.&lt;/p&gt;&#xA;&lt;p&gt;There are a lot of terminologies in play, and it gets confusing very fast. My goal has always been to make complex things easy to understand and break them into small digestible chunks that can be then delved into individually.&lt;/p&gt;&#xA;&lt;p&gt;The article&amp;rsquo;s core focus is on making AI accessible and practical for everyone, breaking down complex concepts, and emphasizing that AI is not just another tech hype but a revolutionary technology that everyone should understand. I also list some of the AI tools that I have been playing with that will give you an idea of the leverage you can get with using these tools.&lt;/p&gt;&#xA;&lt;p&gt;AI is a huge revolution, and it should not be limited to the technical folks but should be understood and leveraged by everyone.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Master AI: The Ultimate Learning Plan for Beginners (2024 Guide)</title>
+				<link>https://rupakganguly.com/posts/master-ai-the-ultimate-learning-plan-for-beginners-2024-guide/</link>
+				<pubDate>Thu, 05 Dec 2024 12:46:50 -0500</pubDate>
+				<guid>https://rupakganguly.com/posts/master-ai-the-ultimate-learning-plan-for-beginners-2024-guide/</guid>
+				<description>&lt;p&gt;It is overwhelming to start anything, but getting started in a large and diverse space like AI has been challenging for many. The AI technology space is advancing at an accelerated speed, so the time to get started is now. This article is a set of recommendations, suggestions, and ideas for an AI learning plan for beginners. I hope you find this article useful if you have been wondering when and how to start.&lt;/p&gt;&#xA;&lt;p&gt;The article&amp;rsquo;s core focus is on providing a structured learning path for AI beginners, covering everything from programming fundamentals to advanced AI technologies.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Building a web app using AI without the prompt engineering headaches</title>
+				<link>https://rupakganguly.com/posts/building-a-web-app-using-ai-without-the-prompt-engineering-headaches/</link>
+				<pubDate>Sat, 16 Nov 2024 15:12:52 -0500</pubDate>
+				<guid>https://rupakganguly.com/posts/building-a-web-app-using-ai-without-the-prompt-engineering-headaches/</guid>
+				<description>&lt;p&gt;With the advent of AI chatbots, many have been using it to write code and develop apps. But, in reality (at least in my experience), it has been a huge disappointment. The technology is great but works well in the hands of people who know how to use it. A lot has been talked about ‘prompt engineering’ which is at the core of making these AI chatbots respond in a more productive way.&lt;/p&gt;&#xA;&lt;p&gt;I have tried creating apps using these AI chatbots but it is a pain. It is a nerve wreaking back and forth prompt writing in chat, and copy/paste in the code base. And, the code never works as expected. It is tough to progressively build on your app using the chatbots because the chatbots are unaware of your full code base.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Building an API using the Swagger toolchain</title>
+				<link>https://rupakganguly.com/posts/building-an-api-using-the-swagger-toolchain/</link>
+				<pubDate>Wed, 03 Oct 2018 00:29:37 -0400</pubDate>
+				<guid>https://rupakganguly.com/posts/building-an-api-using-the-swagger-toolchain/</guid>
+				<description>&lt;p&gt;We have been building APIs for ages, with varying standards and design styles - &lt;a href=&#34;https://en.wikipedia.org/wiki/SOAP&#34;&gt;SOAP&lt;/a&gt; web services, &lt;a href=&#34;https://en.wikipedia.org/wiki/GRPC&#34;&gt;gRPC&lt;/a&gt;, &lt;a href=&#34;https://en.wikipedia.org/wiki/Representational_state_transfer&#34;&gt;REST&lt;/a&gt;, and until recently &lt;a href=&#34;https://en.wikipedia.org/wiki/GraphQL&#34;&gt;GraphQL&lt;/a&gt;. Instead of declaring a winning design style, I believe that each one of these design styles stands its ground, and it depends on the use case &lt;a href=&#34;https://nordicapis.com/when-to-use-what-rest-graphql-webhooks-grpc/&#34;&gt;when to use which style&lt;/a&gt;.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Building Serverless Apps Using Stackery</title>
+				<link>https://rupakganguly.com/posts/building-serverless-apps-using-stackery/</link>
+				<pubDate>Fri, 21 Sep 2018 14:52:28 -0400</pubDate>
+				<guid>https://rupakganguly.com/posts/building-serverless-apps-using-stackery/</guid>
+				<description>&lt;p&gt;This is a multi-part blog series that will explore building serverless application with Stackery. In this post, the first part in the series, we discuss why Stackery is a great platform for visually building and deploying serverless applications on AWS. We will also look at setting up Stackery, linking an AWS account securely with least privileges, and using a boilerplate template to build and deploy a serverless application to AWS.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Monitoring Docker Services With Prometheus</title>
+				<link>https://rupakganguly.com/posts/monitoring-docker-services-with-prometheus/</link>
+				<pubDate>Tue, 21 Jul 2015 14:08:43 -0400</pubDate>
+				<guid>https://rupakganguly.com/posts/monitoring-docker-services-with-prometheus/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://user-images.githubusercontent.com/8188/45176479-1b14bc80-b1de-11e8-8b8d-c9890e21fabb.png&#34; alt=&#34;Prometheus and Docker&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt;With the advent of the &amp;lsquo;micro-services&amp;rsquo; architecture and the evolving trend for using Docker, monolithic applications are being broken up into smaller and independent services. The idea is to keep the services small so that small groups of developers can work on them, upgrade or patch them quickly, and build &amp;amp; release them continuously. Although that vision is promising, it introduces complexity as the number of services grow. With that also grows the need to monitor these services around the clock, to maintain the healthy functioning of the application.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Lorry.io: Pathway to Docker Composable Apps</title>
+				<link>https://rupakganguly.com/posts/lorry-io-pathway-to-docker-composable-apps/</link>
+				<pubDate>Tue, 26 May 2015 13:26:19 -0400</pubDate>
+				<guid>https://rupakganguly.com/posts/lorry-io-pathway-to-docker-composable-apps/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://user-images.githubusercontent.com/8188/45174150-1a792780-b1d8-11e8-9eae-2172bde1ad38.png&#34; alt=&#34;Lorry.io&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt;Recently, Docker released the &lt;a href=&#34;http://blog.docker.com/tag/docker-compose/&#34;&gt;Compose&lt;/a&gt; tool for defining and running complex applications with Docker. The basic component of that tool is the file, &lt;code&gt;docker-compose.yml&lt;/code&gt;. We at CenturyLink were big fans of &lt;a href=&#34;http://www.fig.sh/&#34;&gt;Fig&lt;/a&gt;, the basis for Compose and the &lt;code&gt;docker-compose.yml&lt;/code&gt;, but always envisioned a utility that could facilitate creating the &lt;code&gt;docker-compose.yml&lt;/code&gt; files easily and intuitively.&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;From that idea, we are happy to announce our latest project, &lt;a href=&#34;https://lorry.io&#34;&gt;Lorry.io&lt;/a&gt;, a &lt;code&gt;docker-compose.yml&lt;/code&gt; validator, editor and composer.&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+			</item>
+			<item>
+				<title>Managing Application Code in Linux Containers</title>
+				<link>https://rupakganguly.com/posts/managing-application-code-in-linux-containers/</link>
+				<pubDate>Fri, 10 Oct 2014 13:31:40 -0400</pubDate>
+				<guid>https://rupakganguly.com/posts/managing-application-code-in-linux-containers/</guid>
+				<description>&lt;p&gt;Many developers have heard of Linux containers and Docker. But how do you deploy your code to an application running in Linux containers?&lt;/p&gt;&#xA;&lt;p&gt;Let&amp;rsquo;s go over that in this article, using a very simple yet effective workflow. We&amp;rsquo;ll focus on WordPress, but these principles can be used with Ruby, Python, or even Go applications.&lt;/p&gt;&#xA;&lt;p&gt;I think most of the time, users need to manage Wordpress for adding/updating plugins, themes etc. Although, the same can be achieved via the WordPress UI, we will use it as a simple use case to demonstrate propogating code changes to the WordPress application.&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>

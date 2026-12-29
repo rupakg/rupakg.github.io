@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-us">
+<html lang="en-US">
     
     
 
@@ -11,7 +11,7 @@
 <meta http-equiv="Cache-Control" content="public" />
 <!-- Enable responsiveness on mobile devices -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="Hugo 0.48" />
+<meta name="generator" content="Hugo 0.173.2">
 
     
     
@@ -32,15 +32,29 @@
 <meta property="author" content="Rupak Ganguly">
 <meta property="article:author" content="Rupak Ganguly">
 
-<meta name="twitter:card" content="summary"/>
-<meta name="twitter:title" content="The Blueprint: Writing a Directive That Acts Like an Employee Manual"/>
-<meta name="twitter:description" content="Why &#39;just ask ChatGPT&#39; fails for repeating workflows, and how a Markdown directive — a permanent employee manual for your AI agents — turns a probabilistic model into a reliable, self-improving system. Part 2 of the AI newsletter automation series."/>
 
-<meta property="og:title" content="The Blueprint: Writing a Directive That Acts Like an Employee Manual" />
-<meta property="og:description" content="Why &#39;just ask ChatGPT&#39; fails for repeating workflows, and how a Markdown directive — a permanent employee manual for your AI agents — turns a probabilistic model into a reliable, self-improving system. Part 2 of the AI newsletter automation series." />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://rupakganguly.com/posts/the-blueprint-writing-a-directive-that-acts-like-an-employee-manual/" /><meta property="article:published_time" content="2026-07-29T14:14:20&#43;00:00"/>
-<meta property="article:modified_time" content="2026-07-29T14:14:20&#43;00:00"/>
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="The Blueprint: Writing a Directive That Acts Like an Employee Manual">
+	<meta name="twitter:description" content="Why &#39;just ask ChatGPT&#39; fails for repeating workflows, and how a Markdown directive — a permanent employee manual for your AI agents — turns a probabilistic model into a reliable, self-improving system. Part 2 of the AI newsletter automation series.">
+			<meta name="twitter:site" content="@rupakg">
+
+<meta property="og:url" content="https://rupakganguly.com/posts/the-blueprint-writing-a-directive-that-acts-like-an-employee-manual/">
+	<meta property="og:site_name" content="Rupak Ganguly">
+	<meta property="og:title" content="The Blueprint: Writing a Directive That Acts Like an Employee Manual">
+	<meta property="og:description" content="Why &#39;just ask ChatGPT&#39; fails for repeating workflows, and how a Markdown directive — a permanent employee manual for your AI agents — turns a probabilistic model into a reliable, self-improving system. Part 2 of the AI newsletter automation series.">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2026-07-29T14:14:20+00:00">
+		<meta property="article:modified_time" content="2026-07-29T14:14:20+00:00">
+		<meta property="article:tag" content="AI">
+		<meta property="article:tag" content="Ai Development">
+		<meta property="article:tag" content="AgenticAI">
+		<meta property="article:tag" content="AIWorkflow">
+		<meta property="article:tag" content="Agents">
+		<meta property="article:tag" content="Ai Tools">
+
+
 
     <!-- Color scheme: apply the reader's choice before the page paints -->
     <meta name="color-scheme" content="light dark">
@@ -257,13 +271,13 @@
   <div class="article__labels">
     
     
-<a class="pill" href="/categories/ai">AI</a>
-
-<a class="pill" href="/categories/aiworkflow">AIWorkflow</a>
-
 <a class="pill" href="/categories/agenticai">AgenticAI</a>
 
 <a class="pill" href="/categories/agents">Agents</a>
+
+<a class="pill" href="/categories/ai">AI</a>
+
+<a class="pill" href="/categories/aiworkflow">AIWorkflow</a>
 
 <a class="pill" href="/categories/development">Development</a>
 
@@ -311,149 +325,78 @@
   <div class="post">
     
 <p>Six months ago, I tried the obvious thing: I pasted my newsletter template into ChatGPT and asked it to research and write the week&rsquo;s edition.</p>
-
 <p>It gave me something that looked like a newsletter. Professional formatting. Five sections. Even a few bullet points with numbers in them. But it was wrong in ways that were subtle and maddening. It included stories from two weeks ago. It repeated an item I&rsquo;d covered in the previous edition. The summary and the bullets said the same thing in different words. The tone was off. It didn&rsquo;t sound like me.</p>
-
 <p>I fixed it manually. And the next week, I did the same thing again. And the week after that.</p>
-
 <p>The problem wasn&rsquo;t the model. The problem was that I was treating a repeating process like a one-time prompt.</p>
-
-<p></p>
-
-<p><img src="/img/series-hero-header-part1.svg" alt="Part 1 of the 5-part blog series" /></p>
-
+<p><img src="/img/series-hero-header-part1.svg" alt="Part 1 of the 5-part blog series"></p>
 <p><em>[Part 1 of the 5-part blog series]</em></p>
-
 <blockquote>
 <p><em>If you missed the intro post <a href="https://rupakganguly.com/posts/i-stopped-writing-my-newsletter-an-ai-system-does-it-now/">I Stopped Writing My Newsletter. An AI System Does It Now.</a>, that&rsquo;s the right place to start. It covers the full system at a high level and explains why I built it the way I did.</em></p>
 </blockquote>
-
-<hr />
-
+<hr>
 <h2 id="why-just-ask-chatgpt-fails-for-repeating-workflows">Why &ldquo;Just Ask ChatGPT&rdquo; Fails for Repeating Workflows</h2>
-
 <p>There&rsquo;s a number I keep coming back to: 90% accuracy per step compounds to 59% success over five steps.</p>
-
 <p>That&rsquo;s not a knock on LLMs. That&rsquo;s the math of any probabilistic system running without guardrails. If a model gets a fact right 90% of the time, strings five of those judgments together and you&rsquo;ve got barely coin-flip odds that the output is correct end-to-end.</p>
-
 <p>LLMs are probabilistic. They&rsquo;re excellent at judgment calls, synthesis, and language. But business logic is deterministic. It has rules. Rules like: &ldquo;all news items must have a published date within Saturday to Friday of the target week.&rdquo; Or: &ldquo;never repeat a headline that ran in last week&rsquo;s newsletter.&rdquo; Or: &ldquo;the summary and bullet points cannot say the same thing twice.&rdquo;</p>
-
 <p>These aren&rsquo;t style preferences. They&rsquo;re quality gates. And quality gates need to be written down somewhere permanent, enforced every single run, not just when they happen to fit inside a prompt you typed this Tuesday.</p>
-
 <p>The mismatch between probabilistic AI and deterministic business logic is the real design problem. Not the model. Not the tools. The architecture.</p>
-
-<hr />
-
+<hr>
 <h2 id="the-3-layer-architecture-that-actually-holds-up">The 3-Layer Architecture That Actually Holds Up</h2>
-
 <p>The system I built to run my newsletter rests on three layers. Each one has a single job.</p>
-
 <p><strong>Layer 1 is the Directive.</strong> This is a Markdown file that lives in <code>directives/write_ai_news_newsletter.md</code>. Think of it as the permanent employee manual for your newsletter. It defines the goal, the inputs, the newsletter structure, the tone and voice guidelines, the sources to check, the sources to exclude, what to do during a slow news week, what to do when a story straddles two categories. It doesn&rsquo;t change week to week. It&rsquo;s the standing instruction set.</p>
-
 <p><strong>Layer 2 is Orchestration.</strong> This is Claude acting as the intelligent decision-maker. Not doing the work. Making routing decisions. Reading the directive, calling the right agents in the right order, handling errors, checking for edge cases. Claude&rsquo;s job at this layer is judgment, not execution. And because judgment is exactly what probabilistic systems are good at, this layer works.</p>
-
 <p><strong>Layer 3 is Execution.</strong> The actual work gets done by Claude subagents and Python scripts. Subagents handle AI-powered tasks: research, writing, publishing. Python scripts handle deterministic operations: date calculations, Notion API calls, hero image compositing. The split is intentional. AI does what AI is good at. Deterministic code does what deterministic code is good at.</p>
-
 <p>The insight that ties it together: <strong>push complexity into deterministic code so Claude focuses on decision-making.</strong> Every rule you move out of a runtime prompt and into a directive or a script is a rule that will be enforced the same way every single time.</p>
-
-<p><img src="/img/part1-3layer-architecture.svg" alt="The 3-Layer Architecture" /></p>
-
+<p><img src="/img/part1-3layer-architecture.svg" alt="The 3-Layer Architecture"></p>
 <p><em>[The 3-Layer Architecture]</em></p>
-
-<hr />
-
+<hr>
 <h2 id="deep-dive-what-s-actually-in-the-newsletter-directive">Deep Dive: What&rsquo;s Actually in the Newsletter Directive</h2>
-
 <p>The directive file isn&rsquo;t a prompt. It doesn&rsquo;t start with &ldquo;You are a helpful assistant.&rdquo; It reads more like a policy document that a mid-level employee would use to do their job without having to ask questions.</p>
-
 <p>Here&rsquo;s what it defines:</p>
-
 <p><strong>The goal and inputs.</strong> The newsletter covers AI news from Saturday to Friday of the previous week. The input is a Friday date. The date range is calculated from that date. That sounds simple until you realize that without this explicit rule, the researcher agent will happily include articles from three weeks ago because they happened to come up in a search.</p>
-
 <p><strong>The newsletter structure.</strong> Four main sections, defined by category: AI and ML Breakthroughs, Major Tech Company Strategic Moves, Emerging Tech Trends and Potential Impact, Developer Tooling and Automation. Each section has guidance on what belongs there and what doesn&rsquo;t.</p>
-
 <p><strong>The No Repeat rule.</strong> Before gathering any news, the researcher agent reads the most recent processed newsletter from <code>.tmp/newsletter-publisher/</code>. It extracts every headline that ran. Then it excludes all of those items from the new edition, even if there&rsquo;s follow-up coverage. Readers who follow every week already saw them. Repeating items wastes their time.</p>
-
 <p><strong>The duplication rule.</strong> The summary paragraph and the bullet points under each news item must not say the same thing. The summary answers &ldquo;so what.&rdquo; The bullets answer &ldquo;here&rsquo;s the evidence.&rdquo; This is written out explicitly with a bad example and a good example in the directive, because without it, LLMs default to restating the summary in bullet form.</p>
-
 <p><strong>Date-range enforcement.</strong> Every news item must have a published date within the Saturday-to-Friday window. Items outside that range get excluded. Not softened. Excluded. This is a hard rule, not a preference.</p>
-
 <p><strong>Edge cases.</strong> What to do on a slow news week. What to do when a major story breaks mid-week. What to do when a story fits two categories equally. These aren&rsquo;t hypothetical. They&rsquo;re documented because they happened.</p>
-
 <p><strong>Excluded sources.</strong> Bloomberg, Forbes, Reuters, individual LinkedIn posts (unless from a verified author). Listed explicitly because &ldquo;use reputable sources&rdquo; is too vague to enforce.</p>
-
 <p><strong>Tone and voice guidelines.</strong> The directive points to two separate files: <code>directives/output-styles/executive.md</code> for newsletter tone, and <code>directives/output-styles/mytonevoice.md</code> for the blog posts. The researcher and writer agents read these before they produce any output.</p>
-
-<p><img src="/img/part1-directive-anatomy.svg" alt="Anatomy of a Directive" /></p>
-
+<p><img src="/img/part1-directive-anatomy.svg" alt="Anatomy of a Directive"></p>
 <p><em>[Anatomy of a Directive]</em></p>
-
-<hr />
-
+<hr>
 <h2 id="the-living-document-principle">The Living Document Principle</h2>
-
 <p>The directive I have today is not the directive I had in March.</p>
-
 <p>In March, the sub-bullet indentation in Notion and Substack was broken. Items rendered flat, no nesting, everything at the same depth. It looked good on the Markdown published to disk, but broke when published to Notion and Substack. I found the fix: convert 2-space indents to 4-space before publishing. I fixed the publisher agent. Then I documented the fix in the directive so that anyone reading it would understand why that pre-processing step exists.</p>
-
 <p>A few weeks later, I noticed that the researcher agent was pulling items from the previous newsletter and not catching all of them. It was checking the right file, but the exclusion logic was too loose. Fixed the agent&rsquo;s instructions. Added an explicit note to the directive: &ldquo;Exclude duplicate coverage — if a news item&rsquo;s core announcement was covered in the previous newsletter, do not include it even if there is follow-up coverage or ongoing discussion.&rdquo;</p>
-
 <p>The hero image agent once included keywords from items I&rsquo;d marked <code>[DO NOT PUBLISH]</code>. That&rsquo;s misleading: the keyword is on the cover image but the article was cut. Fixed it by adding a keyword filtering step. Added the rule to the directive.</p>
-
 <p>Not every update came from a break. Some came from thinking more carefully about what &ldquo;good&rdquo; actually means. The Related Articles section at the bottom of each newsletter pulls links from two places: my Substack archive and my personal blog at <code>rupakganguly.com/tags/ai/</code>.</p>
-
 <p>Early on, the writer agent would just grab recent posts and call it done. But readers who follow every edition started seeing the same blog posts recommended week after week. So I added a rule to the directive: check which blog posts appeared in the previous newsletter, then pick different ones. Also exclude any blog post older than one year. The agent now interleaves Substack editions with fresh blog posts in a rotating pattern, and the selection is different every week without me touching it.</p>
-
 <p>That&rsquo;s the kind of thing that gets built into a directive when you stop asking &ldquo;is it working?&rdquo; and start asking &ldquo;is it good?&rdquo;</p>
-
 <p>Every one of these became a permanent improvement. The directive is now the accumulated knowledge of six months of edge cases. The agent running today has all of that context baked in from the first line it reads.</p>
-
 <p>This is what I mean by <strong>self-annealing</strong>. The system gets smarter because every failure becomes a documented update. Not a workaround buried in a prompt. A standing rule in the instruction set.</p>
-
-<hr />
-
+<hr>
 <h2 id="how-to-write-your-first-directive-for-any-repeating-task">How to Write Your First Directive for Any Repeating Task</h2>
-
 <p>I&rsquo;ve started using this same pattern for other workflows: a lead generation pipeline, a blog post series, competitive research reports. The structure that works is always the same:</p>
-
 <p><strong>Goal.</strong> One sentence. What does this process produce, and for whom?</p>
-
 <p><strong>Inputs.</strong> What does the process need to start? Be specific. &ldquo;A date&rdquo; is not as good as &ldquo;the Friday date of the week being covered, used to calculate the Saturday-to-Friday news window.&rdquo;</p>
-
 <p><strong>Output format.</strong> What does done look like? Include structure, section names, file paths, formatting requirements. If the output goes somewhere specific (Notion, Substack, disk), define where and in what format.</p>
-
 <p><strong>Tone and voice.</strong> If this process produces written content, point to voice guidelines. Don&rsquo;t embed them in the directive. Keep them in separate files that multiple processes can reference. Rinse and repeat using more examples from my new articles look like. Keep enhancing, keep refining.</p>
-
 <p><strong>Rules and quality gates.</strong> This is where most directives are too thin. Write out every rule you&rsquo;d catch yourself enforcing manually: the no-repeat rule, the date-range check, the duplication check, the excluded sources. If you&rsquo;ve ever fixed something manually more than once, that fix belongs in the directive.</p>
-
 <p><strong>Edge cases.</strong> Document the non-obvious situations. Slow week. Major breaking news. Story that spans categories. Rate limit on a source. What does the right behavior look like in each case?</p>
-
 <p><strong>A quality checklist at the end.</strong> The agent reads this before it considers the task complete. It&rsquo;s a forcing function to catch the things that are easy to skip. My newsletter directive&rsquo;s checklist includes: verify all news items have a published date within the week&rsquo;s range, verify no items duplicate last week&rsquo;s newsletter, verify the summary and bullets don&rsquo;t repeat each other, check the tone guidelines one more time and remove any AI slop.</p>
-
-<hr />
-
+<hr>
 <h2 id="what-this-changes">What This Changes</h2>
-
 <p>The first time I ran the system and walked away while it researched, wrote, and produced a draft that was actually good, I felt something close to relief. Not amazement. Relief.</p>
-
 <p>Because it had been a grind. Not the thinking part. The mechanical overhead around the thinking part. The checking, the formatting, the de-duplicating, the worrying about whether I&rsquo;d missed something.</p>
-
 <p>The directive offloaded all of that. The thinking still happens, by me, when I review the draft. But the mechanical scaffolding runs itself.</p>
-
 <p>That&rsquo;s the real shift. <strong>You&rsquo;re not delegating your judgment</strong>. <strong>You&rsquo;re delegating the process that surrounds your judgment</strong>. And to delegate a process, you have to write it down. You have to understand it well enough to put it in a document that a mid-level employee could follow without you in the room.</p>
-
 <p><strong>If you can&rsquo;t write the directive, you&rsquo;re not ready to automate the task. You just don&rsquo;t know the process well enough yet.</strong></p>
-
-<hr />
-
+<hr>
 <blockquote>
 <p><em>If you missed the intro post <a href="https://rupakganguly.com/posts/i-stopped-writing-my-newsletter-an-ai-system-does-it-now/">I Stopped Writing My Newsletter. An AI System Does It Now.</a>, that&rsquo;s the right place to start. It covers the full system at a high level and explains why I built it the way I did.</em></p>
 </blockquote>
-
 <p>In Part 2, I&rsquo;ll go deep on the skill: the single <code>/ai-newsletter</code> command that activates the entire pipeline. It has a command tree with 10-plus sub-commands, a Draft-First Check that prevents wasted work when you&rsquo;re iterating on a draft, and a marker system that lets you control the draft with editorial annotations. You&rsquo;ll also see how natural language works just as well as the slash commands, and why that matters for anyone who isn&rsquo;t an engineer.</p>
-
-<hr />
-
+<hr>
 <p><em>If you want to see the newsletter this system produces, subscribe at <a href="https://rupakganguly.substack.com">rupakganguly.substack.com</a>. If you&rsquo;re building something similar or have hit a wall trying, I&rsquo;d genuinely like to hear what broke.</em></p>
 
   </div>

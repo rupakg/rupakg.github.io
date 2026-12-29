@@ -1,28 +1,24 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Cloving.ai on Rupak Ganguly</title>
-    <link>https://rupakganguly.com/tags/cloving.ai/</link>
-    <description>Recent content in Cloving.ai on Rupak Ganguly</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>en-us</language>
-    <lastBuildDate>Sat, 16 Nov 2024 15:12:52 -0500</lastBuildDate>
-    
-	<atom:link href="https://rupakganguly.com/tags/cloving.ai/index.xml" rel="self" type="application/rss+xml" />
-    
-    
-    <item>
-      <title>Building a web app using AI without the prompt engineering headaches</title>
-      <link>https://rupakganguly.com/posts/building-a-web-app-using-ai-without-the-prompt-engineering-headaches/</link>
-      <pubDate>Sat, 16 Nov 2024 15:12:52 -0500</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/building-a-web-app-using-ai-without-the-prompt-engineering-headaches/</guid>
-      <description>&lt;p&gt;With the advent of AI chatbots, many have been using it to write code and develop apps. But, in reality (at least in my experience), it has been a huge disappointment. The technology is great but works well in the hands of people who know how to use it. A lot has been talked about ‘prompt engineering’ which is at the core of making these AI chatbots respond in a more productive way.&lt;/p&gt;
-
-&lt;p&gt;I have tried creating apps using these AI chatbots but it is a pain. It is a nerve wreaking back and forth prompt writing in chat, and copy/paste in the code base. And, the code never works as expected. It is tough to progressively build on your app using the chatbots because the chatbots are unaware of your full code base.&lt;/p&gt;
-
-&lt;p&gt;&lt;/p&gt;</description>
-    </item>
-    
-  </channel>
+	<channel>
+		<title>Cloving.ai on Rupak Ganguly</title>
+		<link>https://rupakganguly.com/tags/cloving.ai/</link>
+		<description>Recent content in Cloving.ai on Rupak Ganguly</description>
+		<generator>Hugo</generator>
+		<language>en-US</language>
+		
+		
+		
+		
+			<lastBuildDate>Sat, 16 Nov 2024 15:12:52 -0500</lastBuildDate>
+		
+			<atom:link href="https://rupakganguly.com/tags/cloving.ai/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Building a web app using AI without the prompt engineering headaches</title>
+				<link>https://rupakganguly.com/posts/building-a-web-app-using-ai-without-the-prompt-engineering-headaches/</link>
+				<pubDate>Sat, 16 Nov 2024 15:12:52 -0500</pubDate>
+				<guid>https://rupakganguly.com/posts/building-a-web-app-using-ai-without-the-prompt-engineering-headaches/</guid>
+				<description>&lt;p&gt;With the advent of AI chatbots, many have been using it to write code and develop apps. But, in reality (at least in my experience), it has been a huge disappointment. The technology is great but works well in the hands of people who know how to use it. A lot has been talked about ‘prompt engineering’ which is at the core of making these AI chatbots respond in a more productive way.&lt;/p&gt;&#xA;&lt;p&gt;I have tried creating apps using these AI chatbots but it is a pain. It is a nerve wreaking back and forth prompt writing in chat, and copy/paste in the code base. And, the code never works as expected. It is tough to progressively build on your app using the chatbots because the chatbots are unaware of your full code base.&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>

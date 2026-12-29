@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-us">
+<html lang="en-US">
     
     
 
@@ -11,7 +11,7 @@
 <meta http-equiv="Cache-Control" content="public" />
 <!-- Enable responsiveness on mobile devices -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="Hugo 0.48" />
+<meta name="generator" content="Hugo 0.173.2">
 
     
     
@@ -32,15 +32,27 @@
 <meta property="author" content="Rupak Ganguly">
 <meta property="article:author" content="Rupak Ganguly">
 
-<meta name="twitter:card" content="summary"/>
-<meta name="twitter:title" content="How to build a Serverless Alexa Skill"/>
-<meta name="twitter:description" content="Building an Alexa skill using serverless for accessing meetups data."/>
 
-<meta property="og:title" content="How to build a Serverless Alexa Skill" />
-<meta property="og:description" content="Building an Alexa skill using serverless for accessing meetups data." />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://rupakganguly.com/posts/how-to-build-a-serverless-alexa-skill/" /><meta property="article:published_time" content="2018-08-29T17:29:03-04:00"/>
-<meta property="article:modified_time" content="2018-08-29T17:29:03-04:00"/>
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="How to build a Serverless Alexa Skill">
+	<meta name="twitter:description" content="Building an Alexa skill using serverless for accessing meetups data.">
+			<meta name="twitter:site" content="@rupakg">
+
+<meta property="og:url" content="https://rupakganguly.com/posts/how-to-build-a-serverless-alexa-skill/">
+	<meta property="og:site_name" content="Rupak Ganguly">
+	<meta property="og:title" content="How to build a Serverless Alexa Skill">
+	<meta property="og:description" content="Building an Alexa skill using serverless for accessing meetups data.">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2018-08-29T17:29:03-04:00">
+		<meta property="article:modified_time" content="2018-08-29T17:29:03-04:00">
+		<meta property="article:tag" content="Serverless">
+		<meta property="article:tag" content="Alexa">
+		<meta property="article:tag" content="Alexa Skill">
+		<meta property="article:tag" content="Voice Apps">
+
+
 
     <!-- Color scheme: apply the reader's choice before the page paints -->
     <meta name="color-scheme" content="light dark">
@@ -328,19 +340,12 @@
 
   <div class="post">
     
-<p>When I was a kid, I was intrigued by the Starship Enterprise&rsquo;s onboard computer featured in the science fiction series Star Trek. Although cheeky at times in its portrayal of technologies beyond our imagination, the voice-controlled computer always made me wonder. And, here we are in the same lifetime, realizing similar technologies - inside our homes, on a small device&hellip; Amazing, I think! 🖖
-</p>
-
+<p>When I was a kid, I was intrigued by the Starship Enterprise&rsquo;s onboard computer featured in the science fiction series Star Trek. Although cheeky at times in its portrayal of technologies beyond our imagination, the voice-controlled computer always made me wonder. And, here we are in the same lifetime, realizing similar technologies - inside our homes, on a small device&hellip; Amazing, I think! 🖖</p>
 <p>Let&rsquo;s build ourselves a custom skill for Alexa. Let me show you how.</p>
-
-<p><img src="https://user-images.githubusercontent.com/8188/44871267-4ccad800-ac60-11e8-8534-7c53df7c511b.png" alt="header image" /></p>
-
+<p><img src="https://user-images.githubusercontent.com/8188/44871267-4ccad800-ac60-11e8-8534-7c53df7c511b.png" alt="header image"></p>
 <p><em>[Photo by Andres Urena on Unsplash]</em></p>
-
 <p>In this post, we will build an Alexa skill to get meetup information. We will be using the Serverless Framework and the <a href="https://github.com/marcy-terui/serverless-alexa-skills">serverless-alexa-skills</a> plugin.</p>
-
 <p>We will cover:</p>
-
 <ul>
 <li>Creating a project</li>
 <li>Setting up the plugin</li>
@@ -350,13 +355,9 @@
 <li>Building and deploying the skill</li>
 <li>Testing the skill</li>
 </ul>
-
 <p>We have quite a bit of ground to cover so let&rsquo;s get started.</p>
-
 <h2 id="create-the-project">Create the project</h2>
-
 <p>To start off, let&rsquo;s create a serverless project using the <code>aws-nodejs</code> template:</p>
-
 <pre><code class="language-sh">$ sls create -t aws-nodejs --name sls-meetup-alexa-skill -p sls-meetup-alexa-skill
 
 Serverless: Generating boilerplate...
@@ -371,36 +372,22 @@ Serverless: Generating boilerplate in &quot;/Users/wixmac/Projects/webapps/iot-p
 
 Serverless: Successfully generated boilerplate for template: &quot;aws-nodejs&quot;
 </code></pre>
-
 <p><strong>Update 11/29/18</strong>: One of the readers &lsquo;mitravinda MK&rsquo; reported that using the Serverless Framework v.1.33.0 did not work for him. It worked when he downgraded to v1.32.0. See comment below for details.</p>
-
 <h2 id="add-the-alexa-skills-plugin">Add the Alexa skills plugin</h2>
-
 <p>Next, we will use the <a href="https://github.com/marcy-terui/serverless-alexa-skills">serverless-alexa-skills</a> plugin by Masashi Terui. It enables us to manage Alexa skills via the Serverless Framework. That is big deal. Without the plugin, you would have to set up the Alexa skill manually using the Amazon Alexa Skill Developer console.</p>
-
 <p>Let&rsquo;s install the <code>serverless-alexa-skills</code> plugin by running:</p>
-
 <pre><code>$ sls plugin install -n serverless-alexa-skills
 </code></pre>
-
 <p>This will add the plugin to the plugins section of the <code>serverless.yml</code> file:</p>
-
 <pre><code>plugins:
   - serverless-alexa-skills
 </code></pre>
-
 <p>Under the hood, the <code>serverless-alexa-skills</code> plugin uses the <a href="https://developer.amazon.com/docs/smapi/ask-cli-intro.html#smapi-intro">Alexa Skill Management API</a>. To be able to use the API, we will need to set up credentials with Amazon and authenticate with Amazon.</p>
-
 <h3 id="set-up-credentials">Set up credentials</h3>
-
 <p><strong>Login with Amazon</strong> is an OAuth2.0 single sign-on (SSO) system using your Amazon.com account.</p>
-
 <p>Get your credentials, by logging into the <a href="https://developer.amazon.com/">Amazon Developer Console</a>. Then, go to <strong>Login with Amazon</strong> from <strong>APPS &amp; SERVICES</strong> menu, and then click on <strong>Create a New Security Profile</strong>. Then, go to <strong>Web Settings</strong> menu item to create a new security profile.</p>
-
 <p>Leave the <code>Allowed Origins</code> empty. Enter <code>http://localhost:9000</code> in <code>Allowed Return URLs</code>.</p>
-
 <p>Write down your <code>Client ID</code>, <code>Client Secret</code> and the <code>Vendor ID</code> for the new security profile. You can <a href="https://developer.amazon.com/mycid.html">find</a> your <code>Vendor ID</code> as well. You can then set environment variables for each one of these secrets and then reference them in the <code>serverless.yml</code> file as shown below:</p>
-
 <pre><code class="language-yaml">custom:
   alexa:
     vendorId: ${env:AMAZON_VENDOR_ID}
@@ -408,48 +395,31 @@ Serverless: Successfully generated boilerplate for template: &quot;aws-nodejs&qu
     clientSecret: ${env:AMAZON_CLIENT_SECRET}
     localServerPort: 9000
 </code></pre>
-
 <p><strong>Note</strong>: If you change the port number from the default <code>3000</code>, then make sure to add an attribute of <code>localServerPort</code> to the <code>custom</code> block in the <code>serverless.yml</code> file, as shown above.</p>
-
 <h3 id="authenticating-with-amazon">Authenticating with Amazon</h3>
-
 <pre><code>$ sls alexa auth
 </code></pre>
-
 <p>This will open the Amazon.com login page in your browser and redirect you to <code>localhost:9000</code> after authenticating. If the authentication is successful, you&rsquo;ll see the message: &ldquo;Thank you for using Serverless Alexa Skills Plugin!!&rdquo;. The authentication call returns a security token that is used in subsequent calls made by the plugin.</p>
-
 <p><strong>Note</strong>: If you get an error in any of the commands, please execute the <code>sls alexa auth</code> command again. This is because the security token expires in 1 hour.</p>
-
 <h2 id="create-an-alexa-skill">Create an Alexa Skill</h2>
-
 <p>With the setup done, we can now go ahead and create an Alexa skill.</p>
-
 <pre><code>$ sls alexa create --name $YOUR_SKILL_NAME --locale $YOUR_SKILL_LOCALE --type $YOUR_SKILL_TYPE
 </code></pre>
-
 <p>where:</p>
-
 <ul>
 <li><strong>name</strong>: Name of the skill</li>
 <li><strong>locale</strong>: Locale of the skill (<code>en-US</code> for English)</li>
 <li><strong>type</strong>: Type of the skill (<code>custom</code> or <code>smartHome</code> or <code>video</code>)</li>
 </ul>
-
 <p>In our case, to create a new Alexa skill, run:</p>
-
 <pre><code>$ sls alexa create --name MeetupEvents --locale en-US --type custom
 
 Serverless: [Skill ID] amzn1.ask.skill.xxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxxx
 </code></pre>
-
 <p><strong>Note</strong>: The <code>Skill ID</code> for the newly created skill is printed out.</p>
-
 <h3 id="skill-manifest">Skill Manifest</h3>
-
 <p>Under the hood, the plugin uses the <a href="https://developer.amazon.com/docs/smapi/skill-operations.html#create-a-skill">Create Skill API</a> to create a skill, which in turn returns a <code>manifest</code>.</p>
-
 <p>The <code>manifest</code> can be viewed by running:</p>
-
 <pre><code>$ sls alexa manifests
 
 Serverless:
@@ -466,13 +436,9 @@ manifest:
     custom: {}
   manifestVersion: '1.0'
 </code></pre>
-
 <p><strong>Note</strong>: If you have other skills present, the information about those skills will be shown as well.</p>
-
 <h3 id="add-skill-configuration">Add Skill Configuration</h3>
-
 <p>In your <code>serverless.yml</code> file, add a new <code>skills</code> block and paste the <code>Skill ID</code> and the <code>manifest</code> section into it, as shown below:</p>
-
 <pre><code>custom:
   alexa:
     vendorId: ${env:AMAZON_VENDOR_ID}
@@ -490,22 +456,14 @@ manifest:
             custom: {}              
           manifestVersion: '1.0'
 </code></pre>
-
 <p>For details, check out the <a href="https://developer.amazon.com/docs/smapi/skill-manifest.html#sample-skill-manifests">full specs</a> for the manifest specs.</p>
-
 <p>With the new information added, let&rsquo;s update the skill by running:</p>
-
 <pre><code>$ sls alexa update
 </code></pre>
-
 <p><strong>Note</strong>: You can use the option <code>--dryRun</code> to simulate what the command will do instead of actually doing anything.</p>
-
 <h2 id="build-the-interaction-model">Build the Interaction Model</h2>
-
 <p>Next up, let&rsquo;s look at building the Interaction model for our skill. Our skill has a custom intent with a few samples as described by the <code>intents</code> section. We will also include a few standard Amazon intents namely, Help, Cancel and Stop.</p>
-
 <p>Let&rsquo;s add the interaction model for our skill in the <code>serverless.yml</code> file, as shown below:</p>
-
 <pre><code>        ...
         models:
           en-US:
@@ -526,41 +484,26 @@ manifest:
                   - name: AMAZON.StopIntent
                     samples: []
 </code></pre>
-
 <p><strong>Note:</strong> For details, check out the <a href="https://developer.amazon.com/docs/smapi/interaction-model-schema.html">Interaction Model Operations API</a> and the <a href="https://developer.amazon.com/docs/smapi/interaction-model-schema.html">interaction model schema</a>.</p>
-
 <p>Let&rsquo;s update the skill again by running:</p>
-
 <pre><code>$ sls alexa update
 </code></pre>
-
 <p>So now we have the configuration and the interaction model for the skill updated and ready to go.</p>
-
 <p>But, wait, we don&rsquo;t have any code backing up our skill. Let&rsquo;s do that next.</p>
-
 <h2 id="lambda-functions-for-the-intents">Lambda functions for the intents</h2>
-
 <p>Before we go any further, we need to write our Lambda function handlers for our skill intents in the <code>index.js</code> file.</p>
-
 <p>You can find the code for the lambda function <code>meetupHandler</code> <a href="https://github.com/rupakg/sls-meetup-alexa-skill/blob/master/index.js">here</a>.</p>
-
 <p>Once we are done with that we need to reference those Lambda functions in the <code>serverless.yml</code> file as shown below:</p>
-
 <pre><code>functions:
   meetupHandler:
     handler: index.meetupHandler
     events:
       - alexaSkill: amzn1.ask.skill.xxxxxx-xxxx-xxxx-xxxx-xxxxxxxxx
 </code></pre>
-
 <p><strong>Note</strong>: In this case, the Lambda functions are in the <code>index.js</code> file and the exported function is called <code>meetupHandler</code>.</p>
-
 <p>Now, let&rsquo;s deploy our Alexa Meetup skill app.</p>
-
 <h3 id="deploy-the-lambda-functions">Deploy the Lambda functions</h3>
-
 <p>The deploy command will zip up the code, and upload it to AWS. Then, it will map the function handler and give us an endpoint (ARN).</p>
-
 <pre><code>$ cd sls-meetup-alexa-skill 
 $ sls deploy
 
@@ -590,13 +533,9 @@ endpoints:
 functions:
   meetupHandler: sls-meetup-alexa-skill-dev-meetupHandler
 </code></pre>
-
 <p>That was easy!!! No clicking through AWS console screens to deploy your Lambda functions.</p>
-
 <p>Now, we need to get ARN for the Lambda function we just deployed. Go to the <a href="https://console.aws.amazon.com/lambda/">AWS Lambda service</a> and search for the Lambda function <code>sls-meetup-alexa-skill-dev-meetupHandler</code>. On the top-right corner of the screen, you will see the ARN.</p>
-
 <p>Grab the ARN and add it to the <code>manifest</code> section of the <code>serverless.yml</code> file, as shown below:</p>
-
 <pre><code>...
           apis:
             custom:
@@ -604,11 +543,8 @@ functions:
                 uri: arn:aws:lambda:&lt;AWS Region&gt;:&lt;AWS Account ID&gt;:function:sls-meetup-alexa-skill-dev-meetupHandler
 ...
 </code></pre>
-
 <p><strong>Note:</strong> Replace the <code>&lt;AWS Region&gt;</code> and <code>&lt;AWS Account ID&gt;</code> with real values for your AWS account.</p>
-
 <p>We made a lot updates to the <code>serverless.yml</code> file. Here is how it looks at the end:</p>
-
 <pre><code>service: sls-meetup-alexa-skill
 
 plugins:
@@ -665,25 +601,16 @@ functions:
     events:
       - alexaSkill: &lt;YOUR_SKILL_ID_HERE&gt;
 </code></pre>
-
 <h2 id="build-the-skill">Build the Skill</h2>
-
 <p>We will update the skill again by running:</p>
-
 <pre><code>$ sls alexa update
 </code></pre>
-
 <p>And, , we will build the Alexa skill.</p>
-
 <pre><code>$ sls alexa build
 </code></pre>
-
 <p><strong>Note</strong>: You can use the option <code>--dryRun</code> to simulate what the command will do intsead of actually doing it.</p>
-
 <h3 id="view-the-interaction-model">View the Interaction Model</h3>
-
 <p>Now that the skill has been built, we can see the interaction model, as follows:</p>
-
 <pre><code>$ sls alexa models
 
 Serverless:
@@ -708,64 +635,36 @@ interactionModel:
       - name: AMAZON.StopIntent
         samples: []
 </code></pre>
-
 <h2 id="preview-the-skill">Preview the Skill</h2>
-
 <p>Let&rsquo;s see what we have achieved so far. We have created an Alexa skill named MeetupEvents. Let&rsquo;s preview the skill we created on the Alexa Developer Console.</p>
-
-<p><img src="https://user-images.githubusercontent.com/8188/44305288-fa291c00-a341-11e8-9dfa-cecaa83579e1.png" alt="image" /></p>
-
+<p><img src="https://user-images.githubusercontent.com/8188/44305288-fa291c00-a341-11e8-9dfa-cecaa83579e1.png" alt="image"></p>
 <p>After the skill is built, we can see the Intents populated:</p>
-
-<p><img src="https://user-images.githubusercontent.com/8188/44305357-46289080-a343-11e8-9ff8-506fe47b2265.png" alt="image" /></p>
-
+<p><img src="https://user-images.githubusercontent.com/8188/44305357-46289080-a343-11e8-9ff8-506fe47b2265.png" alt="image"></p>
 <p>And, the MeetupIntent utterances are populated as well:</p>
-
-<p><img src="https://user-images.githubusercontent.com/8188/44305376-9f90bf80-a343-11e8-8931-6b2423beeb38.png" alt="image" /></p>
-
+<p><img src="https://user-images.githubusercontent.com/8188/44305376-9f90bf80-a343-11e8-8931-6b2423beeb38.png" alt="image"></p>
 <h2 id="test-the-skill">Test the Skill</h2>
-
 <p>First enable testing for the skill. We will be using the Alexa Simulator to test our skill.</p>
-
 <p>We start by typing <strong>meetup events</strong>, and we hear the welcome response.</p>
-
 <p>Then, we type in <strong>my events</strong>, and we hear the list of events.</p>
-
-<p><img src="https://user-images.githubusercontent.com/8188/44305392-3bbac680-a344-11e8-9660-114e70c02f39.png" alt="image" /></p>
-
+<p><img src="https://user-images.githubusercontent.com/8188/44305392-3bbac680-a344-11e8-9660-114e70c02f39.png" alt="image"></p>
 <p>And, we have a working Alexa Skill that speaks out the latest meetup events.</p>
-
 <h2 id="logs-and-cleanup">Logs and Cleanup</h2>
-
 <p>If can debug your skill Lambda functions by looking at the logs right from the terminal. And, then you can also cleanup everything after you are done.</p>
-
 <h3 id="logs">Logs</h3>
-
 <p>You can view the AWS CloudWatch logs from the terminal by running:</p>
-
 <pre><code>$ sls logs -f meetupHandler
 </code></pre>
-
 <h3 id="cleanup">Cleanup</h3>
-
 <p>You can delete the Alexa skill, by:</p>
-
 <pre><code>$ sls alexa delete --id &lt;skill_id&gt;
 </code></pre>
-
 <p>and, you can also cleanup the Lambda functions deploys to AWS, by:</p>
-
 <pre><code>$ sls remove
 </code></pre>
-
 <h2 id="summary">Summary</h2>
-
 <p>We started out to build an Alexa skill using serverless. We looked at creating a serverless project for the skill, created the Alexa skill, added an interaction model with intents, and added a lambda function to implement our skill for retrieving meetup events. Then we built and deployed the skill. Last but not least, we previewed and tested the skill using the Alexa Developer Console.</p>
-
 <p>You can access to the <a href="https://github.com/rupakg/sls-meetup-alexa-skill">full code</a> on my Github repo.</p>
-
 <p>To learn more about building Alexa Skills visit the <a href="https://developer.amazon.com/alexa-skills-kit/learn">learn</a> section on the Amazon Alexa site.</p>
-
 <p>If you build something cool, or you have any questions or feedback, please let me know in the comments below.</p>
 
   </div>

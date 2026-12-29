@@ -1,9 +1,7 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://rupakganguly.com/</loc>
     <lastmod>2026-12-24T17:44:08+00:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/about/</loc>
@@ -12,167 +10,134 @@
   <url>
     <loc>https://rupakganguly.com/categories/</loc>
     <lastmod>2025-11-01T11:11:08-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/categories/acp/</loc>
     <lastmod>2025-11-01T11:11:08-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/categories/agenticai/</loc>
     <lastmod>2026-12-24T17:44:08+00:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/categories/agents/</loc>
     <lastmod>2026-12-24T17:44:08+00:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/categories/ai/</loc>
     <lastmod>2026-12-24T17:44:08+00:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/categories/aiworkflow/</loc>
     <lastmod>2026-12-24T17:44:08+00:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/categories/alexa-skill/</loc>
     <lastmod>2018-08-29T17:29:03-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/categories/announcements/</loc>
     <lastmod>2018-12-21T12:25:26-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/categories/api/</loc>
     <lastmod>2023-01-17T18:10:49-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/categories/assistants/</loc>
     <lastmod>2025-02-14T13:53:04-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/categories/automation/</loc>
     <lastmod>2023-07-19T08:23:38-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/categories/aws/</loc>
     <lastmod>2018-12-21T12:25:26-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/categories/books/</loc>
     <lastmod>2025-12-30T17:56:37-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/categories/business/</loc>
     <lastmod>2025-12-24T16:19:53-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/categories/chatbots/</loc>
     <lastmod>2024-12-12T17:54:10-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/categories/cms/</loc>
     <lastmod>2023-02-26T22:08:42-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/categories/conference/</loc>
     <lastmod>2015-07-15T13:49:28-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/categories/containers/</loc>
     <lastmod>2015-07-21T14:08:43-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/categories/development/</loc>
     <lastmod>2026-12-24T17:44:08+00:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/categories/devops/</loc>
     <lastmod>2023-03-11T23:06:36-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/categories/docker/</loc>
     <lastmod>2023-03-11T23:06:36-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/categories/guide/</loc>
     <lastmod>2024-12-12T17:54:10-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/categories/microservices/</loc>
     <lastmod>2015-07-21T14:08:43-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/categories/monitoring/</loc>
     <lastmod>2015-07-21T14:08:43-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/categories/personal/</loc>
     <lastmod>2025-01-04T21:09:47-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/categories/platforms/</loc>
     <lastmod>2018-10-16T16:09:02-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/categories/process/</loc>
     <lastmod>2023-07-19T08:23:38-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/categories/reinvent/</loc>
     <lastmod>2018-12-21T12:25:26-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/categories/resources/</loc>
     <lastmod>2020-05-02T21:18:19-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/categories/serverless/</loc>
     <lastmod>2018-12-25T12:46:08-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/categories/startups/</loc>
     <lastmod>2025-12-24T16:19:53-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/categories/talks/</loc>
     <lastmod>2019-05-06T23:00:20-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/glossary/</loc>
     <lastmod>2023-07-19T08:23:38-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/glossary/what-is-a-workflow-engine-and-its-uses/</loc>
@@ -193,7 +158,6 @@
   <url>
     <loc>https://rupakganguly.com/posts/</loc>
     <lastmod>2026-12-24T17:44:08+00:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/posts/2024-reading-challenge-building-a-daily-reading-habit-one-book-at-a-time/</loc>
@@ -374,397 +338,318 @@
   <url>
     <loc>https://rupakganguly.com/tags/</loc>
     <lastmod>2025-11-01T11:11:08-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/acp/</loc>
     <lastmod>2025-11-01T11:11:08-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/agent.ai/</loc>
     <lastmod>2026-05-21T00:14:36+00:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/agentic-commerce-protocol/</loc>
     <lastmod>2025-11-01T11:11:08-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/agenticai/</loc>
     <lastmod>2026-10-14T14:02:40+00:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/agents/</loc>
     <lastmod>2026-10-14T14:02:40+00:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/ai-development/</loc>
     <lastmod>2026-10-14T14:02:40+00:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/ai-tools/</loc>
     <lastmod>2026-10-14T14:02:40+00:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/ai/</loc>
     <lastmod>2026-12-24T17:44:08+00:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/aiworkflow/</loc>
     <lastmod>2026-10-14T14:02:40+00:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/alexa-skill/</loc>
     <lastmod>2018-08-29T17:29:03-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/alexa/</loc>
     <lastmod>2018-08-29T17:29:03-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/announcements/</loc>
     <lastmod>2018-12-21T12:25:26-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/api/</loc>
     <lastmod>2023-02-26T22:08:42-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/apps/</loc>
     <lastmod>2026-12-18T19:40:39+00:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/automation/</loc>
     <lastmod>2026-12-24T17:44:08+00:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/aws/</loc>
     <lastmod>2018-12-25T12:46:08-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/bolt.new/</loc>
     <lastmod>2024-12-10T15:00:30-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/books/</loc>
     <lastmod>2025-12-30T17:56:37-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/browser-use/</loc>
     <lastmod>2025-11-01T11:11:08-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/business-rules/</loc>
     <lastmod>2023-07-19T08:23:38-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/business/</loc>
     <lastmod>2025-12-24T16:19:53-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/career/</loc>
     <lastmod>2020-05-02T21:18:19-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/case-studies/</loc>
     <lastmod>2018-12-25T12:46:08-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/chatbots/</loc>
     <lastmod>2024-12-17T16:44:43-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/cline/</loc>
     <lastmod>2025-01-31T14:20:44-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/cloving.ai/</loc>
     <lastmod>2024-11-16T15:12:52-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/cms/</loc>
     <lastmod>2023-02-26T22:08:42-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/code-assistants/</loc>
     <lastmod>2024-12-17T16:44:43-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/computer-use/</loc>
     <lastmod>2025-11-01T11:11:08-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/conference/</loc>
     <lastmod>2015-07-15T13:49:28-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/consistency/</loc>
     <lastmod>2026-12-24T17:44:08+00:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/containers/</loc>
     <lastmod>2023-03-11T23:06:36-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/deepseek/</loc>
     <lastmod>2025-01-31T14:20:44-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/development/</loc>
     <lastmod>2024-12-17T16:44:43-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/devops/</loc>
     <lastmod>2015-07-21T14:08:43-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/docker/</loc>
     <lastmod>2023-03-11T23:06:36-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/dockercon/</loc>
     <lastmod>2019-05-06T23:00:20-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/enterprises/</loc>
     <lastmod>2018-12-25T12:46:08-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/fargate/</loc>
     <lastmod>2018-10-16T16:09:02-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/gifts/</loc>
     <lastmod>2026-12-18T19:40:39+00:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/guide/</loc>
     <lastmod>2024-12-05T12:46:50-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/habits/</loc>
     <lastmod>2026-12-24T17:44:08+00:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/holiday/</loc>
     <lastmod>2026-12-18T19:40:39+00:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/jobs/</loc>
     <lastmod>2020-05-02T21:18:19-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/learnings/</loc>
     <lastmod>2024-12-05T12:46:50-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/long-running/</loc>
     <lastmod>2018-10-16T16:09:02-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/lovable/</loc>
     <lastmod>2025-02-14T13:53:04-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/mcp-servers/</loc>
     <lastmod>2026-05-21T00:14:36+00:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/microservices/</loc>
     <lastmod>2015-07-21T14:08:43-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/monitoring/</loc>
     <lastmod>2015-07-21T14:08:43-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/newsletter/</loc>
     <lastmod>2026-12-24T17:44:08+00:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/newsletters/</loc>
     <lastmod>2018-12-25T12:46:08-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/openapi/</loc>
     <lastmod>2018-10-03T00:29:37-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/opensource/</loc>
     <lastmod>2019-05-06T23:00:20-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/personal/</loc>
     <lastmod>2018-05-01T17:50:17-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/process-automation/</loc>
     <lastmod>2023-07-19T08:23:38-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/productivity/</loc>
     <lastmod>2026-12-24T17:44:08+00:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/prometheus/</loc>
     <lastmod>2015-07-21T14:08:43-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/publications/</loc>
     <lastmod>2018-12-25T12:46:08-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/python/</loc>
     <lastmod>2024-12-05T12:46:50-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/reading/</loc>
     <lastmod>2025-12-30T17:56:37-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/reflections/</loc>
     <lastmod>2026-12-24T17:44:08+00:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/reinvent/</loc>
     <lastmod>2018-12-21T12:25:26-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/rules-engine/</loc>
     <lastmod>2023-07-19T08:23:38-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/serverless/</loc>
     <lastmod>2019-05-06T23:00:20-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/slimai/</loc>
     <lastmod>2023-03-11T23:06:36-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/smb/</loc>
     <lastmod>2025-12-24T16:19:53-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/stackery/</loc>
     <lastmod>2018-10-16T16:09:02-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/startups/</loc>
     <lastmod>2025-12-24T16:19:53-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/strapi/</loc>
     <lastmod>2023-02-26T22:08:42-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/swagger/</loc>
     <lastmod>2023-01-17T18:10:49-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/thumbnail-generation/</loc>
     <lastmod>2018-10-16T16:09:02-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/tutorials/</loc>
     <lastmod>2018-12-25T12:46:08-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/v0/</loc>
     <lastmod>2025-02-05T16:41:56-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/video-processing/</loc>
     <lastmod>2018-10-16T16:09:02-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/voice-apps/</loc>
     <lastmod>2018-08-29T17:29:03-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/workflow/</loc>
     <lastmod>2023-07-19T08:23:38-04:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/tags/workshops/</loc>
     <lastmod>2018-12-25T12:46:08-05:00</lastmod>
-    <priority>0</priority>
   </url>
   <url>
     <loc>https://rupakganguly.com/talks/</loc>

@@ -1,156 +1,87 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Agenticai on Rupak Ganguly</title>
-    <link>https://rupakganguly.com/categories/agenticai/</link>
-    <description>Recent content in Agenticai on Rupak Ganguly</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>en-us</language>
-    <lastBuildDate>Thu, 24 Dec 2026 17:44:08 +0000</lastBuildDate>
-    
-	<atom:link href="https://rupakganguly.com/categories/agenticai/index.xml" rel="self" type="application/rss+xml" />
-    
-    
-    <item>
-      <title>I Haven&#39;t Missed a Week in 2026. What It Took Will Surprise You</title>
-      <link>https://rupakganguly.com/posts/i-havent-missed-a-week-in-2026-what-it-took-will-surprise-you/</link>
-      <pubDate>Thu, 24 Dec 2026 17:44:08 +0000</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/i-havent-missed-a-week-in-2026-what-it-took-will-surprise-you/</guid>
-      <description>&lt;p&gt;I&amp;rsquo;ve published 51 issues of my newsletter this year. The first one covered the week of January 2nd. The latest covered the week of December 18th. Number 52 is next on the calendar.&lt;/p&gt;
-
-&lt;p&gt;Not one week skipped.&lt;/p&gt;
-
-&lt;p&gt;I&amp;rsquo;m not telling you this to brag. I&amp;rsquo;m telling you because I&amp;rsquo;ve started and abandoned more weekly projects than I&amp;rsquo;d like to admit, and this is the first one that made it through a full calendar year. I wanted to figure out why.&lt;/p&gt;
-
-&lt;p&gt;&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>What Gets Published What Broke and How to Build This for Your Own Workflow</title>
-      <link>https://rupakganguly.com/posts/what-gets-published-what-broke-and-how-to-build-this-for-your-own-workflow/</link>
-      <pubDate>Wed, 14 Oct 2026 14:02:40 +0000</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/what-gets-published-what-broke-and-how-to-build-this-for-your-own-workflow/</guid>
-      <description>&lt;p&gt;I want to be clear about something before we get into the wins.&lt;/p&gt;
-
-&lt;p&gt;This system did not work the way I expected when I first built it. Several things broke in ways that were embarrassing and time-consuming to debug. At least one broke in production: meaning I published something that should have been caught. I&amp;rsquo;m going to walk through all of it, because the honest account of what broke and how I fixed it is more useful than a polished tour of what works.&lt;/p&gt;
-
-&lt;p&gt;&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>Meet the Team: Four AI Agents, One Pipeline</title>
-      <link>https://rupakganguly.com/posts/meet-the-team-four-ai-agents-one-pipeline/</link>
-      <pubDate>Wed, 09 Sep 2026 15:16:03 +0000</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/meet-the-team-four-ai-agents-one-pipeline/</guid>
-      <description>&lt;p&gt;The directive defines the rules. The skill activates the pipeline. But the actual work — scanning the web, writing the newsletter, publishing it, generating the cover image — gets done by four specialist agents. Each one has a single job, a specific set of tools, and explicit limits on what it&amp;rsquo;s not allowed to touch.&lt;/p&gt;
-
-&lt;p&gt;That last part is the design insight that took me the longest to internalize. Giving an agent broad capabilities feels like giving it more power. In practice, it&amp;rsquo;s the opposite. An agent that does everything also fails at everything, because errors in one stage contaminate every stage that follows. The specialist model forces you to think carefully about what each step in the pipeline actually needs. And when something breaks, you know exactly where.&lt;/p&gt;
-
-&lt;p&gt;&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>One Command to Run It All: How the `/ai-newsletter` Skill Works</title>
-      <link>https://rupakganguly.com/posts/one-command-to-run-it-all-how-the-ai-newsletter-skill-works/</link>
-      <pubDate>Wed, 05 Aug 2026 23:33:52 +0000</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/one-command-to-run-it-all-how-the-ai-newsletter-skill-works/</guid>
-      <description>&lt;p&gt;The directive tells the system what to do. But a directive sitting in a file doesn&amp;rsquo;t run anything. You need something that activates it. Something you can type once and walk away from.&lt;/p&gt;
-
-&lt;p&gt;That&amp;rsquo;s what a skill is.&lt;/p&gt;
-
-&lt;p&gt;In Claude Code, a skill is a Markdown file that lives in &lt;code&gt;.claude/skills/&lt;/code&gt;. It defines commands, routes work to agents, and holds the workflow logic. When you type &lt;code&gt;/ai-newsletter&lt;/code&gt;, Claude reads that file, figures out what you want, and starts making decisions. You don&amp;rsquo;t touch any code. You don&amp;rsquo;t configure any pipeline. You just type the command.&lt;/p&gt;
-
-&lt;p&gt;The difference between a prompt and a skill is the difference between a one-shot request and a repeatable, stateful workflow manager. A prompt is &amp;ldquo;write me a newsletter.&amp;rdquo; A skill is a system that knows where to look for existing work, what to do based on what it finds, and how to route the right task to the right agent depending on context.&lt;/p&gt;
-
-&lt;p&gt;&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>The Blueprint: Writing a Directive That Acts Like an Employee Manual</title>
-      <link>https://rupakganguly.com/posts/the-blueprint-writing-a-directive-that-acts-like-an-employee-manual/</link>
-      <pubDate>Wed, 29 Jul 2026 14:14:20 +0000</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/the-blueprint-writing-a-directive-that-acts-like-an-employee-manual/</guid>
-      <description>&lt;p&gt;Six months ago, I tried the obvious thing: I pasted my newsletter template into ChatGPT and asked it to research and write the week&amp;rsquo;s edition.&lt;/p&gt;
-
-&lt;p&gt;It gave me something that looked like a newsletter. Professional formatting. Five sections. Even a few bullet points with numbers in them. But it was wrong in ways that were subtle and maddening. It included stories from two weeks ago. It repeated an item I&amp;rsquo;d covered in the previous edition. The summary and the bullets said the same thing in different words. The tone was off. It didn&amp;rsquo;t sound like me.&lt;/p&gt;
-
-&lt;p&gt;I fixed it manually. And the next week, I did the same thing again. And the week after that.&lt;/p&gt;
-
-&lt;p&gt;The problem wasn&amp;rsquo;t the model. The problem was that I was treating a repeating process like a one-time prompt.&lt;/p&gt;
-
-&lt;p&gt;&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>I Stopped Writing My Newsletter. An AI System Does It Now.</title>
-      <link>https://rupakganguly.com/posts/i-stopped-writing-my-newsletter-an-ai-system-does-it-now/</link>
-      <pubDate>Wed, 22 Jul 2026 01:37:08 +0000</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/i-stopped-writing-my-newsletter-an-ai-system-does-it-now/</guid>
-      <description>&lt;p&gt;Last Thursday I opened my laptop at 7am, and I saw that my scheduled AI newsletter workflow in Claude was completed while I was still in bed. It ran the &lt;code&gt;/ai-newsletter&lt;/code&gt; research and write steps, and the draft was waiting for me. I edited it, cut two items, added one I&amp;rsquo;d spotted on my own, and typed &lt;code&gt;/ai-newsletter publish all&lt;/code&gt;. The newsletter went to Notion, queued as a draft on Substack, generated a hero image, and created social posts for X, Facebook and LinkedIn. The whole thing, including my review time, took about 15 minutes.&lt;/p&gt;
-
-&lt;p&gt;Six months ago, that same workflow took me three to four hours. Every single week.&lt;/p&gt;
-
-&lt;p&gt;&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>Designing Backends for AI Agents First Humans Second - The Architecture Nobody Taught You</title>
-      <link>https://rupakganguly.com/posts/designing-backends-for-ai-agents-first-humans-second-the-architecture-nobody-taught-you/</link>
-      <pubDate>Thu, 21 May 2026 00:14:36 +0000</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/designing-backends-for-ai-agents-first-humans-second-the-architecture-nobody-taught-you/</guid>
-      <description>&lt;p&gt;I had a bad dream&amp;hellip; a disturbing one&amp;hellip;&lt;/p&gt;
-
-&lt;p&gt;I plugged an AI agent into a production internal API. The API had been running in production for many years. Solid REST design, reasonable error handling, decent OpenAPI coverage. By every measure we used when we built it, it was a good API.&lt;/p&gt;
-
-&lt;p&gt;&lt;strong&gt;The agent broke it in about four minutes.&lt;/strong&gt;&lt;/p&gt;
-
-&lt;p&gt;&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>Comparing Agentic Commerce Protocol vs Computer Use and Browser Use</title>
-      <link>https://rupakganguly.com/posts/comparing-agentic-commerce-protocol-vs-computer-use-and-browser-use/</link>
-      <pubDate>Sat, 01 Nov 2025 11:11:08 -0400</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/comparing-agentic-commerce-protocol-vs-computer-use-and-browser-use/</guid>
-      <description>&lt;p&gt;The Agentic Commerce Protocol (ACP) represents a major shift from conventional computer-use and browser-use in shopping and online transactions. ACP creates a universal language for AI agents, merchants, and payment providers to interact programmatically, fundamentally improving reliability, security, and scalability in e-commerce compared to older methods.&lt;/p&gt;
-
-&lt;p&gt;The article contrasts traditional computer-use and browser-use automation with the Agentic Commerce Protocol (ACP), arguing that ACP is a purpose-built, programmatic foundation for agent-driven commerce.
-&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>Agentic Commerce Protocol (ACP): The Future of AI-Powered Transactions</title>
-      <link>https://rupakganguly.com/posts/agentic-commerce-protocol-the-future-of-ai-powered-transactions/</link>
-      <pubDate>Wed, 15 Oct 2025 13:21:01 -0400</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/agentic-commerce-protocol-the-future-of-ai-powered-transactions/</guid>
-      <description>&lt;p&gt;The &lt;strong&gt;Agentic Commerce Protocol (ACP)&lt;/strong&gt; is shaking up how we interact with online stores. Instead of clicking through web pages, imagine instructing an AI agent—like ChatGPT—to shop for you, handling everything from product discovery to checkout, all within a single conversation.&lt;/p&gt;
-
-&lt;p&gt;ACP is an open standard that enables secure, seamless transactions between buyers (and their AI agents) and businesses, ensuring each party stays in control and informed throughout the process. It can let an AI agent discover products, validate availability, collect consent, and complete checkout using a retailer’s systems. The retailer is still in charge of the actual transaction details like availability, tax, fulfillment and delivery but the assistants help with the conversation and capturing the customer&amp;rsquo;s intent.
-&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>Agent.ai MCP Server Integration with Claude Desktop: A Step-by-Step Tutorial</title>
-      <link>https://rupakganguly.com/posts/agent.ai-mcp-server-integration-with-claude-desktop-a-step-by-step-tutorial/</link>
-      <pubDate>Fri, 14 Mar 2025 14:04:50 -0400</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/agent.ai-mcp-server-integration-with-claude-desktop-a-step-by-step-tutorial/</guid>
-      <description>&lt;p&gt;In this article, we will set up an Agent.ai MCP Server in Claude Desktop and explore the various possibilities MCP integration offers.&lt;/p&gt;
-
-&lt;p&gt;The Model Context Protocol (MCP) significantly advances how Large Language Models (LLMs) interact with external tools and services. At its core, MCP is a standardized communication protocol that enables AI models to seamlessly integrate with various tools, expanding their capabilities beyond basic text generation.&lt;/p&gt;
-
-&lt;p&gt;MCP works by establishing a structured framework for tools to register their capabilities with LLMs and for LLMs to understand and utilize these tools effectively. When an LLM like Claude encounters a query that could benefit from external tools, it can identify the appropriate MCP-compatible tool, request permission to use it, and incorporate the retrieved information into its response. This creates a more dynamic and capable AI system that can access real-time data, perform complex calculations, or interact with external services.
-&lt;/p&gt;</description>
-    </item>
-    
-  </channel>
+	<channel>
+		<title>AgenticAI on Rupak Ganguly</title>
+		<link>https://rupakganguly.com/categories/agenticai/</link>
+		<description>Recent content in AgenticAI on Rupak Ganguly</description>
+		<generator>Hugo</generator>
+		<language>en-US</language>
+		
+		
+		
+		
+			<lastBuildDate>Thu, 24 Dec 2026 17:44:08 +0000</lastBuildDate>
+		
+			<atom:link href="https://rupakganguly.com/categories/agenticai/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>I Haven&#39;t Missed a Week in 2026. What It Took Will Surprise You</title>
+				<link>https://rupakganguly.com/posts/i-havent-missed-a-week-in-2026-what-it-took-will-surprise-you/</link>
+				<pubDate>Thu, 24 Dec 2026 17:44:08 +0000</pubDate>
+				<guid>https://rupakganguly.com/posts/i-havent-missed-a-week-in-2026-what-it-took-will-surprise-you/</guid>
+				<description>&lt;p&gt;I&amp;rsquo;ve published 51 issues of my newsletter this year. The first one covered the week of January 2nd. The latest covered the week of December 18th. Number 52 is next on the calendar.&lt;/p&gt;&#xA;&lt;p&gt;Not one week skipped.&lt;/p&gt;&#xA;&lt;p&gt;I&amp;rsquo;m not telling you this to brag. I&amp;rsquo;m telling you because I&amp;rsquo;ve started and abandoned more weekly projects than I&amp;rsquo;d like to admit, and this is the first one that made it through a full calendar year. I wanted to figure out why.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>What Gets Published What Broke and How to Build This for Your Own Workflow</title>
+				<link>https://rupakganguly.com/posts/what-gets-published-what-broke-and-how-to-build-this-for-your-own-workflow/</link>
+				<pubDate>Wed, 14 Oct 2026 14:02:40 +0000</pubDate>
+				<guid>https://rupakganguly.com/posts/what-gets-published-what-broke-and-how-to-build-this-for-your-own-workflow/</guid>
+				<description>&lt;p&gt;I want to be clear about something before we get into the wins.&lt;/p&gt;&#xA;&lt;p&gt;This system did not work the way I expected when I first built it. Several things broke in ways that were embarrassing and time-consuming to debug. At least one broke in production: meaning I published something that should have been caught. I&amp;rsquo;m going to walk through all of it, because the honest account of what broke and how I fixed it is more useful than a polished tour of what works.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Meet the Team: Four AI Agents, One Pipeline</title>
+				<link>https://rupakganguly.com/posts/meet-the-team-four-ai-agents-one-pipeline/</link>
+				<pubDate>Wed, 09 Sep 2026 15:16:03 +0000</pubDate>
+				<guid>https://rupakganguly.com/posts/meet-the-team-four-ai-agents-one-pipeline/</guid>
+				<description>&lt;p&gt;The directive defines the rules. The skill activates the pipeline. But the actual work — scanning the web, writing the newsletter, publishing it, generating the cover image — gets done by four specialist agents. Each one has a single job, a specific set of tools, and explicit limits on what it&amp;rsquo;s not allowed to touch.&lt;/p&gt;&#xA;&lt;p&gt;That last part is the design insight that took me the longest to internalize. Giving an agent broad capabilities feels like giving it more power. In practice, it&amp;rsquo;s the opposite. An agent that does everything also fails at everything, because errors in one stage contaminate every stage that follows. The specialist model forces you to think carefully about what each step in the pipeline actually needs. And when something breaks, you know exactly where.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>One Command to Run It All: How the `/ai-newsletter` Skill Works</title>
+				<link>https://rupakganguly.com/posts/one-command-to-run-it-all-how-the-ai-newsletter-skill-works/</link>
+				<pubDate>Wed, 05 Aug 2026 23:33:52 +0000</pubDate>
+				<guid>https://rupakganguly.com/posts/one-command-to-run-it-all-how-the-ai-newsletter-skill-works/</guid>
+				<description>&lt;p&gt;The directive tells the system what to do. But a directive sitting in a file doesn&amp;rsquo;t run anything. You need something that activates it. Something you can type once and walk away from.&lt;/p&gt;&#xA;&lt;p&gt;That&amp;rsquo;s what a skill is.&lt;/p&gt;&#xA;&lt;p&gt;In Claude Code, a skill is a Markdown file that lives in &lt;code&gt;.claude/skills/&lt;/code&gt;. It defines commands, routes work to agents, and holds the workflow logic. When you type &lt;code&gt;/ai-newsletter&lt;/code&gt;, Claude reads that file, figures out what you want, and starts making decisions. You don&amp;rsquo;t touch any code. You don&amp;rsquo;t configure any pipeline. You just type the command.&lt;/p&gt;&#xA;&lt;p&gt;The difference between a prompt and a skill is the difference between a one-shot request and a repeatable, stateful workflow manager. A prompt is &amp;ldquo;write me a newsletter.&amp;rdquo; A skill is a system that knows where to look for existing work, what to do based on what it finds, and how to route the right task to the right agent depending on context.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>The Blueprint: Writing a Directive That Acts Like an Employee Manual</title>
+				<link>https://rupakganguly.com/posts/the-blueprint-writing-a-directive-that-acts-like-an-employee-manual/</link>
+				<pubDate>Wed, 29 Jul 2026 14:14:20 +0000</pubDate>
+				<guid>https://rupakganguly.com/posts/the-blueprint-writing-a-directive-that-acts-like-an-employee-manual/</guid>
+				<description>&lt;p&gt;Six months ago, I tried the obvious thing: I pasted my newsletter template into ChatGPT and asked it to research and write the week&amp;rsquo;s edition.&lt;/p&gt;&#xA;&lt;p&gt;It gave me something that looked like a newsletter. Professional formatting. Five sections. Even a few bullet points with numbers in them. But it was wrong in ways that were subtle and maddening. It included stories from two weeks ago. It repeated an item I&amp;rsquo;d covered in the previous edition. The summary and the bullets said the same thing in different words. The tone was off. It didn&amp;rsquo;t sound like me.&lt;/p&gt;&#xA;&lt;p&gt;I fixed it manually. And the next week, I did the same thing again. And the week after that.&lt;/p&gt;&#xA;&lt;p&gt;The problem wasn&amp;rsquo;t the model. The problem was that I was treating a repeating process like a one-time prompt.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>I Stopped Writing My Newsletter. An AI System Does It Now.</title>
+				<link>https://rupakganguly.com/posts/i-stopped-writing-my-newsletter-an-ai-system-does-it-now/</link>
+				<pubDate>Wed, 22 Jul 2026 01:37:08 +0000</pubDate>
+				<guid>https://rupakganguly.com/posts/i-stopped-writing-my-newsletter-an-ai-system-does-it-now/</guid>
+				<description>&lt;p&gt;Last Thursday I opened my laptop at 7am, and I saw that my scheduled AI newsletter workflow in Claude was completed while I was still in bed. It ran the &lt;code&gt;/ai-newsletter&lt;/code&gt; research and write steps, and the draft was waiting for me. I edited it, cut two items, added one I&amp;rsquo;d spotted on my own, and typed &lt;code&gt;/ai-newsletter publish all&lt;/code&gt;. The newsletter went to Notion, queued as a draft on Substack, generated a hero image, and created social posts for X, Facebook and LinkedIn. The whole thing, including my review time, took about 15 minutes.&lt;/p&gt;&#xA;&lt;p&gt;Six months ago, that same workflow took me three to four hours. Every single week.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Designing Backends for AI Agents First Humans Second - The Architecture Nobody Taught You</title>
+				<link>https://rupakganguly.com/posts/designing-backends-for-ai-agents-first-humans-second-the-architecture-nobody-taught-you/</link>
+				<pubDate>Thu, 21 May 2026 00:14:36 +0000</pubDate>
+				<guid>https://rupakganguly.com/posts/designing-backends-for-ai-agents-first-humans-second-the-architecture-nobody-taught-you/</guid>
+				<description>&lt;p&gt;I had a bad dream&amp;hellip; a disturbing one&amp;hellip;&lt;/p&gt;&#xA;&lt;p&gt;I plugged an AI agent into a production internal API. The API had been running in production for many years. Solid REST design, reasonable error handling, decent OpenAPI coverage. By every measure we used when we built it, it was a good API.&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;The agent broke it in about four minutes.&lt;/strong&gt;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Comparing Agentic Commerce Protocol vs Computer Use and Browser Use</title>
+				<link>https://rupakganguly.com/posts/comparing-agentic-commerce-protocol-vs-computer-use-and-browser-use/</link>
+				<pubDate>Sat, 01 Nov 2025 11:11:08 -0400</pubDate>
+				<guid>https://rupakganguly.com/posts/comparing-agentic-commerce-protocol-vs-computer-use-and-browser-use/</guid>
+				<description>&lt;p&gt;The Agentic Commerce Protocol (ACP) represents a major shift from conventional computer-use and browser-use in shopping and online transactions. ACP creates a universal language for AI agents, merchants, and payment providers to interact programmatically, fundamentally improving reliability, security, and scalability in e-commerce compared to older methods.&lt;/p&gt;&#xA;&lt;p&gt;The article contrasts traditional computer-use and browser-use automation with the Agentic Commerce Protocol (ACP), arguing that ACP is a purpose-built, programmatic foundation for agent-driven commerce.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Agentic Commerce Protocol (ACP): The Future of AI-Powered Transactions</title>
+				<link>https://rupakganguly.com/posts/agentic-commerce-protocol-the-future-of-ai-powered-transactions/</link>
+				<pubDate>Wed, 15 Oct 2025 13:21:01 -0400</pubDate>
+				<guid>https://rupakganguly.com/posts/agentic-commerce-protocol-the-future-of-ai-powered-transactions/</guid>
+				<description>&lt;p&gt;The &lt;strong&gt;Agentic Commerce Protocol (ACP)&lt;/strong&gt; is shaking up how we interact with online stores. Instead of clicking through web pages, imagine instructing an AI agent—like ChatGPT—to shop for you, handling everything from product discovery to checkout, all within a single conversation.&lt;/p&gt;&#xA;&lt;p&gt;ACP is an open standard that enables secure, seamless transactions between buyers (and their AI agents) and businesses, ensuring each party stays in control and informed throughout the process. It can let an AI agent discover products, validate availability, collect consent, and complete checkout using a retailer’s systems. The retailer is still in charge of the actual transaction details like availability, tax, fulfillment and delivery but the assistants help with the conversation and capturing the customer&amp;rsquo;s intent.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Agent.ai MCP Server Integration with Claude Desktop: A Step-by-Step Tutorial</title>
+				<link>https://rupakganguly.com/posts/agent.ai-mcp-server-integration-with-claude-desktop-a-step-by-step-tutorial/</link>
+				<pubDate>Fri, 14 Mar 2025 14:04:50 -0400</pubDate>
+				<guid>https://rupakganguly.com/posts/agent.ai-mcp-server-integration-with-claude-desktop-a-step-by-step-tutorial/</guid>
+				<description>&lt;p&gt;In this article, we will set up an Agent.ai MCP Server in Claude Desktop and explore the various possibilities MCP integration offers.&lt;/p&gt;&#xA;&lt;p&gt;The Model Context Protocol (MCP) significantly advances how Large Language Models (LLMs) interact with external tools and services. At its core, MCP is a standardized communication protocol that enables AI models to seamlessly integrate with various tools, expanding their capabilities beyond basic text generation.&lt;/p&gt;&#xA;&lt;p&gt;MCP works by establishing a structured framework for tools to register their capabilities with LLMs and for LLMs to understand and utilize these tools effectively. When an LLM like Claude encounters a query that could benefit from external tools, it can identify the appropriate MCP-compatible tool, request permission to use it, and incorporate the retrieved information into its response. This creates a more dynamic and capable AI system that can access real-time data, perform complex calculations, or interact with external services.&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>

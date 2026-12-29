@@ -1,247 +1,129 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Ai Tools on Rupak Ganguly</title>
-    <link>https://rupakganguly.com/tags/ai-tools/</link>
-    <description>Recent content in Ai Tools on Rupak Ganguly</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>en-us</language>
-    <lastBuildDate>Wed, 14 Oct 2026 14:02:40 +0000</lastBuildDate>
-    
-	<atom:link href="https://rupakganguly.com/tags/ai-tools/index.xml" rel="self" type="application/rss+xml" />
-    
-    
-    <item>
-      <title>What Gets Published What Broke and How to Build This for Your Own Workflow</title>
-      <link>https://rupakganguly.com/posts/what-gets-published-what-broke-and-how-to-build-this-for-your-own-workflow/</link>
-      <pubDate>Wed, 14 Oct 2026 14:02:40 +0000</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/what-gets-published-what-broke-and-how-to-build-this-for-your-own-workflow/</guid>
-      <description>&lt;p&gt;I want to be clear about something before we get into the wins.&lt;/p&gt;
-
-&lt;p&gt;This system did not work the way I expected when I first built it. Several things broke in ways that were embarrassing and time-consuming to debug. At least one broke in production: meaning I published something that should have been caught. I&amp;rsquo;m going to walk through all of it, because the honest account of what broke and how I fixed it is more useful than a polished tour of what works.&lt;/p&gt;
-
-&lt;p&gt;&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>Meet the Team: Four AI Agents, One Pipeline</title>
-      <link>https://rupakganguly.com/posts/meet-the-team-four-ai-agents-one-pipeline/</link>
-      <pubDate>Wed, 09 Sep 2026 15:16:03 +0000</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/meet-the-team-four-ai-agents-one-pipeline/</guid>
-      <description>&lt;p&gt;The directive defines the rules. The skill activates the pipeline. But the actual work — scanning the web, writing the newsletter, publishing it, generating the cover image — gets done by four specialist agents. Each one has a single job, a specific set of tools, and explicit limits on what it&amp;rsquo;s not allowed to touch.&lt;/p&gt;
-
-&lt;p&gt;That last part is the design insight that took me the longest to internalize. Giving an agent broad capabilities feels like giving it more power. In practice, it&amp;rsquo;s the opposite. An agent that does everything also fails at everything, because errors in one stage contaminate every stage that follows. The specialist model forces you to think carefully about what each step in the pipeline actually needs. And when something breaks, you know exactly where.&lt;/p&gt;
-
-&lt;p&gt;&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>One Command to Run It All: How the `/ai-newsletter` Skill Works</title>
-      <link>https://rupakganguly.com/posts/one-command-to-run-it-all-how-the-ai-newsletter-skill-works/</link>
-      <pubDate>Wed, 05 Aug 2026 23:33:52 +0000</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/one-command-to-run-it-all-how-the-ai-newsletter-skill-works/</guid>
-      <description>&lt;p&gt;The directive tells the system what to do. But a directive sitting in a file doesn&amp;rsquo;t run anything. You need something that activates it. Something you can type once and walk away from.&lt;/p&gt;
-
-&lt;p&gt;That&amp;rsquo;s what a skill is.&lt;/p&gt;
-
-&lt;p&gt;In Claude Code, a skill is a Markdown file that lives in &lt;code&gt;.claude/skills/&lt;/code&gt;. It defines commands, routes work to agents, and holds the workflow logic. When you type &lt;code&gt;/ai-newsletter&lt;/code&gt;, Claude reads that file, figures out what you want, and starts making decisions. You don&amp;rsquo;t touch any code. You don&amp;rsquo;t configure any pipeline. You just type the command.&lt;/p&gt;
-
-&lt;p&gt;The difference between a prompt and a skill is the difference between a one-shot request and a repeatable, stateful workflow manager. A prompt is &amp;ldquo;write me a newsletter.&amp;rdquo; A skill is a system that knows where to look for existing work, what to do based on what it finds, and how to route the right task to the right agent depending on context.&lt;/p&gt;
-
-&lt;p&gt;&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>The Blueprint: Writing a Directive That Acts Like an Employee Manual</title>
-      <link>https://rupakganguly.com/posts/the-blueprint-writing-a-directive-that-acts-like-an-employee-manual/</link>
-      <pubDate>Wed, 29 Jul 2026 14:14:20 +0000</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/the-blueprint-writing-a-directive-that-acts-like-an-employee-manual/</guid>
-      <description>&lt;p&gt;Six months ago, I tried the obvious thing: I pasted my newsletter template into ChatGPT and asked it to research and write the week&amp;rsquo;s edition.&lt;/p&gt;
-
-&lt;p&gt;It gave me something that looked like a newsletter. Professional formatting. Five sections. Even a few bullet points with numbers in them. But it was wrong in ways that were subtle and maddening. It included stories from two weeks ago. It repeated an item I&amp;rsquo;d covered in the previous edition. The summary and the bullets said the same thing in different words. The tone was off. It didn&amp;rsquo;t sound like me.&lt;/p&gt;
-
-&lt;p&gt;I fixed it manually. And the next week, I did the same thing again. And the week after that.&lt;/p&gt;
-
-&lt;p&gt;The problem wasn&amp;rsquo;t the model. The problem was that I was treating a repeating process like a one-time prompt.&lt;/p&gt;
-
-&lt;p&gt;&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>I Stopped Writing My Newsletter. An AI System Does It Now.</title>
-      <link>https://rupakganguly.com/posts/i-stopped-writing-my-newsletter-an-ai-system-does-it-now/</link>
-      <pubDate>Wed, 22 Jul 2026 01:37:08 +0000</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/i-stopped-writing-my-newsletter-an-ai-system-does-it-now/</guid>
-      <description>&lt;p&gt;Last Thursday I opened my laptop at 7am, and I saw that my scheduled AI newsletter workflow in Claude was completed while I was still in bed. It ran the &lt;code&gt;/ai-newsletter&lt;/code&gt; research and write steps, and the draft was waiting for me. I edited it, cut two items, added one I&amp;rsquo;d spotted on my own, and typed &lt;code&gt;/ai-newsletter publish all&lt;/code&gt;. The newsletter went to Notion, queued as a draft on Substack, generated a hero image, and created social posts for X, Facebook and LinkedIn. The whole thing, including my review time, took about 15 minutes.&lt;/p&gt;
-
-&lt;p&gt;Six months ago, that same workflow took me three to four hours. Every single week.&lt;/p&gt;
-
-&lt;p&gt;&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>Designing Backends for AI Agents First Humans Second - The Architecture Nobody Taught You</title>
-      <link>https://rupakganguly.com/posts/designing-backends-for-ai-agents-first-humans-second-the-architecture-nobody-taught-you/</link>
-      <pubDate>Thu, 21 May 2026 00:14:36 +0000</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/designing-backends-for-ai-agents-first-humans-second-the-architecture-nobody-taught-you/</guid>
-      <description>&lt;p&gt;I had a bad dream&amp;hellip; a disturbing one&amp;hellip;&lt;/p&gt;
-
-&lt;p&gt;I plugged an AI agent into a production internal API. The API had been running in production for many years. Solid REST design, reasonable error handling, decent OpenAPI coverage. By every measure we used when we built it, it was a good API.&lt;/p&gt;
-
-&lt;p&gt;&lt;strong&gt;The agent broke it in about four minutes.&lt;/strong&gt;&lt;/p&gt;
-
-&lt;p&gt;&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>How to Run a Profitable Business as a Solo Founder With AI as Your Co‑founder</title>
-      <link>https://rupakganguly.com/posts/how-to-run-a-profitable-business-as-a-solo-founder-with-ai-as-your-cofounder/</link>
-      <pubDate>Wed, 24 Dec 2025 16:19:53 -0500</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/how-to-run-a-profitable-business-as-a-solo-founder-with-ai-as-your-cofounder/</guid>
-      <description>&lt;p&gt;I&amp;rsquo;ll be honest with you: when I first heard about founders running entire businesses with AI, I was skeptical. How could software replace the human touch that makes a business thrive? But here&amp;rsquo;s what I&amp;rsquo;ve learned—AI isn&amp;rsquo;t about replacing humanity. It&amp;rsquo;s about amplifying and complementing what one person can accomplish.&lt;/p&gt;
-
-&lt;p&gt;For small and medium business founders like us, AI represents something revolutionary: the ability to compete with companies ten times our size without hiring a massive team. We&amp;rsquo;re living in an era where a non-technical founder can orchestrate an entire business operation from their laptop, with AI handling everything from customer inquiries to product development. This isn&amp;rsquo;t science fiction—it&amp;rsquo;s happening right now, and founders who embrace this shift early will have an enormous competitive advantage.&lt;/p&gt;
-
-&lt;p&gt;The beauty of AI-powered business operations lies in its accessibility. You don&amp;rsquo;t need a computer science degree or a hefty budget. What you need is curiosity, willingness to experiment, and the right toolkit. Let me walk you through how different departments can be transformed by AI, and how I see this working in practice.&lt;/p&gt;
-
-&lt;p&gt;But, what happens to the human factor? The conscience, the emotional intelligence, the critical decision making, the final call…
-&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>Comparing Agentic Commerce Protocol vs Computer Use and Browser Use</title>
-      <link>https://rupakganguly.com/posts/comparing-agentic-commerce-protocol-vs-computer-use-and-browser-use/</link>
-      <pubDate>Sat, 01 Nov 2025 11:11:08 -0400</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/comparing-agentic-commerce-protocol-vs-computer-use-and-browser-use/</guid>
-      <description>&lt;p&gt;The Agentic Commerce Protocol (ACP) represents a major shift from conventional computer-use and browser-use in shopping and online transactions. ACP creates a universal language for AI agents, merchants, and payment providers to interact programmatically, fundamentally improving reliability, security, and scalability in e-commerce compared to older methods.&lt;/p&gt;
-
-&lt;p&gt;The article contrasts traditional computer-use and browser-use automation with the Agentic Commerce Protocol (ACP), arguing that ACP is a purpose-built, programmatic foundation for agent-driven commerce.
-&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>Agentic Commerce Protocol (ACP): The Future of AI-Powered Transactions</title>
-      <link>https://rupakganguly.com/posts/agentic-commerce-protocol-the-future-of-ai-powered-transactions/</link>
-      <pubDate>Wed, 15 Oct 2025 13:21:01 -0400</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/agentic-commerce-protocol-the-future-of-ai-powered-transactions/</guid>
-      <description>&lt;p&gt;The &lt;strong&gt;Agentic Commerce Protocol (ACP)&lt;/strong&gt; is shaking up how we interact with online stores. Instead of clicking through web pages, imagine instructing an AI agent—like ChatGPT—to shop for you, handling everything from product discovery to checkout, all within a single conversation.&lt;/p&gt;
-
-&lt;p&gt;ACP is an open standard that enables secure, seamless transactions between buyers (and their AI agents) and businesses, ensuring each party stays in control and informed throughout the process. It can let an AI agent discover products, validate availability, collect consent, and complete checkout using a retailer’s systems. The retailer is still in charge of the actual transaction details like availability, tax, fulfillment and delivery but the assistants help with the conversation and capturing the customer&amp;rsquo;s intent.
-&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>Agent.ai MCP Server Integration with Claude Desktop: A Step-by-Step Tutorial</title>
-      <link>https://rupakganguly.com/posts/agent.ai-mcp-server-integration-with-claude-desktop-a-step-by-step-tutorial/</link>
-      <pubDate>Fri, 14 Mar 2025 14:04:50 -0400</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/agent.ai-mcp-server-integration-with-claude-desktop-a-step-by-step-tutorial/</guid>
-      <description>&lt;p&gt;In this article, we will set up an Agent.ai MCP Server in Claude Desktop and explore the various possibilities MCP integration offers.&lt;/p&gt;
-
-&lt;p&gt;The Model Context Protocol (MCP) significantly advances how Large Language Models (LLMs) interact with external tools and services. At its core, MCP is a standardized communication protocol that enables AI models to seamlessly integrate with various tools, expanding their capabilities beyond basic text generation.&lt;/p&gt;
-
-&lt;p&gt;MCP works by establishing a structured framework for tools to register their capabilities with LLMs and for LLMs to understand and utilize these tools effectively. When an LLM like Claude encounters a query that could benefit from external tools, it can identify the appropriate MCP-compatible tool, request permission to use it, and incorporate the retrieved information into its response. This creates a more dynamic and capable AI system that can access real-time data, perform complex calculations, or interact with external services.
-&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>Building a Habit Tracker App With Lovable AI: A Step-by-Step Tutorial</title>
-      <link>https://rupakganguly.com/posts/building-a-habit-tracker-app-with-lovable-ai-a-step-by-step-tutorial/</link>
-      <pubDate>Fri, 14 Feb 2025 13:53:04 -0500</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/building-a-habit-tracker-app-with-lovable-ai-a-step-by-step-tutorial/</guid>
-      <description>&lt;p&gt;In this article, we&amp;rsquo;ll explore the development of a modern habit-tracking application built with Node.js. Using &lt;strong&gt;Lovable&lt;/strong&gt;, a powerful &lt;strong&gt;AI code assistant&lt;/strong&gt; platform, we&amp;rsquo;ll create a feature-rich application that combines intuitive design with practical functionality.&lt;/p&gt;
-
-&lt;p&gt;The application showcases essential features like customizable activity scheduling, streak tracking, and a visual calendar interface. We&amp;rsquo;ll walk through the development process, from initial setup to implementing advanced features, while addressing various technical challenges and improvements along the way. We will explore the technical aspects of building an application with Lovable AI coding assistant and provide valuable insights into the development process and the final product.&lt;/p&gt;
-
-&lt;p&gt;Through this journey, we&amp;rsquo;ll see how we used Lovable AI to combine thoughtful design, user-friendly features, and robust technical implementation to create a modern habit-tracking app.
-&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>Exploring V0 AI-Powered Code Assistant: Building a Flashcard App</title>
-      <link>https://rupakganguly.com/posts/exploring-v0-ai-powered-code-assistant-building-a-flashcard-app/</link>
-      <pubDate>Wed, 05 Feb 2025 16:41:56 -0500</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/exploring-v0-ai-powered-code-assistant-building-a-flashcard-app/</guid>
-      <description>&lt;p&gt;This article documents my experience exploring V0 AI, a powerful AI-powered code assistant &amp;amp; web development tool. V0 offers a seamless development experience, allowing me to create a flashcard application from scratch using Next.js, styled with Tailwind CSS.&lt;/p&gt;
-
-&lt;p&gt;Through this journey, I tested various features including basic app creation, project file management, import/export functionality, and UI enhancements. The documentation covers both the successes and challenges encountered while building with V0, providing insights into its capabilities, limitations, and overall development experience.
-&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>Exploring AI Assistants: Building a Rails app With Cline AI and Deepseek Model</title>
-      <link>https://rupakganguly.com/posts/exploring-ai-assistants-building-a-rails-app-with-cline-and-deepseek-model/</link>
-      <pubDate>Fri, 31 Jan 2025 14:20:44 -0500</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/exploring-ai-assistants-building-a-rails-app-with-cline-and-deepseek-model/</guid>
-      <description>&lt;p&gt;In this detailed walkthrough, we&amp;rsquo;ll explore how to build a Ruby on Rails application from scratch using Cline AI powered by the Deepseek model. We&amp;rsquo;ll examine Cline&amp;rsquo;s capabilities in planning, reasoning, and code generation while setting up a Rails app with authentication using Devise.&lt;/p&gt;
-
-&lt;p&gt;The article provides a hands-on exploration of using Cline in:&lt;/p&gt;
-
-&lt;ul&gt;
-&lt;li&gt;Creating a new Rails application with specific configurations&lt;/li&gt;
-&lt;li&gt;Setting up authentication using Devise&lt;/li&gt;
-&lt;li&gt;Working with Cline&amp;rsquo;s Plan and Act modes&lt;/li&gt;
-&lt;li&gt;Understanding Cline&amp;rsquo;s interface and cost structure&lt;/li&gt;
-&lt;li&gt;Analyzing the strengths and limitations of the Deepseek model&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;p&gt;Throughout this journey, we&amp;rsquo;ll see how Cline handles various tasks, from basic setup to error resolution, while keeping track of costs and providing transparent feedback about its operations. Whether you&amp;rsquo;re new to Rails or an experienced developer, this exploration offers valuable insights into how AI can assist in web application development.
-&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>Practical Guide to AI Assisted Development: Enhancing a Web App With Cursor AI</title>
-      <link>https://rupakganguly.com/posts/practical-guide-to-ai-assisted-development-enhancing-a-web-app-with-cursor-ai/</link>
-      <pubDate>Tue, 17 Dec 2024 16:44:43 -0500</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/practical-guide-to-ai-assisted-development-enhancing-a-web-app-with-cursor-ai/</guid>
-      <description>&lt;p&gt;AI-powered development tools are revolutionizing how developers write and maintain code. In this hands-on tutorial, we&amp;rsquo;ll explore how to use Cursor AI Assistant to enhance a simple Todo list application with new features and improvements. Whether you&amp;rsquo;re new to AI coding assistants or looking to level up your development workflow, this guide will show you practical examples of using Cursor AI for iterative development, debugging, and feature implementation.&lt;/p&gt;
-
-&lt;p&gt;We&amp;rsquo;ll take an existing Todo list application and walk through adding new functionality like filtering, improving the UI layout, implementing a color theme, and fixing runtime errors - all with the help of Cursor AI. You&amp;rsquo;ll learn how to effectively prompt Cursor AI, review suggested changes, and validate the results. By the end, you&amp;rsquo;ll have a good understanding of how AI assistants like Cursor AI can accelerate your development process while maintaining code quality.
-&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>The Comprehensive Guide to Leveraging AI Tools: From Chatbots to Code Assistants</title>
-      <link>https://rupakganguly.com/posts/the-comprehensive-guide-to-leveraging-ai-tools-from-chatbots-to-code-assistants/</link>
-      <pubDate>Thu, 12 Dec 2024 17:54:10 -0500</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/the-comprehensive-guide-to-leveraging-ai-tools-from-chatbots-to-code-assistants/</guid>
-      <description>&lt;p&gt;AI has been the hype since Chat-GPT commoditized the use of its AI chatbot. Soon after, many AI chatbots followed suit, including Microsoft Copilot, Google Gemini, Anthropic Claude, etc. Many new applications and startups using these AI APIs sprung up as well.&lt;/p&gt;
-
-&lt;p&gt;There are a lot of terminologies in play, and it gets confusing very fast. My goal has always been to make complex things easy to understand and break them into small digestible chunks that can be then delved into individually.&lt;/p&gt;
-
-&lt;p&gt;The article&amp;rsquo;s core focus is on making AI accessible and practical for everyone, breaking down complex concepts, and emphasizing that AI is not just another tech hype but a revolutionary technology that everyone should understand. I also list some of the AI tools that I have been playing with that will give you an idea of the leverage you can get with using these tools.&lt;/p&gt;
-
-&lt;p&gt;AI is a huge revolution, and it should not be limited to the technical folks but should be understood and leveraged by everyone.
-&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>Exploring AI Assisted Development: Building a Feature Rich Web App With Bolt.new</title>
-      <link>https://rupakganguly.com/posts/exploring-ai-assisted-development-building-a-feature-rich-web-app-with-bolt/</link>
-      <pubDate>Tue, 10 Dec 2024 15:00:30 -0500</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/exploring-ai-assisted-development-building-a-feature-rich-web-app-with-bolt/</guid>
-      <description>&lt;p&gt;In the rapidly evolving landscape of software development, AI-powered coding assistants are emerging as powerful tools for accelerating application development. This article explores the capabilities of Bolt.new, an AI coding assistant by StackBlitz, through the practical exercise of building a dynamic Todo List application using Next.js and nothing else but prompts.&lt;/p&gt;
-
-&lt;p&gt;The demonstration showcases how Bolt.new can not only generate a basic application from scratch but also iteratively add complex features through simple prompts. We&amp;rsquo;ll examine the assistant&amp;rsquo;s ability to handle various development tasks, from implementing UI components to managing data structures, while also highlighting both its strengths and limitations.&lt;/p&gt;
-
-&lt;p&gt;Throughout this hands-on exploration, we&amp;rsquo;ll see how Bolt.new handles different challenges, including error resolution and code refactoring, providing valuable insights into the current state of AI-assisted development and its practical applications in real-world scenarios.
-&lt;/p&gt;</description>
-    </item>
-    
-  </channel>
+	<channel>
+		<title>Ai Tools on Rupak Ganguly</title>
+		<link>https://rupakganguly.com/tags/ai-tools/</link>
+		<description>Recent content in Ai Tools on Rupak Ganguly</description>
+		<generator>Hugo</generator>
+		<language>en-US</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 14 Oct 2026 14:02:40 +0000</lastBuildDate>
+		
+			<atom:link href="https://rupakganguly.com/tags/ai-tools/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>What Gets Published What Broke and How to Build This for Your Own Workflow</title>
+				<link>https://rupakganguly.com/posts/what-gets-published-what-broke-and-how-to-build-this-for-your-own-workflow/</link>
+				<pubDate>Wed, 14 Oct 2026 14:02:40 +0000</pubDate>
+				<guid>https://rupakganguly.com/posts/what-gets-published-what-broke-and-how-to-build-this-for-your-own-workflow/</guid>
+				<description>&lt;p&gt;I want to be clear about something before we get into the wins.&lt;/p&gt;&#xA;&lt;p&gt;This system did not work the way I expected when I first built it. Several things broke in ways that were embarrassing and time-consuming to debug. At least one broke in production: meaning I published something that should have been caught. I&amp;rsquo;m going to walk through all of it, because the honest account of what broke and how I fixed it is more useful than a polished tour of what works.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Meet the Team: Four AI Agents, One Pipeline</title>
+				<link>https://rupakganguly.com/posts/meet-the-team-four-ai-agents-one-pipeline/</link>
+				<pubDate>Wed, 09 Sep 2026 15:16:03 +0000</pubDate>
+				<guid>https://rupakganguly.com/posts/meet-the-team-four-ai-agents-one-pipeline/</guid>
+				<description>&lt;p&gt;The directive defines the rules. The skill activates the pipeline. But the actual work — scanning the web, writing the newsletter, publishing it, generating the cover image — gets done by four specialist agents. Each one has a single job, a specific set of tools, and explicit limits on what it&amp;rsquo;s not allowed to touch.&lt;/p&gt;&#xA;&lt;p&gt;That last part is the design insight that took me the longest to internalize. Giving an agent broad capabilities feels like giving it more power. In practice, it&amp;rsquo;s the opposite. An agent that does everything also fails at everything, because errors in one stage contaminate every stage that follows. The specialist model forces you to think carefully about what each step in the pipeline actually needs. And when something breaks, you know exactly where.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>One Command to Run It All: How the `/ai-newsletter` Skill Works</title>
+				<link>https://rupakganguly.com/posts/one-command-to-run-it-all-how-the-ai-newsletter-skill-works/</link>
+				<pubDate>Wed, 05 Aug 2026 23:33:52 +0000</pubDate>
+				<guid>https://rupakganguly.com/posts/one-command-to-run-it-all-how-the-ai-newsletter-skill-works/</guid>
+				<description>&lt;p&gt;The directive tells the system what to do. But a directive sitting in a file doesn&amp;rsquo;t run anything. You need something that activates it. Something you can type once and walk away from.&lt;/p&gt;&#xA;&lt;p&gt;That&amp;rsquo;s what a skill is.&lt;/p&gt;&#xA;&lt;p&gt;In Claude Code, a skill is a Markdown file that lives in &lt;code&gt;.claude/skills/&lt;/code&gt;. It defines commands, routes work to agents, and holds the workflow logic. When you type &lt;code&gt;/ai-newsletter&lt;/code&gt;, Claude reads that file, figures out what you want, and starts making decisions. You don&amp;rsquo;t touch any code. You don&amp;rsquo;t configure any pipeline. You just type the command.&lt;/p&gt;&#xA;&lt;p&gt;The difference between a prompt and a skill is the difference between a one-shot request and a repeatable, stateful workflow manager. A prompt is &amp;ldquo;write me a newsletter.&amp;rdquo; A skill is a system that knows where to look for existing work, what to do based on what it finds, and how to route the right task to the right agent depending on context.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>The Blueprint: Writing a Directive That Acts Like an Employee Manual</title>
+				<link>https://rupakganguly.com/posts/the-blueprint-writing-a-directive-that-acts-like-an-employee-manual/</link>
+				<pubDate>Wed, 29 Jul 2026 14:14:20 +0000</pubDate>
+				<guid>https://rupakganguly.com/posts/the-blueprint-writing-a-directive-that-acts-like-an-employee-manual/</guid>
+				<description>&lt;p&gt;Six months ago, I tried the obvious thing: I pasted my newsletter template into ChatGPT and asked it to research and write the week&amp;rsquo;s edition.&lt;/p&gt;&#xA;&lt;p&gt;It gave me something that looked like a newsletter. Professional formatting. Five sections. Even a few bullet points with numbers in them. But it was wrong in ways that were subtle and maddening. It included stories from two weeks ago. It repeated an item I&amp;rsquo;d covered in the previous edition. The summary and the bullets said the same thing in different words. The tone was off. It didn&amp;rsquo;t sound like me.&lt;/p&gt;&#xA;&lt;p&gt;I fixed it manually. And the next week, I did the same thing again. And the week after that.&lt;/p&gt;&#xA;&lt;p&gt;The problem wasn&amp;rsquo;t the model. The problem was that I was treating a repeating process like a one-time prompt.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>I Stopped Writing My Newsletter. An AI System Does It Now.</title>
+				<link>https://rupakganguly.com/posts/i-stopped-writing-my-newsletter-an-ai-system-does-it-now/</link>
+				<pubDate>Wed, 22 Jul 2026 01:37:08 +0000</pubDate>
+				<guid>https://rupakganguly.com/posts/i-stopped-writing-my-newsletter-an-ai-system-does-it-now/</guid>
+				<description>&lt;p&gt;Last Thursday I opened my laptop at 7am, and I saw that my scheduled AI newsletter workflow in Claude was completed while I was still in bed. It ran the &lt;code&gt;/ai-newsletter&lt;/code&gt; research and write steps, and the draft was waiting for me. I edited it, cut two items, added one I&amp;rsquo;d spotted on my own, and typed &lt;code&gt;/ai-newsletter publish all&lt;/code&gt;. The newsletter went to Notion, queued as a draft on Substack, generated a hero image, and created social posts for X, Facebook and LinkedIn. The whole thing, including my review time, took about 15 minutes.&lt;/p&gt;&#xA;&lt;p&gt;Six months ago, that same workflow took me three to four hours. Every single week.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Designing Backends for AI Agents First Humans Second - The Architecture Nobody Taught You</title>
+				<link>https://rupakganguly.com/posts/designing-backends-for-ai-agents-first-humans-second-the-architecture-nobody-taught-you/</link>
+				<pubDate>Thu, 21 May 2026 00:14:36 +0000</pubDate>
+				<guid>https://rupakganguly.com/posts/designing-backends-for-ai-agents-first-humans-second-the-architecture-nobody-taught-you/</guid>
+				<description>&lt;p&gt;I had a bad dream&amp;hellip; a disturbing one&amp;hellip;&lt;/p&gt;&#xA;&lt;p&gt;I plugged an AI agent into a production internal API. The API had been running in production for many years. Solid REST design, reasonable error handling, decent OpenAPI coverage. By every measure we used when we built it, it was a good API.&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;The agent broke it in about four minutes.&lt;/strong&gt;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>How to Run a Profitable Business as a Solo Founder With AI as Your Co‑founder</title>
+				<link>https://rupakganguly.com/posts/how-to-run-a-profitable-business-as-a-solo-founder-with-ai-as-your-cofounder/</link>
+				<pubDate>Wed, 24 Dec 2025 16:19:53 -0500</pubDate>
+				<guid>https://rupakganguly.com/posts/how-to-run-a-profitable-business-as-a-solo-founder-with-ai-as-your-cofounder/</guid>
+				<description>&lt;p&gt;I&amp;rsquo;ll be honest with you: when I first heard about founders running entire businesses with AI, I was skeptical. How could software replace the human touch that makes a business thrive? But here&amp;rsquo;s what I&amp;rsquo;ve learned—AI isn&amp;rsquo;t about replacing humanity. It&amp;rsquo;s about amplifying and complementing what one person can accomplish.&lt;/p&gt;&#xA;&lt;p&gt;For small and medium business founders like us, AI represents something revolutionary: the ability to compete with companies ten times our size without hiring a massive team. We&amp;rsquo;re living in an era where a non-technical founder can orchestrate an entire business operation from their laptop, with AI handling everything from customer inquiries to product development. This isn&amp;rsquo;t science fiction—it&amp;rsquo;s happening right now, and founders who embrace this shift early will have an enormous competitive advantage.&lt;/p&gt;&#xA;&lt;p&gt;The beauty of AI-powered business operations lies in its accessibility. You don&amp;rsquo;t need a computer science degree or a hefty budget. What you need is curiosity, willingness to experiment, and the right toolkit. Let me walk you through how different departments can be transformed by AI, and how I see this working in practice.&lt;/p&gt;&#xA;&lt;p&gt;But, what happens to the human factor? The conscience, the emotional intelligence, the critical decision making, the final call…&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Comparing Agentic Commerce Protocol vs Computer Use and Browser Use</title>
+				<link>https://rupakganguly.com/posts/comparing-agentic-commerce-protocol-vs-computer-use-and-browser-use/</link>
+				<pubDate>Sat, 01 Nov 2025 11:11:08 -0400</pubDate>
+				<guid>https://rupakganguly.com/posts/comparing-agentic-commerce-protocol-vs-computer-use-and-browser-use/</guid>
+				<description>&lt;p&gt;The Agentic Commerce Protocol (ACP) represents a major shift from conventional computer-use and browser-use in shopping and online transactions. ACP creates a universal language for AI agents, merchants, and payment providers to interact programmatically, fundamentally improving reliability, security, and scalability in e-commerce compared to older methods.&lt;/p&gt;&#xA;&lt;p&gt;The article contrasts traditional computer-use and browser-use automation with the Agentic Commerce Protocol (ACP), arguing that ACP is a purpose-built, programmatic foundation for agent-driven commerce.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Agentic Commerce Protocol (ACP): The Future of AI-Powered Transactions</title>
+				<link>https://rupakganguly.com/posts/agentic-commerce-protocol-the-future-of-ai-powered-transactions/</link>
+				<pubDate>Wed, 15 Oct 2025 13:21:01 -0400</pubDate>
+				<guid>https://rupakganguly.com/posts/agentic-commerce-protocol-the-future-of-ai-powered-transactions/</guid>
+				<description>&lt;p&gt;The &lt;strong&gt;Agentic Commerce Protocol (ACP)&lt;/strong&gt; is shaking up how we interact with online stores. Instead of clicking through web pages, imagine instructing an AI agent—like ChatGPT—to shop for you, handling everything from product discovery to checkout, all within a single conversation.&lt;/p&gt;&#xA;&lt;p&gt;ACP is an open standard that enables secure, seamless transactions between buyers (and their AI agents) and businesses, ensuring each party stays in control and informed throughout the process. It can let an AI agent discover products, validate availability, collect consent, and complete checkout using a retailer’s systems. The retailer is still in charge of the actual transaction details like availability, tax, fulfillment and delivery but the assistants help with the conversation and capturing the customer&amp;rsquo;s intent.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Agent.ai MCP Server Integration with Claude Desktop: A Step-by-Step Tutorial</title>
+				<link>https://rupakganguly.com/posts/agent.ai-mcp-server-integration-with-claude-desktop-a-step-by-step-tutorial/</link>
+				<pubDate>Fri, 14 Mar 2025 14:04:50 -0400</pubDate>
+				<guid>https://rupakganguly.com/posts/agent.ai-mcp-server-integration-with-claude-desktop-a-step-by-step-tutorial/</guid>
+				<description>&lt;p&gt;In this article, we will set up an Agent.ai MCP Server in Claude Desktop and explore the various possibilities MCP integration offers.&lt;/p&gt;&#xA;&lt;p&gt;The Model Context Protocol (MCP) significantly advances how Large Language Models (LLMs) interact with external tools and services. At its core, MCP is a standardized communication protocol that enables AI models to seamlessly integrate with various tools, expanding their capabilities beyond basic text generation.&lt;/p&gt;&#xA;&lt;p&gt;MCP works by establishing a structured framework for tools to register their capabilities with LLMs and for LLMs to understand and utilize these tools effectively. When an LLM like Claude encounters a query that could benefit from external tools, it can identify the appropriate MCP-compatible tool, request permission to use it, and incorporate the retrieved information into its response. This creates a more dynamic and capable AI system that can access real-time data, perform complex calculations, or interact with external services.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Building a Habit Tracker App With Lovable AI: A Step-by-Step Tutorial</title>
+				<link>https://rupakganguly.com/posts/building-a-habit-tracker-app-with-lovable-ai-a-step-by-step-tutorial/</link>
+				<pubDate>Fri, 14 Feb 2025 13:53:04 -0500</pubDate>
+				<guid>https://rupakganguly.com/posts/building-a-habit-tracker-app-with-lovable-ai-a-step-by-step-tutorial/</guid>
+				<description>&lt;p&gt;In this article, we&amp;rsquo;ll explore the development of a modern habit-tracking application built with Node.js. Using &lt;strong&gt;Lovable&lt;/strong&gt;, a powerful &lt;strong&gt;AI code assistant&lt;/strong&gt; platform, we&amp;rsquo;ll create a feature-rich application that combines intuitive design with practical functionality.&lt;/p&gt;&#xA;&lt;p&gt;The application showcases essential features like customizable activity scheduling, streak tracking, and a visual calendar interface. We&amp;rsquo;ll walk through the development process, from initial setup to implementing advanced features, while addressing various technical challenges and improvements along the way. We will explore the technical aspects of building an application with Lovable AI coding assistant and provide valuable insights into the development process and the final product.&lt;/p&gt;&#xA;&lt;p&gt;Through this journey, we&amp;rsquo;ll see how we used Lovable AI to combine thoughtful design, user-friendly features, and robust technical implementation to create a modern habit-tracking app.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Exploring V0 AI-Powered Code Assistant: Building a Flashcard App</title>
+				<link>https://rupakganguly.com/posts/exploring-v0-ai-powered-code-assistant-building-a-flashcard-app/</link>
+				<pubDate>Wed, 05 Feb 2025 16:41:56 -0500</pubDate>
+				<guid>https://rupakganguly.com/posts/exploring-v0-ai-powered-code-assistant-building-a-flashcard-app/</guid>
+				<description>&lt;p&gt;This article documents my experience exploring V0 AI, a powerful AI-powered code assistant &amp;amp; web development tool. V0 offers a seamless development experience, allowing me to create a flashcard application from scratch using Next.js, styled with Tailwind CSS.&lt;/p&gt;&#xA;&lt;p&gt;Through this journey, I tested various features including basic app creation, project file management, import/export functionality, and UI enhancements. The documentation covers both the successes and challenges encountered while building with V0, providing insights into its capabilities, limitations, and overall development experience.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Exploring AI Assistants: Building a Rails app With Cline AI and Deepseek Model</title>
+				<link>https://rupakganguly.com/posts/exploring-ai-assistants-building-a-rails-app-with-cline-and-deepseek-model/</link>
+				<pubDate>Fri, 31 Jan 2025 14:20:44 -0500</pubDate>
+				<guid>https://rupakganguly.com/posts/exploring-ai-assistants-building-a-rails-app-with-cline-and-deepseek-model/</guid>
+				<description>&lt;p&gt;In this detailed walkthrough, we&amp;rsquo;ll explore how to build a Ruby on Rails application from scratch using Cline AI powered by the Deepseek model. We&amp;rsquo;ll examine Cline&amp;rsquo;s capabilities in planning, reasoning, and code generation while setting up a Rails app with authentication using Devise.&lt;/p&gt;&#xA;&lt;p&gt;The article provides a hands-on exploration of using Cline in:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Creating a new Rails application with specific configurations&lt;/li&gt;&#xA;&lt;li&gt;Setting up authentication using Devise&lt;/li&gt;&#xA;&lt;li&gt;Working with Cline&amp;rsquo;s Plan and Act modes&lt;/li&gt;&#xA;&lt;li&gt;Understanding Cline&amp;rsquo;s interface and cost structure&lt;/li&gt;&#xA;&lt;li&gt;Analyzing the strengths and limitations of the Deepseek model&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Throughout this journey, we&amp;rsquo;ll see how Cline handles various tasks, from basic setup to error resolution, while keeping track of costs and providing transparent feedback about its operations. Whether you&amp;rsquo;re new to Rails or an experienced developer, this exploration offers valuable insights into how AI can assist in web application development.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Practical Guide to AI Assisted Development: Enhancing a Web App With Cursor AI</title>
+				<link>https://rupakganguly.com/posts/practical-guide-to-ai-assisted-development-enhancing-a-web-app-with-cursor-ai/</link>
+				<pubDate>Tue, 17 Dec 2024 16:44:43 -0500</pubDate>
+				<guid>https://rupakganguly.com/posts/practical-guide-to-ai-assisted-development-enhancing-a-web-app-with-cursor-ai/</guid>
+				<description>&lt;p&gt;AI-powered development tools are revolutionizing how developers write and maintain code. In this hands-on tutorial, we&amp;rsquo;ll explore how to use Cursor AI Assistant to enhance a simple Todo list application with new features and improvements. Whether you&amp;rsquo;re new to AI coding assistants or looking to level up your development workflow, this guide will show you practical examples of using Cursor AI for iterative development, debugging, and feature implementation.&lt;/p&gt;&#xA;&lt;p&gt;We&amp;rsquo;ll take an existing Todo list application and walk through adding new functionality like filtering, improving the UI layout, implementing a color theme, and fixing runtime errors - all with the help of Cursor AI. You&amp;rsquo;ll learn how to effectively prompt Cursor AI, review suggested changes, and validate the results. By the end, you&amp;rsquo;ll have a good understanding of how AI assistants like Cursor AI can accelerate your development process while maintaining code quality.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>The Comprehensive Guide to Leveraging AI Tools: From Chatbots to Code Assistants</title>
+				<link>https://rupakganguly.com/posts/the-comprehensive-guide-to-leveraging-ai-tools-from-chatbots-to-code-assistants/</link>
+				<pubDate>Thu, 12 Dec 2024 17:54:10 -0500</pubDate>
+				<guid>https://rupakganguly.com/posts/the-comprehensive-guide-to-leveraging-ai-tools-from-chatbots-to-code-assistants/</guid>
+				<description>&lt;p&gt;AI has been the hype since Chat-GPT commoditized the use of its AI chatbot. Soon after, many AI chatbots followed suit, including Microsoft Copilot, Google Gemini, Anthropic Claude, etc. Many new applications and startups using these AI APIs sprung up as well.&lt;/p&gt;&#xA;&lt;p&gt;There are a lot of terminologies in play, and it gets confusing very fast. My goal has always been to make complex things easy to understand and break them into small digestible chunks that can be then delved into individually.&lt;/p&gt;&#xA;&lt;p&gt;The article&amp;rsquo;s core focus is on making AI accessible and practical for everyone, breaking down complex concepts, and emphasizing that AI is not just another tech hype but a revolutionary technology that everyone should understand. I also list some of the AI tools that I have been playing with that will give you an idea of the leverage you can get with using these tools.&lt;/p&gt;&#xA;&lt;p&gt;AI is a huge revolution, and it should not be limited to the technical folks but should be understood and leveraged by everyone.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Exploring AI Assisted Development: Building a Feature Rich Web App With Bolt.new</title>
+				<link>https://rupakganguly.com/posts/exploring-ai-assisted-development-building-a-feature-rich-web-app-with-bolt/</link>
+				<pubDate>Tue, 10 Dec 2024 15:00:30 -0500</pubDate>
+				<guid>https://rupakganguly.com/posts/exploring-ai-assisted-development-building-a-feature-rich-web-app-with-bolt/</guid>
+				<description>&lt;p&gt;In the rapidly evolving landscape of software development, AI-powered coding assistants are emerging as powerful tools for accelerating application development. This article explores the capabilities of Bolt.new, an AI coding assistant by StackBlitz, through the practical exercise of building a dynamic Todo List application using Next.js and nothing else but prompts.&lt;/p&gt;&#xA;&lt;p&gt;The demonstration showcases how Bolt.new can not only generate a basic application from scratch but also iteratively add complex features through simple prompts. We&amp;rsquo;ll examine the assistant&amp;rsquo;s ability to handle various development tasks, from implementing UI components to managing data structures, while also highlighting both its strengths and limitations.&lt;/p&gt;&#xA;&lt;p&gt;Throughout this hands-on exploration, we&amp;rsquo;ll see how Bolt.new handles different challenges, including error resolution and code refactoring, providing valuable insights into the current state of AI-assisted development and its practical applications in real-world scenarios.&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>

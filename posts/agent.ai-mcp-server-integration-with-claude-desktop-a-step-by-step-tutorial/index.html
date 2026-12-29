@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-us">
+<html lang="en-US">
     
     
 
@@ -11,7 +11,7 @@
 <meta http-equiv="Cache-Control" content="public" />
 <!-- Enable responsiveness on mobile devices -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="Hugo 0.48" />
+<meta name="generator" content="Hugo 0.173.2">
 
     
     
@@ -32,15 +32,29 @@
 <meta property="author" content="Rupak Ganguly">
 <meta property="article:author" content="Rupak Ganguly">
 
-<meta name="twitter:card" content="summary"/>
-<meta name="twitter:title" content="Agent.ai MCP Server Integration with Claude Desktop: A Step-by-Step Tutorial"/>
-<meta name="twitter:description" content="A step-by-step tutorial to set up an Agent.ai MCP Server in Claude Desktop and explore the various possibilities MCP integration offers."/>
 
-<meta property="og:title" content="Agent.ai MCP Server Integration with Claude Desktop: A Step-by-Step Tutorial" />
-<meta property="og:description" content="A step-by-step tutorial to set up an Agent.ai MCP Server in Claude Desktop and explore the various possibilities MCP integration offers." />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://rupakganguly.com/posts/agent.ai-mcp-server-integration-with-claude-desktop-a-step-by-step-tutorial/" /><meta property="article:published_time" content="2025-03-14T14:04:50-04:00"/>
-<meta property="article:modified_time" content="2025-03-14T14:04:50-04:00"/>
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Agent.ai MCP Server Integration with Claude Desktop: A Step-by-Step Tutorial">
+	<meta name="twitter:description" content="A step-by-step tutorial to set up an Agent.ai MCP Server in Claude Desktop and explore the various possibilities MCP integration offers.">
+			<meta name="twitter:site" content="@rupakg">
+
+<meta property="og:url" content="https://rupakganguly.com/posts/agent.ai-mcp-server-integration-with-claude-desktop-a-step-by-step-tutorial/">
+	<meta property="og:site_name" content="Rupak Ganguly">
+	<meta property="og:title" content="Agent.ai MCP Server Integration with Claude Desktop: A Step-by-Step Tutorial">
+	<meta property="og:description" content="A step-by-step tutorial to set up an Agent.ai MCP Server in Claude Desktop and explore the various possibilities MCP integration offers.">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2025-03-14T14:04:50-04:00">
+		<meta property="article:modified_time" content="2025-03-14T14:04:50-04:00">
+		<meta property="article:tag" content="AI">
+		<meta property="article:tag" content="Ai Development">
+		<meta property="article:tag" content="Agent.ai">
+		<meta property="article:tag" content="AgenticAI">
+		<meta property="article:tag" content="Agents">
+		<meta property="article:tag" content="MCP Servers">
+
+
 
     <!-- Color scheme: apply the reader's choice before the page paints -->
     <meta name="color-scheme" content="light dark">
@@ -257,11 +271,11 @@
   <div class="article__labels">
     
     
-<a class="pill" href="/categories/ai">AI</a>
-
 <a class="pill" href="/categories/agenticai">AgenticAI</a>
 
 <a class="pill" href="/categories/agents">Agents</a>
+
+<a class="pill" href="/categories/ai">AI</a>
 
 <a class="pill" href="/categories/development">Development</a>
 
@@ -315,44 +329,31 @@
   <div class="post">
     
 <p>In this article, we will set up an Agent.ai MCP Server in Claude Desktop and explore the various possibilities MCP integration offers.</p>
-
 <p>The Model Context Protocol (MCP) significantly advances how Large Language Models (LLMs) interact with external tools and services. At its core, MCP is a standardized communication protocol that enables AI models to seamlessly integrate with various tools, expanding their capabilities beyond basic text generation.</p>
-
-<p>MCP works by establishing a structured framework for tools to register their capabilities with LLMs and for LLMs to understand and utilize these tools effectively. When an LLM like Claude encounters a query that could benefit from external tools, it can identify the appropriate MCP-compatible tool, request permission to use it, and incorporate the retrieved information into its response. This creates a more dynamic and capable AI system that can access real-time data, perform complex calculations, or interact with external services.
-</p>
-
-<p><img src="https://github.com/user-attachments/assets/bba894a9-0399-4db2-9e78-47a9053224d4" alt="General Architecture for MCP" />
+<p>MCP works by establishing a structured framework for tools to register their capabilities with LLMs and for LLMs to understand and utilize these tools effectively. When an LLM like Claude encounters a query that could benefit from external tools, it can identify the appropriate MCP-compatible tool, request permission to use it, and incorporate the retrieved information into its response. This creates a more dynamic and capable AI system that can access real-time data, perform complex calculations, or interact with external services.</p>
+<p><img src="https://github.com/user-attachments/assets/bba894a9-0399-4db2-9e78-47a9053224d4" alt="General Architecture for MCP">
 <em>[General Architecture for MCP - Image Credit <a href="http://modelcontextprotocol.iohttps://modelcontextprotocol.io/introduction">modelcontextprotocol.io</a>]</em></p>
-
 <p>In the context of Claude, MCP integration allows the AI to enhance its responses with current information and specialized capabilities. For example, when asked about company financials or market data, Claude can utilize MCP-enabled tools like Agent.ai to access and analyze the most recent information. This integration ensures that responses are not just based on training data but incorporate up-to-date, accurate information from reliable sources.</p>
-
 <p>The protocol&rsquo;s design emphasizes security and user control, requiring explicit permission before accessing external tools. This ensures transparency and maintains user autonomy while allowing for powerful tool-augmented conversations. As more tools become MCP-compatible, the potential applications and capabilities of LLMs like Claude continue to expand, creating more versatile and practical AI assistants.</p>
-
 <blockquote>
 <p>Read all about <a href="https://modelcontextprotocol.io/introduction">Model-Context-Protocol</a></p>
 </blockquote>
-
 <h2 id="getting-started">Getting Started</h2>
-
 <ul>
 <li><a href="https://claude.ai/download">Download</a> Claude Desktop</li>
 <li>Read the documentation for MCP Server provided by Agent.ai
-
 <ul>
 <li>Get an Agent.ai API key</li>
 <li>Set up the MCP server with Claude Desktop</li>
-</ul></li>
 </ul>
-
+</li>
+</ul>
 <blockquote>
 <p>If you are interested in using other MCP servers with Claude or any other MCP compatible LLM, see the <a href="https://github.com/modelcontextprotocol/servers">list here</a>.</p>
 </blockquote>
-
 <h3 id="getting-an-agent-ai-api-key">Getting an Agent.ai API Key</h3>
-
 <ul>
 <li>To get an API token from Agent.ai follow the steps:
-
 <ul>
 <li><a href="https://agent.ai/?referrer=rupakg">Sign up</a> for an Agent.ai account (if you don’t have an account)</li>
 <li>Login to your Agent.ai account</li>
@@ -360,13 +361,11 @@
 <li>Click on User Settings</li>
 <li>Click on the Credit tab at the top</li>
 <li>Scroll down to find your API Key</li>
-</ul></li>
 </ul>
-
+</li>
+</ul>
 <h3 id="setting-up-the-mcp-server-with-claude-desktop">Setting up the MCP Server with Claude Desktop</h3>
-
 <p>Follow the <a href="https://docs.agent.ai/mcp-server">instructions</a> at Agent.ai to configure Claude Desktop. You will need your Agent.ai API key for this step. Here is the summary of the steps:</p>
-
 <ul>
 <li>Configure the server as instructed. Use either the NPX or the Docker config options</li>
 <li>This will open the <code>claude_desktop_config.json</code> for you to edit</li>
@@ -374,11 +373,8 @@
 <li>Save the config file</li>
 <li>Restart Claude Desktop</li>
 </ul>
-
 <p>You have two options to configure the Agent.ai MCP Server in Claude Desktop:</p>
-
 <p><strong>NPX Config option</strong>: (I used this option and it works great.)</p>
-
 <pre><code>{
   &quot;mcpServers&quot;: {
     &quot;agentai&quot;: {
@@ -392,9 +388,7 @@
   }
 }
 </code></pre>
-
 <p><strong>Docker Config option</strong>:</p>
-
 <pre><code>{
   &quot;mcpServers&quot;: {
     &quot;agentai&quot;: {
@@ -408,66 +402,46 @@
   }
 }
 </code></pre>
-
 <blockquote>
 <p><strong>Note</strong>: You can read more about the Agent.ai MCP Server npm package at <a href="https://www.npmjs.com/package/@agentai/mcp-server">https://www.npmjs.com/package/@agentai/mcp-server</a></p>
 </blockquote>
-
 <h2 id="using-mcp-tools-with-claude-desktop">Using MCP Tools with Claude Desktop</h2>
-
 <ul>
-<li>Start a new chat in Claude</li>
-<li>Click the Tools icon in Claude</li>
+<li>
+<p>Start a new chat in Claude</p>
+</li>
+<li>
+<p>Click the Tools icon in Claude</p>
+<p><img src="https://github.com/user-attachments/assets/3c3fc73b-7e32-4439-ac24-093870be0675" alt="MCP tools icon in Claude"></p>
+</li>
+<li>
+<p>Verify that you can see the Agent.ai MCP server listed.</p>
+<p><img src="https://github.com/user-attachments/assets/afba9ae0-b011-44be-84ab-e8ebea291c89" alt="Installed MCP Servers on Claude"></p>
+</li>
+<li>
+<p>And, clicking on the hammer icon you will see the available MCP Tools (not a full list in the screenshot)</p>
+<p><img src="https://github.com/user-attachments/assets/57ff9fd7-9232-47ee-9875-f098278edf27" alt="Available MCP Tools in Claude"></p>
+</li>
 </ul>
-
-<p><img src="https://github.com/user-attachments/assets/3c3fc73b-7e32-4439-ac24-093870be0675" alt="MCP tools icon in Claude" /></p>
-
-<ul>
-<li>Verify that you can see the Agent.ai MCP server listed.</li>
-</ul>
-
-<p><img src="https://github.com/user-attachments/assets/afba9ae0-b011-44be-84ab-e8ebea291c89" alt="Installed MCP Servers on Claude" /></p>
-
-<ul>
-<li>And, clicking on the hammer icon you will see the available MCP Tools (not a full list in the screenshot)</li>
-</ul>
-
-<p><img src="https://github.com/user-attachments/assets/57ff9fd7-9232-47ee-9875-f098278edf27" alt="Available MCP Tools in Claude" /></p>
-
 <h2 id="querying-claude-using-agent-ai-tools">Querying Claude Using Agent.ai Tools</h2>
-
 <p>To test out the fact that the MCP server config and Claude Desktop is setup correctly, try the following example:</p>
-
 <p>💬 <strong>Prompt</strong>: Give me the latest company financial details about HubSpot</p>
-
 <p>🗣️ <strong>Claude Response</strong>:</p>
-
-<p><img src="https://github.com/user-attachments/assets/70327e3a-b1a8-48b9-9a77-2699beeb4b63" alt="Permissions to use tools in Claude" /></p>
-
+<p><img src="https://github.com/user-attachments/assets/70327e3a-b1a8-48b9-9a77-2699beeb4b63" alt="Permissions to use tools in Claude"></p>
 <p><strong>Note</strong>: Claude automatically identifies the MCP Server for Agent.ai that is configured, to be the best tool to use for this query. And, then asks permissions to use it. Note that you can give it permission to use for this chat or allow only once.</p>
-
 <p>I gave it permission to use the MCP tool for this chat.</p>
-
 <h3 id="issues">Issues</h3>
-
 <p>I kept getting an error from Claude saying that there was some network connection issues, and the Claude would kill the chat after trying for sometime.</p>
-
-<p><img src="https://github.com/user-attachments/assets/e2c3ad90-9a79-497f-8a5b-cf54a52cf9cc" alt="Errors in Claude" /></p>
-
+<p><img src="https://github.com/user-attachments/assets/e2c3ad90-9a79-497f-8a5b-cf54a52cf9cc" alt="Errors in Claude"></p>
 <h3 id="enable-developer-mode">Enable Developer Mode</h3>
-
 <p>To enable Developer Mode and look at the logs, do the following:</p>
-
 <ul>
 <li>In Claude Desktop, go to Help → Enable Developer Mode</li>
 <li>Now, you will see a new menu item “Developer”</li>
 <li>You can also see the sub-menu item “Open MCP Log File”. This will be useful for troubleshooting issues</li>
 </ul>
-
 <h3 id="quota-capped-by-claude">Quota Capped by Claude</h3>
-
 <p>Looking at the logs, I figured that the above query was working correctly, as I could see the response from the Agent.ai MCP server as shown below:</p>
-
 <pre><code>{&quot;company&quot;:&quot;HUBS&quot;}},&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:12}
 2025-03-13T20:16:14.117Z [info] [agentai] Message from server: 
 {&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:12,&quot;result&quot;:{&quot;content&quot;:
@@ -494,37 +468,21 @@
 \&quot;website\&quot;: \&quot;https://www.hubspot.com\&quot;,\n        \&quot;zip\&quot;: \&quot;02141\&quot;\n      
 }\n    ]\n  },\n  \&quot;status\&quot;: 200\n}&quot;}],&quot;isError&quot;:false}}
 </code></pre>
-
 <p>I am guessing since I have Claude’s Free Plan, the amount of data it can send back is limited, and I was being capped for content that was too large to be displayed.</p>
-
 <p>To confirm my suspicion, I asked a very specific question about HubSpot that does not involve a lot of data.</p>
-
 <p>💬 <strong>Prompt</strong>: Give the number of full-time employees in HubSpot</p>
-
 <p>🗣️ <strong>Claude Response</strong>:</p>
-
-<p><img src="https://github.com/user-attachments/assets/e8922485-c6d9-413b-ae16-e7402097e202" alt="Claude response" /></p>
-
+<p><img src="https://github.com/user-attachments/assets/e8922485-c6d9-413b-ae16-e7402097e202" alt="Claude response"></p>
 <p>🫴🏼 <strong>Takeaway</strong>: And, I had the answer, but I guess the company info. API response was still pretty large as seen in the logs, and it exhausted the quota for output tokens in Claude. So, instead of using the more richer API from Agent.ai, Claude used a Google search to find the answer. Notice the key pair <code>&quot;fullTimeEmployees\&quot;: \&quot;8246\&quot;</code> in the above JSON chunk that confirms the answer.</p>
-
 <p>It also shows how Claude can automatically switch between given tools to come up with an answer.</p>
-
 <p>👉🏼 I was wondering that if the API call had a filter or allowed passing query params, for only specific items that I needed, the API response would have been smaller, and then Claude could return a response within the quota limits. That might be a significant design choice that API developers have to make when dealing with LLMs that call them via tools.</p>
-
 <p>Let’s try another one.</p>
-
 <p>💬 <strong>Prompt</strong>: Get domain info for chat.com</p>
-
 <p>🗣️ <strong>Claude Response</strong>:</p>
-
-<p><img src="https://github.com/user-attachments/assets/59efc9fd-7fa3-4ad9-ac71-e9c2784d91d4" alt="Claude response" /></p>
-
+<p><img src="https://github.com/user-attachments/assets/59efc9fd-7fa3-4ad9-ac71-e9c2784d91d4" alt="Claude response"></p>
 <p>🫴🏼 <strong>Takeaway</strong>: Claude inspected the tools available to it and correctly identified that it can call the <code>domain_info</code> tool from Agent.ai to get the results.</p>
-
 <p>Here&rsquo;s the domain information for chat.com:</p>
-
 <p><strong>Domain Details:</strong></p>
-
 <ul>
 <li>Domain name: chat.com</li>
 <li>Registration status: Active/Registered</li>
@@ -532,85 +490,56 @@
 <li>Expiration date: September 19, 2027</li>
 <li>Last updated: November 13, 2024</li>
 </ul>
-
 <p><strong>Ownership Information:</strong></p>
-
 <ul>
 <li>Registrant organization: OpenAI</li>
 <li>Registrant location: California, United States</li>
 </ul>
-
 <p><strong>Technical Details:</strong></p>
-
 <ul>
 <li>Name servers:
-
 <ul>
 <li>dahlia.ns.cloudflare.com</li>
 <li>kip.ns.cloudflare.com</li>
-</ul></li>
+</ul>
+</li>
 <li>Registrar: MarkMonitor, Inc. (IANA ID: 292)</li>
 <li>DNSSEC: signedDelegation</li>
 </ul>
-
 <p><strong>Domain Status:</strong>
 The domain has multiple protection statuses applied (clientUpdateProhibited, clientTransferProhibited, clientDeleteProhibited, etc.) which indicates it&rsquo;s locked against unauthorized transfers or modifications.</p>
-
 <p>The domain is currently owned by OpenAI and uses Cloudflare&rsquo;s nameservers for its DNS management.</p>
-
 <p>🫴🏼 <strong>Takeaway</strong>: This time around the query worked and Claude returned the results as expected.</p>
-
 <p>Let’s try another one.</p>
-
 <p>💬 <strong>Prompt</strong>: Get 3 recent tweets from Sam Altman&rsquo;s Twitter account</p>
-
 <p>🗣️ <strong>Claude Response</strong>:</p>
-
-<p><img src="https://github.com/user-attachments/assets/e497ce5e-1f7f-4b57-b5f0-0eb81eb08d2e" alt="Claude response" /></p>
-
+<p><img src="https://github.com/user-attachments/assets/e497ce5e-1f7f-4b57-b5f0-0eb81eb08d2e" alt="Claude response"></p>
 <p>I tried to retrieve Sam Altman&rsquo;s recent tweets, but it appears there was no data returned. This could be due to a few reasons:</p>
-
 <ol>
 <li>There might be an issue with accessing Twitter data at the moment</li>
 <li>The handle &ldquo;sama&rdquo; might not be returning results (though this is Sam Altman&rsquo;s known Twitter handle)</li>
 <li>There might be API limitations</li>
 </ol>
-
 <p>Let me try searching for his Twitter profile to confirm the handle:</p>
-
-<p><img src="https://github.com/user-attachments/assets/e24300b1-b430-4894-8dc6-58ab4250467e" alt="Claude response" /></p>
-
+<p><img src="https://github.com/user-attachments/assets/e24300b1-b430-4894-8dc6-58ab4250467e" alt="Claude response"></p>
 <p>I apologize, but I&rsquo;m currently unable to retrieve Sam Altman&rsquo;s tweets. It appears there&rsquo;s an authentication limitation with the Twitter/X API.</p>
-
 <p>If you&rsquo;d like to see Sam Altman&rsquo;s recent tweets, I recommend:</p>
-
 <ol>
 <li>Visiting his Twitter/X profile directly at twitter.com/sama</li>
 <li>Or if you&rsquo;re interested in specific information about Sam Altman or OpenAI, I could help you search for news or other information about him using alternative sources.</li>
 </ol>
-
 <p>Would you like me to try another approach to get information about Sam Altman&rsquo;s recent activities?</p>
-
 <p>🫴🏼 <strong>Takeaway</strong>: Claude tried the <code>get_recent_tweets</code> call, and when it failed to get a response, it used reasoning to figure out that it needs to verify the user’s handle by calling the <code>get_twitter_users</code> tool. And, then when it got a 403 Forbidden status, it determined that the account has a authentication limitation.</p>
-
 <p>👉🏼 This capability to reason and then automatically choose a different path and other tools, is the main highlight of agentic AI systems.</p>
-
 <blockquote>
 <p><strong>Note</strong>: To use the full potential of MCP servers on Claude, you need the Claude Pro plan at $20/month.</p>
 </blockquote>
-
 <h2 id="conclusion">Conclusion</h2>
-
 <p>Although, this article was more about setting up Agent.ai MCP Server with Claude, and give you a taste of running some queries, but you can see despite the limitations of the Claude Free Plan, the applications of this technology is limitless.</p>
-
 <p>The Model Context Protocol (MCP) represents a significant advancement in AI-tool integration, allowing Large Language Models like Claude to interact seamlessly with external services.</p>
-
 <p>This article detailed the setup process for the Agent.ai MCP Server with Claude Desktop, covering essential steps from obtaining an API key to configuring the server using either NPX or Docker options. It also addressed common issues users might encounter, such as network connection problems and quota limitations on the free plan.</p>
-
 <p>Key takeaways include the importance of proper configuration, the availability of developer mode for troubleshooting, and the understanding that full MCP functionality requires a Claude Pro subscription.</p>
-
 <p>The article highlighted how Claude can intelligently switch between different tools to provide accurate responses, showcasing the practical benefits of MCP integration in enhancing AI capabilities in limitless use cases.</p>
-
 <p>If you have questions or feedback, please let me know in the comments below.</p>
 
   </div>

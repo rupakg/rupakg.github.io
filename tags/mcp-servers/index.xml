@@ -1,44 +1,31 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Mcp Servers on Rupak Ganguly</title>
-    <link>https://rupakganguly.com/tags/mcp-servers/</link>
-    <description>Recent content in Mcp Servers on Rupak Ganguly</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>en-us</language>
-    <lastBuildDate>Thu, 21 May 2026 00:14:36 +0000</lastBuildDate>
-    
-	<atom:link href="https://rupakganguly.com/tags/mcp-servers/index.xml" rel="self" type="application/rss+xml" />
-    
-    
-    <item>
-      <title>Designing Backends for AI Agents First Humans Second - The Architecture Nobody Taught You</title>
-      <link>https://rupakganguly.com/posts/designing-backends-for-ai-agents-first-humans-second-the-architecture-nobody-taught-you/</link>
-      <pubDate>Thu, 21 May 2026 00:14:36 +0000</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/designing-backends-for-ai-agents-first-humans-second-the-architecture-nobody-taught-you/</guid>
-      <description>&lt;p&gt;I had a bad dream&amp;hellip; a disturbing one&amp;hellip;&lt;/p&gt;
-
-&lt;p&gt;I plugged an AI agent into a production internal API. The API had been running in production for many years. Solid REST design, reasonable error handling, decent OpenAPI coverage. By every measure we used when we built it, it was a good API.&lt;/p&gt;
-
-&lt;p&gt;&lt;strong&gt;The agent broke it in about four minutes.&lt;/strong&gt;&lt;/p&gt;
-
-&lt;p&gt;&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>Agent.ai MCP Server Integration with Claude Desktop: A Step-by-Step Tutorial</title>
-      <link>https://rupakganguly.com/posts/agent.ai-mcp-server-integration-with-claude-desktop-a-step-by-step-tutorial/</link>
-      <pubDate>Fri, 14 Mar 2025 14:04:50 -0400</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/agent.ai-mcp-server-integration-with-claude-desktop-a-step-by-step-tutorial/</guid>
-      <description>&lt;p&gt;In this article, we will set up an Agent.ai MCP Server in Claude Desktop and explore the various possibilities MCP integration offers.&lt;/p&gt;
-
-&lt;p&gt;The Model Context Protocol (MCP) significantly advances how Large Language Models (LLMs) interact with external tools and services. At its core, MCP is a standardized communication protocol that enables AI models to seamlessly integrate with various tools, expanding their capabilities beyond basic text generation.&lt;/p&gt;
-
-&lt;p&gt;MCP works by establishing a structured framework for tools to register their capabilities with LLMs and for LLMs to understand and utilize these tools effectively. When an LLM like Claude encounters a query that could benefit from external tools, it can identify the appropriate MCP-compatible tool, request permission to use it, and incorporate the retrieved information into its response. This creates a more dynamic and capable AI system that can access real-time data, perform complex calculations, or interact with external services.
-&lt;/p&gt;</description>
-    </item>
-    
-  </channel>
+	<channel>
+		<title>MCP Servers on Rupak Ganguly</title>
+		<link>https://rupakganguly.com/tags/mcp-servers/</link>
+		<description>Recent content in MCP Servers on Rupak Ganguly</description>
+		<generator>Hugo</generator>
+		<language>en-US</language>
+		
+		
+		
+		
+			<lastBuildDate>Thu, 21 May 2026 00:14:36 +0000</lastBuildDate>
+		
+			<atom:link href="https://rupakganguly.com/tags/mcp-servers/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Designing Backends for AI Agents First Humans Second - The Architecture Nobody Taught You</title>
+				<link>https://rupakganguly.com/posts/designing-backends-for-ai-agents-first-humans-second-the-architecture-nobody-taught-you/</link>
+				<pubDate>Thu, 21 May 2026 00:14:36 +0000</pubDate>
+				<guid>https://rupakganguly.com/posts/designing-backends-for-ai-agents-first-humans-second-the-architecture-nobody-taught-you/</guid>
+				<description>&lt;p&gt;I had a bad dream&amp;hellip; a disturbing one&amp;hellip;&lt;/p&gt;&#xA;&lt;p&gt;I plugged an AI agent into a production internal API. The API had been running in production for many years. Solid REST design, reasonable error handling, decent OpenAPI coverage. By every measure we used when we built it, it was a good API.&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;The agent broke it in about four minutes.&lt;/strong&gt;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Agent.ai MCP Server Integration with Claude Desktop: A Step-by-Step Tutorial</title>
+				<link>https://rupakganguly.com/posts/agent.ai-mcp-server-integration-with-claude-desktop-a-step-by-step-tutorial/</link>
+				<pubDate>Fri, 14 Mar 2025 14:04:50 -0400</pubDate>
+				<guid>https://rupakganguly.com/posts/agent.ai-mcp-server-integration-with-claude-desktop-a-step-by-step-tutorial/</guid>
+				<description>&lt;p&gt;In this article, we will set up an Agent.ai MCP Server in Claude Desktop and explore the various possibilities MCP integration offers.&lt;/p&gt;&#xA;&lt;p&gt;The Model Context Protocol (MCP) significantly advances how Large Language Models (LLMs) interact with external tools and services. At its core, MCP is a standardized communication protocol that enables AI models to seamlessly integrate with various tools, expanding their capabilities beyond basic text generation.&lt;/p&gt;&#xA;&lt;p&gt;MCP works by establishing a structured framework for tools to register their capabilities with LLMs and for LLMs to understand and utilize these tools effectively. When an LLM like Claude encounters a query that could benefit from external tools, it can identify the appropriate MCP-compatible tool, request permission to use it, and incorporate the retrieved information into its response. This creates a more dynamic and capable AI system that can access real-time data, perform complex calculations, or interact with external services.&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>

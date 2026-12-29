@@ -1,95 +1,59 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Chatbots on Rupak Ganguly</title>
-    <link>https://rupakganguly.com/tags/chatbots/</link>
-    <description>Recent content in Chatbots on Rupak Ganguly</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>en-us</language>
-    <lastBuildDate>Tue, 17 Dec 2024 16:44:43 -0500</lastBuildDate>
-    
-	<atom:link href="https://rupakganguly.com/tags/chatbots/index.xml" rel="self" type="application/rss+xml" />
-    
-    
-    <item>
-      <title>Practical Guide to AI Assisted Development: Enhancing a Web App With Cursor AI</title>
-      <link>https://rupakganguly.com/posts/practical-guide-to-ai-assisted-development-enhancing-a-web-app-with-cursor-ai/</link>
-      <pubDate>Tue, 17 Dec 2024 16:44:43 -0500</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/practical-guide-to-ai-assisted-development-enhancing-a-web-app-with-cursor-ai/</guid>
-      <description>&lt;p&gt;AI-powered development tools are revolutionizing how developers write and maintain code. In this hands-on tutorial, we&amp;rsquo;ll explore how to use Cursor AI Assistant to enhance a simple Todo list application with new features and improvements. Whether you&amp;rsquo;re new to AI coding assistants or looking to level up your development workflow, this guide will show you practical examples of using Cursor AI for iterative development, debugging, and feature implementation.&lt;/p&gt;
-
-&lt;p&gt;We&amp;rsquo;ll take an existing Todo list application and walk through adding new functionality like filtering, improving the UI layout, implementing a color theme, and fixing runtime errors - all with the help of Cursor AI. You&amp;rsquo;ll learn how to effectively prompt Cursor AI, review suggested changes, and validate the results. By the end, you&amp;rsquo;ll have a good understanding of how AI assistants like Cursor AI can accelerate your development process while maintaining code quality.
-&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>The Comprehensive Guide to Leveraging AI Tools: From Chatbots to Code Assistants</title>
-      <link>https://rupakganguly.com/posts/the-comprehensive-guide-to-leveraging-ai-tools-from-chatbots-to-code-assistants/</link>
-      <pubDate>Thu, 12 Dec 2024 17:54:10 -0500</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/the-comprehensive-guide-to-leveraging-ai-tools-from-chatbots-to-code-assistants/</guid>
-      <description>&lt;p&gt;AI has been the hype since Chat-GPT commoditized the use of its AI chatbot. Soon after, many AI chatbots followed suit, including Microsoft Copilot, Google Gemini, Anthropic Claude, etc. Many new applications and startups using these AI APIs sprung up as well.&lt;/p&gt;
-
-&lt;p&gt;There are a lot of terminologies in play, and it gets confusing very fast. My goal has always been to make complex things easy to understand and break them into small digestible chunks that can be then delved into individually.&lt;/p&gt;
-
-&lt;p&gt;The article&amp;rsquo;s core focus is on making AI accessible and practical for everyone, breaking down complex concepts, and emphasizing that AI is not just another tech hype but a revolutionary technology that everyone should understand. I also list some of the AI tools that I have been playing with that will give you an idea of the leverage you can get with using these tools.&lt;/p&gt;
-
-&lt;p&gt;AI is a huge revolution, and it should not be limited to the technical folks but should be understood and leveraged by everyone.
-&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>Exploring AI Assisted Development: Building a Feature Rich Web App With Bolt.new</title>
-      <link>https://rupakganguly.com/posts/exploring-ai-assisted-development-building-a-feature-rich-web-app-with-bolt/</link>
-      <pubDate>Tue, 10 Dec 2024 15:00:30 -0500</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/exploring-ai-assisted-development-building-a-feature-rich-web-app-with-bolt/</guid>
-      <description>&lt;p&gt;In the rapidly evolving landscape of software development, AI-powered coding assistants are emerging as powerful tools for accelerating application development. This article explores the capabilities of Bolt.new, an AI coding assistant by StackBlitz, through the practical exercise of building a dynamic Todo List application using Next.js and nothing else but prompts.&lt;/p&gt;
-
-&lt;p&gt;The demonstration showcases how Bolt.new can not only generate a basic application from scratch but also iteratively add complex features through simple prompts. We&amp;rsquo;ll examine the assistant&amp;rsquo;s ability to handle various development tasks, from implementing UI components to managing data structures, while also highlighting both its strengths and limitations.&lt;/p&gt;
-
-&lt;p&gt;Throughout this hands-on exploration, we&amp;rsquo;ll see how Bolt.new handles different challenges, including error resolution and code refactoring, providing valuable insights into the current state of AI-assisted development and its practical applications in real-world scenarios.
-&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>Master AI: The Ultimate Learning Plan for Beginners (2024 Guide)</title>
-      <link>https://rupakganguly.com/posts/master-ai-the-ultimate-learning-plan-for-beginners-2024-guide/</link>
-      <pubDate>Thu, 05 Dec 2024 12:46:50 -0500</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/master-ai-the-ultimate-learning-plan-for-beginners-2024-guide/</guid>
-      <description>&lt;p&gt;It is overwhelming to start anything, but getting started in a large and diverse space like AI has been challenging for many. The AI technology space is advancing at an accelerated speed, so the time to get started is now. This article is a set of recommendations, suggestions, and ideas for an AI learning plan for beginners. I hope you find this article useful if you have been wondering when and how to start.&lt;/p&gt;
-
-&lt;p&gt;The article&amp;rsquo;s core focus is on providing a structured learning path for AI beginners, covering everything from programming fundamentals to advanced AI technologies.
-&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>Building a web app using AI without the prompt engineering headaches</title>
-      <link>https://rupakganguly.com/posts/building-a-web-app-using-ai-without-the-prompt-engineering-headaches/</link>
-      <pubDate>Sat, 16 Nov 2024 15:12:52 -0500</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/building-a-web-app-using-ai-without-the-prompt-engineering-headaches/</guid>
-      <description>&lt;p&gt;With the advent of AI chatbots, many have been using it to write code and develop apps. But, in reality (at least in my experience), it has been a huge disappointment. The technology is great but works well in the hands of people who know how to use it. A lot has been talked about ‘prompt engineering’ which is at the core of making these AI chatbots respond in a more productive way.&lt;/p&gt;
-
-&lt;p&gt;I have tried creating apps using these AI chatbots but it is a pain. It is a nerve wreaking back and forth prompt writing in chat, and copy/paste in the code base. And, the code never works as expected. It is tough to progressively build on your app using the chatbots because the chatbots are unaware of your full code base.&lt;/p&gt;
-
-&lt;p&gt;&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>Comparing Chat GPT, Gemini, Copilot and Claude AI Chatbots</title>
-      <link>https://rupakganguly.com/posts/comparing-chatgpt-gemini-copilot-and-claude-ai-chatbots/</link>
-      <pubDate>Sun, 10 Mar 2024 14:00:50 -0400</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/comparing-chatgpt-gemini-copilot-and-claude-ai-chatbots/</guid>
-      <description>&lt;p&gt;As I dove into AI head first, I learned a lot. In discussions around AI with several people, I realized that an article rounding up and comparing the major AI chat bots in the ecosystem will help a lot of people, not only understand AI chat bots but encourage them to use these, based on their use cases.&lt;/p&gt;
-
-&lt;p&gt;Starting with an introduction, I cover an overview of the AI chat bots, discuss the comparison criteria &amp;amp; their impacts, do a detailed comparison, touch upon their image generation capabilities, illustrate some use cases &amp;amp; best-case scenarios and finally finish off with a section on future developments of the AI chat bots.&lt;/p&gt;
-
-&lt;p&gt;&lt;/p&gt;</description>
-    </item>
-    
-  </channel>
+	<channel>
+		<title>Chatbots on Rupak Ganguly</title>
+		<link>https://rupakganguly.com/tags/chatbots/</link>
+		<description>Recent content in Chatbots on Rupak Ganguly</description>
+		<generator>Hugo</generator>
+		<language>en-US</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 17 Dec 2024 16:44:43 -0500</lastBuildDate>
+		
+			<atom:link href="https://rupakganguly.com/tags/chatbots/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Practical Guide to AI Assisted Development: Enhancing a Web App With Cursor AI</title>
+				<link>https://rupakganguly.com/posts/practical-guide-to-ai-assisted-development-enhancing-a-web-app-with-cursor-ai/</link>
+				<pubDate>Tue, 17 Dec 2024 16:44:43 -0500</pubDate>
+				<guid>https://rupakganguly.com/posts/practical-guide-to-ai-assisted-development-enhancing-a-web-app-with-cursor-ai/</guid>
+				<description>&lt;p&gt;AI-powered development tools are revolutionizing how developers write and maintain code. In this hands-on tutorial, we&amp;rsquo;ll explore how to use Cursor AI Assistant to enhance a simple Todo list application with new features and improvements. Whether you&amp;rsquo;re new to AI coding assistants or looking to level up your development workflow, this guide will show you practical examples of using Cursor AI for iterative development, debugging, and feature implementation.&lt;/p&gt;&#xA;&lt;p&gt;We&amp;rsquo;ll take an existing Todo list application and walk through adding new functionality like filtering, improving the UI layout, implementing a color theme, and fixing runtime errors - all with the help of Cursor AI. You&amp;rsquo;ll learn how to effectively prompt Cursor AI, review suggested changes, and validate the results. By the end, you&amp;rsquo;ll have a good understanding of how AI assistants like Cursor AI can accelerate your development process while maintaining code quality.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>The Comprehensive Guide to Leveraging AI Tools: From Chatbots to Code Assistants</title>
+				<link>https://rupakganguly.com/posts/the-comprehensive-guide-to-leveraging-ai-tools-from-chatbots-to-code-assistants/</link>
+				<pubDate>Thu, 12 Dec 2024 17:54:10 -0500</pubDate>
+				<guid>https://rupakganguly.com/posts/the-comprehensive-guide-to-leveraging-ai-tools-from-chatbots-to-code-assistants/</guid>
+				<description>&lt;p&gt;AI has been the hype since Chat-GPT commoditized the use of its AI chatbot. Soon after, many AI chatbots followed suit, including Microsoft Copilot, Google Gemini, Anthropic Claude, etc. Many new applications and startups using these AI APIs sprung up as well.&lt;/p&gt;&#xA;&lt;p&gt;There are a lot of terminologies in play, and it gets confusing very fast. My goal has always been to make complex things easy to understand and break them into small digestible chunks that can be then delved into individually.&lt;/p&gt;&#xA;&lt;p&gt;The article&amp;rsquo;s core focus is on making AI accessible and practical for everyone, breaking down complex concepts, and emphasizing that AI is not just another tech hype but a revolutionary technology that everyone should understand. I also list some of the AI tools that I have been playing with that will give you an idea of the leverage you can get with using these tools.&lt;/p&gt;&#xA;&lt;p&gt;AI is a huge revolution, and it should not be limited to the technical folks but should be understood and leveraged by everyone.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Exploring AI Assisted Development: Building a Feature Rich Web App With Bolt.new</title>
+				<link>https://rupakganguly.com/posts/exploring-ai-assisted-development-building-a-feature-rich-web-app-with-bolt/</link>
+				<pubDate>Tue, 10 Dec 2024 15:00:30 -0500</pubDate>
+				<guid>https://rupakganguly.com/posts/exploring-ai-assisted-development-building-a-feature-rich-web-app-with-bolt/</guid>
+				<description>&lt;p&gt;In the rapidly evolving landscape of software development, AI-powered coding assistants are emerging as powerful tools for accelerating application development. This article explores the capabilities of Bolt.new, an AI coding assistant by StackBlitz, through the practical exercise of building a dynamic Todo List application using Next.js and nothing else but prompts.&lt;/p&gt;&#xA;&lt;p&gt;The demonstration showcases how Bolt.new can not only generate a basic application from scratch but also iteratively add complex features through simple prompts. We&amp;rsquo;ll examine the assistant&amp;rsquo;s ability to handle various development tasks, from implementing UI components to managing data structures, while also highlighting both its strengths and limitations.&lt;/p&gt;&#xA;&lt;p&gt;Throughout this hands-on exploration, we&amp;rsquo;ll see how Bolt.new handles different challenges, including error resolution and code refactoring, providing valuable insights into the current state of AI-assisted development and its practical applications in real-world scenarios.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Master AI: The Ultimate Learning Plan for Beginners (2024 Guide)</title>
+				<link>https://rupakganguly.com/posts/master-ai-the-ultimate-learning-plan-for-beginners-2024-guide/</link>
+				<pubDate>Thu, 05 Dec 2024 12:46:50 -0500</pubDate>
+				<guid>https://rupakganguly.com/posts/master-ai-the-ultimate-learning-plan-for-beginners-2024-guide/</guid>
+				<description>&lt;p&gt;It is overwhelming to start anything, but getting started in a large and diverse space like AI has been challenging for many. The AI technology space is advancing at an accelerated speed, so the time to get started is now. This article is a set of recommendations, suggestions, and ideas for an AI learning plan for beginners. I hope you find this article useful if you have been wondering when and how to start.&lt;/p&gt;&#xA;&lt;p&gt;The article&amp;rsquo;s core focus is on providing a structured learning path for AI beginners, covering everything from programming fundamentals to advanced AI technologies.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Building a web app using AI without the prompt engineering headaches</title>
+				<link>https://rupakganguly.com/posts/building-a-web-app-using-ai-without-the-prompt-engineering-headaches/</link>
+				<pubDate>Sat, 16 Nov 2024 15:12:52 -0500</pubDate>
+				<guid>https://rupakganguly.com/posts/building-a-web-app-using-ai-without-the-prompt-engineering-headaches/</guid>
+				<description>&lt;p&gt;With the advent of AI chatbots, many have been using it to write code and develop apps. But, in reality (at least in my experience), it has been a huge disappointment. The technology is great but works well in the hands of people who know how to use it. A lot has been talked about ‘prompt engineering’ which is at the core of making these AI chatbots respond in a more productive way.&lt;/p&gt;&#xA;&lt;p&gt;I have tried creating apps using these AI chatbots but it is a pain. It is a nerve wreaking back and forth prompt writing in chat, and copy/paste in the code base. And, the code never works as expected. It is tough to progressively build on your app using the chatbots because the chatbots are unaware of your full code base.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Comparing Chat GPT, Gemini, Copilot and Claude AI Chatbots</title>
+				<link>https://rupakganguly.com/posts/comparing-chatgpt-gemini-copilot-and-claude-ai-chatbots/</link>
+				<pubDate>Sun, 10 Mar 2024 14:00:50 -0400</pubDate>
+				<guid>https://rupakganguly.com/posts/comparing-chatgpt-gemini-copilot-and-claude-ai-chatbots/</guid>
+				<description>&lt;p&gt;As I dove into AI head first, I learned a lot. In discussions around AI with several people, I realized that an article rounding up and comparing the major AI chat bots in the ecosystem will help a lot of people, not only understand AI chat bots but encourage them to use these, based on their use cases.&lt;/p&gt;&#xA;&lt;p&gt;Starting with an introduction, I cover an overview of the AI chat bots, discuss the comparison criteria &amp;amp; their impacts, do a detailed comparison, touch upon their image generation capabilities, illustrate some use cases &amp;amp; best-case scenarios and finally finish off with a section on future developments of the AI chat bots.&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>

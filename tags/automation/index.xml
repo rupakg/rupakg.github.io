@@ -1,30 +1,24 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Automation on Rupak Ganguly</title>
-    <link>https://rupakganguly.com/tags/automation/</link>
-    <description>Recent content in Automation on Rupak Ganguly</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>en-us</language>
-    <lastBuildDate>Thu, 24 Dec 2026 17:44:08 +0000</lastBuildDate>
-    
-	<atom:link href="https://rupakganguly.com/tags/automation/index.xml" rel="self" type="application/rss+xml" />
-    
-    
-    <item>
-      <title>I Haven&#39;t Missed a Week in 2026. What It Took Will Surprise You</title>
-      <link>https://rupakganguly.com/posts/i-havent-missed-a-week-in-2026-what-it-took-will-surprise-you/</link>
-      <pubDate>Thu, 24 Dec 2026 17:44:08 +0000</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/i-havent-missed-a-week-in-2026-what-it-took-will-surprise-you/</guid>
-      <description>&lt;p&gt;I&amp;rsquo;ve published 51 issues of my newsletter this year. The first one covered the week of January 2nd. The latest covered the week of December 18th. Number 52 is next on the calendar.&lt;/p&gt;
-
-&lt;p&gt;Not one week skipped.&lt;/p&gt;
-
-&lt;p&gt;I&amp;rsquo;m not telling you this to brag. I&amp;rsquo;m telling you because I&amp;rsquo;ve started and abandoned more weekly projects than I&amp;rsquo;d like to admit, and this is the first one that made it through a full calendar year. I wanted to figure out why.&lt;/p&gt;
-
-&lt;p&gt;&lt;/p&gt;</description>
-    </item>
-    
-  </channel>
+	<channel>
+		<title>Automation on Rupak Ganguly</title>
+		<link>https://rupakganguly.com/tags/automation/</link>
+		<description>Recent content in Automation on Rupak Ganguly</description>
+		<generator>Hugo</generator>
+		<language>en-US</language>
+		
+		
+		
+		
+			<lastBuildDate>Thu, 24 Dec 2026 17:44:08 +0000</lastBuildDate>
+		
+			<atom:link href="https://rupakganguly.com/tags/automation/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>I Haven&#39;t Missed a Week in 2026. What It Took Will Surprise You</title>
+				<link>https://rupakganguly.com/posts/i-havent-missed-a-week-in-2026-what-it-took-will-surprise-you/</link>
+				<pubDate>Thu, 24 Dec 2026 17:44:08 +0000</pubDate>
+				<guid>https://rupakganguly.com/posts/i-havent-missed-a-week-in-2026-what-it-took-will-surprise-you/</guid>
+				<description>&lt;p&gt;I&amp;rsquo;ve published 51 issues of my newsletter this year. The first one covered the week of January 2nd. The latest covered the week of December 18th. Number 52 is next on the calendar.&lt;/p&gt;&#xA;&lt;p&gt;Not one week skipped.&lt;/p&gt;&#xA;&lt;p&gt;I&amp;rsquo;m not telling you this to brag. I&amp;rsquo;m telling you because I&amp;rsquo;ve started and abandoned more weekly projects than I&amp;rsquo;d like to admit, and this is the first one that made it through a full calendar year. I wanted to figure out why.&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>

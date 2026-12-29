@@ -1,24 +1,24 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Prometheus on Rupak Ganguly</title>
-    <link>https://rupakganguly.com/tags/prometheus/</link>
-    <description>Recent content in Prometheus on Rupak Ganguly</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>en-us</language>
-    <lastBuildDate>Tue, 21 Jul 2015 14:08:43 -0400</lastBuildDate>
-    
-	<atom:link href="https://rupakganguly.com/tags/prometheus/index.xml" rel="self" type="application/rss+xml" />
-    
-    
-    <item>
-      <title>Monitoring Docker Services With Prometheus</title>
-      <link>https://rupakganguly.com/posts/monitoring-docker-services-with-prometheus/</link>
-      <pubDate>Tue, 21 Jul 2015 14:08:43 -0400</pubDate>
-      
-      <guid>https://rupakganguly.com/posts/monitoring-docker-services-with-prometheus/</guid>
-      <description>With the advent of the &amp;lsquo;micro-services&amp;rsquo; architecture and the evolving trend for using Docker, monolithic applications are being broken up into smaller and independent services. The idea is to keep the services small so that small groups of developers can work on them, upgrade or patch them quickly, and build &amp;amp; release them continuously. Although that vision is promising, it introduces complexity as the number of services grow. With that also grows the need to monitor these services around the clock, to maintain the healthy functioning of the application.</description>
-    </item>
-    
-  </channel>
+	<channel>
+		<title>Prometheus on Rupak Ganguly</title>
+		<link>https://rupakganguly.com/tags/prometheus/</link>
+		<description>Recent content in Prometheus on Rupak Ganguly</description>
+		<generator>Hugo</generator>
+		<language>en-US</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 21 Jul 2015 14:08:43 -0400</lastBuildDate>
+		
+			<atom:link href="https://rupakganguly.com/tags/prometheus/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Monitoring Docker Services With Prometheus</title>
+				<link>https://rupakganguly.com/posts/monitoring-docker-services-with-prometheus/</link>
+				<pubDate>Tue, 21 Jul 2015 14:08:43 -0400</pubDate>
+				<guid>https://rupakganguly.com/posts/monitoring-docker-services-with-prometheus/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://user-images.githubusercontent.com/8188/45176479-1b14bc80-b1de-11e8-8b8d-c9890e21fabb.png&#34; alt=&#34;Prometheus and Docker&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt;With the advent of the &amp;lsquo;micro-services&amp;rsquo; architecture and the evolving trend for using Docker, monolithic applications are being broken up into smaller and independent services. The idea is to keep the services small so that small groups of developers can work on them, upgrade or patch them quickly, and build &amp;amp; release them continuously. Although that vision is promising, it introduces complexity as the number of services grow. With that also grows the need to monitor these services around the clock, to maintain the healthy functioning of the application.&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-us">
+<html lang="en-US">
     
     <head>
     <link href="https://gmpg.org/xfn/11" rel="profile">
@@ -8,7 +8,7 @@
 <meta http-equiv="Cache-Control" content="public" />
 <!-- Enable responsiveness on mobile devices -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="Hugo 0.48" />
+<meta name="generator" content="Hugo 0.173.2">
 
     
     
@@ -29,15 +29,26 @@
 <meta property="author" content="Rupak Ganguly">
 <meta property="article:author" content="Rupak Ganguly">
 
-<meta name="twitter:card" content="summary"/>
-<meta name="twitter:title" content="What is SlimAI and its benefits"/>
-<meta name="twitter:description" content="Learn about what is SlimAI, its benefits, and how it can be used to create slim optimized docker images."/>
 
-<meta property="og:title" content="What is SlimAI and its benefits" />
-<meta property="og:description" content="Learn about what is SlimAI, its benefits, and how it can be used to create slim optimized docker images." />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://rupakganguly.com/glossary/what-is-slim-ai-and-its-benefits/" /><meta property="article:published_time" content="2023-03-11T23:06:36-05:00"/>
-<meta property="article:modified_time" content="2023-03-11T23:06:36-05:00"/>
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="What is SlimAI and its benefits">
+	<meta name="twitter:description" content="Learn about what is SlimAI, its benefits, and how it can be used to create slim optimized docker images.">
+			<meta name="twitter:site" content="@rupakg">
+
+<meta property="og:url" content="https://rupakganguly.com/glossary/what-is-slim-ai-and-its-benefits/">
+	<meta property="og:site_name" content="Rupak Ganguly">
+	<meta property="og:title" content="What is SlimAI and its benefits">
+	<meta property="og:description" content="Learn about what is SlimAI, its benefits, and how it can be used to create slim optimized docker images.">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="glossary">
+		<meta property="article:published_time" content="2023-03-11T23:06:36-05:00">
+		<meta property="article:modified_time" content="2023-03-11T23:06:36-05:00">
+		<meta property="article:tag" content="SlimAI">
+		<meta property="article:tag" content="Docker">
+		<meta property="article:tag" content="Containers">
+
+
 
     <!-- Color scheme: apply the reader's choice before the page paints -->
     <meta name="color-scheme" content="light dark">
@@ -304,73 +315,57 @@
   <div class="post">
     
     <div class="definition"><p>Containers have been around for a while and Docker commoditized them and brought it into the hands of every developer. The usage was simple and everyone could create a Docker image and run their apps in a container. Docker Swarm and Kubernetes took it further and made it possible for us to deploy and run containerized apps at scale.</p>
-
-<p>The ease of use and small learning curve to entry for creating and running containers had their shortcomings as well. Lots of developers without a deep knowledge of operating systems, systems administration, packaging, and dependency management have been Docker images and containers without much care. This proliferated docker images and containers that had unnecessary packages &amp; dependencies leading to huge image sizes and vulnerabilities. This resulted in increasing the attack surface area for security hacks and decreased performance due to large image download sizes.
-</p></div>
+<p>The ease of use and small learning curve to entry for creating and running containers had their shortcomings as well. Lots of developers without a deep knowledge of operating systems, systems administration, packaging, and dependency management have been Docker images and containers without much care. This proliferated docker images and containers that had unnecessary packages &amp; dependencies leading to huge image sizes and vulnerabilities. This resulted in increasing the attack surface area for security hacks and decreased performance due to large image download sizes.</p></div>
     
 
-
 <h2 id="why-slimai">Why SlimAI?</h2>
-
 <p>Application developers still needed the freedom to create Docker images to run their apps and troubleshoot them but there was a need for DevOps and security teams to make sure that the images were secure with no vulnerabilities, smaller in size, and performant. It was a struggle and inconvenience for developers to impose the restrictions at development time because it hindered creativity, freedom, and ability to troubleshoot their apps without the additional development tools included as part of the images.</p>
-
 <p>To solve this problem, <a href="https://dockersl.im/">DockerSlim</a> was created, now known as <a href="https://slimtoolkit.org/">SlimToolkit</a> or simply Slim. The SaaS version is at <a href="https://slim.ai">Slim.ai</a>. Slim or SlimToolkit is open source and you can find the <a href="https://github.com/slimtoolkit/slim">source</a> on GitHub.</p>
-
 <blockquote>
 <p><strong>Slim</strong> was created by <a href="https://github.com/kcq">Kyle</a> <a href="https://twitter.com/kcqon">Quest</a> and it&rsquo;s been improved by many <a href="https://github.com/slimtoolkit/slim/graphs/contributors">contributors</a>. The project is supported by <a href="https://slim.ai/">Slim.AI</a>.</p>
 </blockquote>
-
 <h2 id="what-are-the-benefits-of-slimai">What are the benefits of SlimAI?</h2>
-
 <p>The advantages of using Slim as cited from the Slim website:</p>
-
 <blockquote>
 <p><strong>Inspect, Optimize and Debug Your Containers</strong>
 You don&rsquo;t have to change anything in your application images to make them smaller! Keep doing what you are doing. Use the base image you want. Use the package manager you want. Don&rsquo;t worry about hand optimizing your Dockerfile. Don&rsquo;t worry about manually creating Seccomp and AppArmor security profiles.</p>
 </blockquote>
-
-<p><img src="https://github.com/slimtoolkit/slim/blob/master/assets/images/docs/SlimHow.jpeg?raw=true" alt="How Slim makes images smaller, faster and more secure" />
+<p><img src="https://github.com/slimtoolkit/slim/blob/master/assets/images/docs/SlimHow.jpeg?raw=true" alt="How Slim makes images smaller, faster and more secure">
 Courtesy and Credit: <a href="https://github.com/slimtoolkit/slim">Slim GitHub repo</a></p>
-
 <p>Here are some of the benefits of SlimAI:</p>
-
 <ul>
 <li>Increased Developer Productivity and Insight
-
 <ul>
 <li>Analyzes instructions in Dockerfile</li>
 <li>Reveals what&rsquo;s inside the image and what makes it fat</li>
 <li>Optimizes images and generates security profiles</li>
-</ul></li>
+</ul>
+</li>
 <li>Increased Agility and Automation
-
 <ul>
 <li>No changes to the source code</li>
 <li>Automated detection, analysis, and remediation</li>
 <li>Easily augmented into CI/CD pipelines</li>
-</ul></li>
+</ul>
+</li>
 <li>Enhanced Efficiency and Cost Savings
-
 <ul>
 <li>Reduced container image size</li>
 <li>Removal of unnecessary dependencies</li>
 <li>Faster container image downloads</li>
-</ul></li>
+</ul>
+</li>
 <li>Improved Security and Compliance
-
 <ul>
 <li>Reduced attack surface area</li>
 <li>Reduced vulnerabilities</li>
 <li>Reduced license risk</li>
-</ul></li>
 </ul>
-
+</li>
+</ul>
 <h2 id="how-can-i-use-slimai">How can I use SlimAI?</h2>
-
 <p>SlimAI offers an open-source <a href="https://github.com/slimtoolkit/slim">Slim CLI</a> tool and a SaaS product at <a href="https://slim.ai/">Slim.AI</a>.</p>
-
 <p>The following are some key commands that are available as part of the Slim CLI:</p>
-
 <ul>
 <li><code>xray</code>: Performs static analysis for the target container image. Shows what&rsquo;s inside of your container image, what makes it fat, and reverse engineers its Dockerfile</li>
 <li><code>build</code>: Analyzes, profiles, and optimizes target container image generating the supported Seccomp and AppArmor security profiles.</li>
@@ -378,9 +373,7 @@ Courtesy and Credit: <a href="https://github.com/slimtoolkit/slim">Slim GitHub r
 <li><code>profile</code>: Performs basic container image analysis and dynamic container analysis. Collects fat image information and generates a fat container report. But, it doesn&rsquo;t generate an optimized image.</li>
 <li><code>run</code>: Runs one or more containers similar to <code>docker run</code>.</li>
 </ul>
-
 <p>For a complete listing of commands and help, use <code>slim help</code>.</p>
-
 <p>For an upcoming hands-on lab taking a deep dive into SlimAI, subscribe to my newsletter and keep an eye on future blog posts.</p>
 
     

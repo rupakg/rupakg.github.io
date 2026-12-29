@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-us">
+<html lang="en-US">
     
     
 
@@ -11,7 +11,7 @@
 <meta http-equiv="Cache-Control" content="public" />
 <!-- Enable responsiveness on mobile devices -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="Hugo 0.48" />
+<meta name="generator" content="Hugo 0.173.2">
 
     
     
@@ -32,15 +32,27 @@
 <meta property="author" content="Rupak Ganguly">
 <meta property="article:author" content="Rupak Ganguly">
 
-<meta name="twitter:card" content="summary"/>
-<meta name="twitter:title" content="Building a web app using AI without the prompt engineering headaches"/>
-<meta name="twitter:description" content="Step-by-step process to build a fully AI-generated landing page web app with Cloving AI."/>
 
-<meta property="og:title" content="Building a web app using AI without the prompt engineering headaches" />
-<meta property="og:description" content="Step-by-step process to build a fully AI-generated landing page web app with Cloving AI." />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://rupakganguly.com/posts/building-a-web-app-using-ai-without-the-prompt-engineering-headaches/" /><meta property="article:published_time" content="2024-11-16T15:12:52-05:00"/>
-<meta property="article:modified_time" content="2024-11-16T15:12:52-05:00"/>
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Building a web app using AI without the prompt engineering headaches">
+	<meta name="twitter:description" content="Step-by-step process to build a fully AI-generated landing page web app with Cloving AI.">
+			<meta name="twitter:site" content="@rupakg">
+
+<meta property="og:url" content="https://rupakganguly.com/posts/building-a-web-app-using-ai-without-the-prompt-engineering-headaches/">
+	<meta property="og:site_name" content="Rupak Ganguly">
+	<meta property="og:title" content="Building a web app using AI without the prompt engineering headaches">
+	<meta property="og:description" content="Step-by-step process to build a fully AI-generated landing page web app with Cloving AI.">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2024-11-16T15:12:52-05:00">
+		<meta property="article:modified_time" content="2024-11-16T15:12:52-05:00">
+		<meta property="article:tag" content="AI">
+		<meta property="article:tag" content="Chatbots">
+		<meta property="article:tag" content="Development">
+		<meta property="article:tag" content="Cloving.ai">
+
+
 
     <!-- Color scheme: apply the reader's choice before the page paints -->
     <meta name="color-scheme" content="light dark">
@@ -317,77 +329,48 @@
   <div class="post">
     
 <p>With the advent of AI chatbots, many have been using it to write code and develop apps. But, in reality (at least in my experience), it has been a huge disappointment. The technology is great but works well in the hands of people who know how to use it. A lot has been talked about ‘prompt engineering’ which is at the core of making these AI chatbots respond in a more productive way.</p>
-
 <p>I have tried creating apps using these AI chatbots but it is a pain. It is a nerve wreaking back and forth prompt writing in chat, and copy/paste in the code base. And, the code never works as expected. It is tough to progressively build on your app using the chatbots because the chatbots are unaware of your full code base.</p>
-
-<p></p>
-
-<p><img src="https://images.unsplash.com/photo-1684369175809-f9642140a1bd?q=80&amp;w=1542&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="robots with laptops" />
+<p><img src="https://images.unsplash.com/photo-1684369175809-f9642140a1bd?q=80&amp;w=1542&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="robots with laptops">
 <em>[Photo by <a href="https://unsplash.com/@coopery">Mohamed Nohassi</a> on <a href="https://unsplash.com/photos/a-group-of-white-robots-sitting-on-top-of-laptops-2iUrK025cec">Unsplash</a>]</em></p>
-
 <p><em>Introducing Cloving.ai&hellip;</em></p>
-
 <p>My friend Lucas Carlson, took up the challenge and created <a href="http://Cloving.ai">Cloving.ai</a> 👏🏼 and I was so excited to beta test it. I was blown away by the simplicity of it’s usage and the rich output it produced. Beautifully designed interactive CLI. And, the code worked and ran as expected. And, the possibilities are limitless… I want to share the same excitement with you.</p>
-
 <blockquote>
 <p>See my article on <a href="https://rupakganguly.com/posts/comparing-chatgpt-gemini-copilot-and-claude-ai-chatbots/">Comparing Chat GPT, Gemini, Copilot and Claude AI Chatbots</a></p>
 </blockquote>
-
 <h3 id="overview-of-cloving-ai">🍀 Overview of Cloving.ai</h3>
-
 <p><a href="http://Cloving.ai">Cloving.ai</a> is a <strong>cutting-edge, open-source command line tool that seamlessly integrates AI into the developer workflow, enhancing productivity and code quality</strong>.</p>
-
 <p>It’s features include:</p>
-
 <ul>
 <li>AI Generated Code: generate working code for new or old code base</li>
 <li>AI Generated Code Reviews: generate code reviews for instant feedback</li>
 <li>AI Generated Unit Tests: generate units tests for your code</li>
 <li>AI Generated Commit Messages: replace git commit with cloving commit to generate context-aware commit messages</li>
 </ul>
-
 <p>Let’s first look at the setup, configuration and some pre-requisites. Then, we will jump in and build an app from scratch.</p>
-
 <h2 id="setup-and-configuration">⚙️ Setup and Configuration</h2>
-
 <h3 id="pre-requisites">Pre-requisites</h3>
-
 <ul>
 <li>Node.js (version 20 or higher)</li>
 <li>Git</li>
 <li>API access to AI chat models (e.g., OpenAI GPT-4, Claude, Ollama, etc.)</li>
 </ul>
-
 <h3 id="installation">Installation</h3>
-
 <p>👉🏼 Run the following command to install the latest version of the Cloving CLI:</p>
-
 <pre><code class="language-bash">&gt; npm install -g cloving@latest
 &gt; cloving -V # v0.3.16
 </code></pre>
-
 <h3 id="configuration">Configuration</h3>
-
 <p>👉🏼 Run the command below, to configure Cloving CLI:</p>
-
 <pre><code class="language-bash">&gt; cloving config
 </code></pre>
-
 <p>For more details, see the <a href="https://cloving.ai/docs">Cloving documentation</a>.</p>
-
 <h2 id="building-the-web-app">🚧 Building the web app</h2>
-
 <p>We will be building a simple landing page Next.js web application, with a nav bar, hero section, and a footer.</p>
-
 <h3 id="create-the-boilerplate-web-app">Create the boilerplate web app</h3>
-
 <p>👉🏼 Run this command to create a boilerplate app project:</p>
-
 <pre><code class="language-bash">&gt; cloving generate shell --prompt &quot;Create a Next.js app called ai-landing-page&quot;
 </code></pre>
-
 <p>And, you get an interactive session with Cloving, that creates the boilerplate Next.js app project for you.</p>
-
 <pre><code class="language-bash">? Do you want to review the ~153 token prompt before sending it to
 https://api.anthropic.com/v1/messages? no
 npx create-next-app ai-landing-page
@@ -433,19 +416,13 @@ Initialized a git repository.
 
 Success! Created landing-page at &lt;your path&gt;/ai-landing-page
 </code></pre>
-
 <p>After taking your inputs into consideration, Cloving will generate a boilerplate project structure, and even initialize a git repository.</p>
-
 <h3 id="initialize-the-web-app-project">Initialize the web app project</h3>
-
 <p>👉🏼 Run the next command inside the app project folder, to let Cloving analyze the app project structure and build a configuration file for use later.</p>
-
 <pre><code class="language-bash">&gt; cd &lt;your path&gt;/ai-landing-page
 &gt; cloving init
 </code></pre>
-
 <p>Cloving will send the AI model a request to summarize the technologies used in this project. This will provide better context for future Cloving requests. As output, Cloving will create a <code>cloving.json</code> file in the root of the project folder.</p>
-
 <pre><code class="language-bash">Cloving will analyze the list of files and the contents of the following files:
 
  - package.json
@@ -462,19 +439,13 @@ https://api.anthropic.com/v1/messages? no
 Project data saved to cloving.json
 ? Do you want to review the generated data? no
 </code></pre>
-
 <h3 id="autogenerate-commit-messages">Autogenerate commit messages</h3>
-
 <p>Cloving has a cool feature of auto generating commit messages based on your latest changes. Let’s give it a shot.</p>
-
 <p>👉🏼 Run the following command to generate a commit message for the latest changes.</p>
-
 <pre><code class="language-ruby">&gt; git add cloving.json
 &gt; cloving commit
 </code></pre>
-
 <p>As usual the commit message will open up in your default editor. It is amazing to see the details of the commit message that it produces.</p>
-
 <pre><code class="language-bash">Add cloving.json configuration file
 
 - Define TypeScript and JavaScript as primary languages
@@ -483,20 +454,13 @@ Project data saved to cloving.json
 - Set npm as the package manager
 - Configure project as a web application
 </code></pre>
-
 <h3 id="create-the-landing-page-web-app">Create the landing page web app</h3>
-
 <p>👉🏼 Let’s run the <code>generate code</code> command and give it a descriptive prompt which describes the landing page that we want to create. Here is the prompt that I thought of:</p>
-
 <p><em>Build me a responsive landing web app with tailwind styled with a blue theme. It should have a navigation bar with a placeholder for a logo on the left. The nav bar should have a Features, Pricing, and About menu items. The main area should have a hero section with a placeholder for a hero image and a hero text. Below that it should have 3 placeholder sections in a horizontal layout. Below that it should have a footer with a copyright message.</em></p>
-
 <p>👉🏼 Let&rsquo;s pass the above prompt to Cloving:</p>
-
 <pre><code class="language-bash">&gt; cloving generate code --prompt &quot;Build me a responsive landing web app with tailwind styled with a blue theme. It should have a navigation bar with a placeholder for a logo on the left. The nav bar should have a Features, Pricing, and About menu items. The main area should have a hero section with a placeholder for a hero image and a hero text. Below that it should have 3 placeholder sections in a horizontal layout. Below that it should have a footer with a copyright message.&quot;
 </code></pre>
-
 <p>And, here is the interactive output from Cloving:</p>
-
 <pre><code class="language-bash">? Enter the relative path of a file or directory you would like to include as context (or press enter to continue):
 
 Building AI prompt context...
@@ -535,35 +499,24 @@ Is there anything else you'd like me to modify or add to this landing page?? Wha
   Copy Entire Response to Clipboard
   Done
 </code></pre>
-
 <p>🪄 ✨This is INCREDIBLE or what !!! ✨</p>
-
 <p>It not only creates the code for you, it also suggests other modifications. Then at the end it gives an interactive prompt to do several other things. For now, let’s pick the <code>Save All Source Code Files</code> option. We will explore the other options later.</p>
-
 <h3 id="run-the-landing-page-web-app">Run the landing page web app</h3>
-
 <p>👉🏼 Let’s run these commands to run our landing page web app:</p>
-
 <pre><code class="language-bash">&gt; npm install
 &gt; npm run dev
 </code></pre>
-
 <pre><code class="language-bash">  ▲ Next.js 14.2.15
   - Local:        http://localhost:3000
 
  ✓ Starting...
  ✓ Ready in 2.1s
 </code></pre>
-
 <p><strong>Get ready to be blown away by what was created by Cloving AI using a simple prompt</strong>.</p>
-
 <p>Have a look! Open up a browser window and point it to <code>http://localhost:3000</code>.</p>
-
-<p><img src="https://github.com/user-attachments/assets/b075ce41-b480-45f5-b7d9-9ec4b962f331" alt="Landing page built by Cloving.AI" />
+<p><img src="https://github.com/user-attachments/assets/b075ce41-b480-45f5-b7d9-9ec4b962f331" alt="Landing page built by Cloving.AI">
 <em>[Landing page built by Cloving.AI]</em></p>
-
 <p>Let’s autogenerate a commit message, by running <code>cloving commit</code>:</p>
-
 <pre><code class="language-bash">Implement blue theme landing page with responsive design
 
 - Add color variables for primary, secondary, and background colors
@@ -573,42 +526,29 @@ Is there anything else you'd like me to modify or add to this landing page?? Wha
 - Replace default Next.js content with custom landing page layout
 - Add navigation, hero section, feature sections, and footer
 </code></pre>
-
 <p>🤯 I will leave you with your jaw dropped and drooling, and imagining all the cool apps you can build with Cloving. This is just the tip of the iceberg of what we can do with Cloving.</p>
-
 <p>Oh, and you might be thinking how much did it all cost in AI API fees - <strong>it is less than a $1</strong> !!!</p>
-
 <p>🧑🏼‍💻 <strong>Source Code</strong>: <a href="https://github.com/rupakg/ai-landing-page">https://github.com/rupakg/ai-landing-page</a></p>
-
 <p>In my next series of posts, I will showcase the other features of Cloving, like the built-in chat module, code reviews and generating unit tests.</p>
-
 <p>Let me know what cool things you build with Cloving, and leave a comment to share with others.</p>
-
 <h2 id="summary">📋 Summary</h2>
-
 <p><strong>Introduction to Cloving AI</strong></p>
-
 <ul>
 <li>Cloving AI is an open-source command line tool that integrates AI into the developer workflow, enhancing productivity and code quality⁠⁠</li>
 <li>It offers features like AI-generated code, code reviews, unit tests, and commit messages⁠⁠</li>
 </ul>
-
 <p><strong>Building a Landing Page with Cloving AI</strong></p>
-
 <ul>
 <li>The process involves creating a boilerplate Next.js app, initializing the project, and using Cloving to generate code⁠⁠</li>
 <li>A simple prompt to Cloving AI generated a responsive landing page with a navigation bar, hero section, and a footer⁠⁠</li>
 <li>The generated landing page includes Tailwind CSS styling with a blue theme⁠⁠</li>
 </ul>
-
 <p><strong>Key Advantages of Cloving AI</strong></p>
-
 <ul>
 <li>Cloving AI simplifies the development process and produces working code, addressing the limitations of traditional AI chatbots⁠⁠</li>
 <li>It can auto-generate detailed commit messages based on recent changes⁠⁠</li>
 <li>The cost of using Cloving AI for this project was less than $1 in AI API fees⁠<strong>⁠</strong></li>
 </ul>
-
 <p>If you have questions or feedback, please let me know in the comments below.</p>
 
   </div>
