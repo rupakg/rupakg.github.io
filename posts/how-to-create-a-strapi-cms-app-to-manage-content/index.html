@@ -72,9 +72,9 @@
 
 <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.79b5e4fd86be3b12615e883a93cde9e116b6c39b3fb4b024959bfcb07df4f28e.css">
+<link rel="stylesheet" href="/css/site.min.d39ef249f9f8eaef5ff6b705bf76c56e0aad89d9f9c714b8d154895a65327551.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
-<link rel="stylesheet" href="/css/print.min.cb0ec49620ed31a5117026fb5b156c3567edc039503053fe3a7256c81e298fb5.css" media="print">
+<link rel="stylesheet" href="/css/print.min.31ff7ceaac6f12b5059b26293251e4f9febf2e0c2c16e244a4ce4da967c96278.css" media="print">
 
     <script src="/js/links.min.99d882a733c468e372bf1047a6a0639c8e246ff46d423bae6ed417e0446ea093.js" defer></script>
     <script src="/js/theme.min.954bbcf4523c4ab9f784b3b6c3974aa17a384ba5b657b167149c5de8ea18f067.js" defer></script>
@@ -337,7 +337,7 @@
   <div class="post">
     <p>In this article, we will create a Strapi-powered app, to manage content using the Strapi CMS. To manage the content, we will use the Strapi Dashboard Admin UI to create the content types, create content data, set roles and permissions, and then expose the content via automatically generated APIs. Finally, we will access the APIs to retrieve the content data.</p>
 <p><img src="https://user-images.githubusercontent.com/8188/219970375-fe82faf0-6706-4e2a-9df0-d85e53bd776e.png" alt="Use Strapi CMS to define, create, and manage content"></p>
-<h2 id="what-we-will-learn">What we will learn</h2>
+<h2 id="what-we-will-learn">What we will learn<a class="heading-anchor" href="#what-we-will-learn" aria-label="Link to this section" aria-describedby="what-we-will-learn"></a></h2>
 <p>We will learn to do the following things as part of this hands-on lab:</p>
 <ul>
 <li>Create the Strapi app</li>
@@ -350,7 +350,7 @@
 <blockquote>
 <p><a href="/glossary/what-is-strapi-headless-cms/">What is Strapi headless CMS?</a></p>
 </blockquote>
-<h2 id="pre-requisites">Pre-requisites</h2>
+<h2 id="pre-requisites">Pre-requisites<a class="heading-anchor" href="#pre-requisites" aria-label="Link to this section" aria-describedby="pre-requisites"></a></h2>
 <p>To follow the article and build the app step-by-step, you will need the following:</p>
 <ul>
 <li><strong>Node.js</strong> installed
@@ -368,7 +368,7 @@
 <li>The <code>strapi-books-api</code> app project <a href="https://github.com/rupakg/strapi-books-api">source code repository</a></li>
 </ul>
 <p><strong>Note</strong>: I am using Node.js <code>v18.13.0</code> and Python <code>2.7.15</code> (since we will be using an SQLite database)</p>
-<h2 id="creating-the-strapi-app">Creating the Strapi app</h2>
+<h2 id="creating-the-strapi-app">Creating the Strapi app<a class="heading-anchor" href="#creating-the-strapi-app" aria-label="Link to this section" aria-describedby="creating-the-strapi-app"></a></h2>
 <p>Let&rsquo;s create the Strapi app named <code>strapi-books-api</code> that will manage the content for a list of books with their authors, and then expose the data via APIs.</p>
 <p>I. To create the Strapi project, let&rsquo;s run the following command in a terminal window:</p>
 <pre><code class="language-bash">npx create-strapi-app@4.5.6 strapi-books-api
@@ -451,7 +451,7 @@ Create your first administrator 💻 by going to the administration panel at:
 <p>Once you have completed the form and submitted it, the admin user will be created and you will be redirected to the <code>http://localhost:1337/admin/</code> page, which is the Strapi Dashboard UI. We will dig deep into it in the next section.</p>
 <p>VI. This marks the completion of the Strapi app creation process. If you want you can <code>CTRL+C</code> on your terminal window to exit the running Strapi app. We will start the app again in the next section.</p>
 <p><strong>Note</strong>: If you have different <code>node</code> versions installed and use <code>nvm</code> to manage them, I suggest you create a <code>.nvmrc</code> file at the root of the project. The <code>.nvmrc</code> file just contains the version of node e.g. <code>v18.13.0</code> in my case. Then, every time you switch to the project folder, run <code>nvm use &lt;version&gt;</code> to automatically switch to the <code>node</code> version in your <code>.nvmrc</code> file.</p>
-<h2 id="creating-content-types">Creating content types</h2>
+<h2 id="creating-content-types">Creating content types<a class="heading-anchor" href="#creating-content-types" aria-label="Link to this section" aria-describedby="creating-content-types"></a></h2>
 <p>Strapi allows us to define content types for different kinds of content you might have. The content types are categorized into two main categories: <em>Collection</em> and <em>Single</em> types.</p>
 <p>Collection types define the kinds of content that can be visualized as a list i.e. a collection of things. Single types define kinds of content that can hold a single data structure.</p>
 <p>Let&rsquo;s define the content types for our demo app that will have books and authors. We need a  collection of books so we will define a <code>collection</code> content type named <code>Book</code>. We also need a  collection of authors so we will define a <code>collection</code> content type named <code>Author</code>.</p>
@@ -459,7 +459,7 @@ Create your first administrator 💻 by going to the administration panel at:
 <p>The collection content type <code>Author</code> will have these attributes: <code>name</code>, and <code>bio</code>.</p>
 <p>The <code>Author</code> type will have a <code>Relation</code> field of type &ldquo;many-to-many&rdquo; with <code>Book</code>, so we can have multiple authors associated with a book.</p>
 <p>Let&rsquo;s jump in and create the above content types using the Strapi Dashboard Admin UI.</p>
-<h3 id="create-a-book-collection-type">Create a &ldquo;Book&rdquo; collection type</h3>
+<h3 id="create-a-book-collection-type">Create a &ldquo;Book&rdquo; collection type<a class="heading-anchor" href="#create-a-book-collection-type" aria-label="Link to this section" aria-describedby="create-a-book-collection-type"></a></h3>
 <p>We will create a <code>Book</code> collection type. Then we will define the attributes to display when adding a new book entry:</p>
 <p>i. Go to <strong>Content-type Builder</strong> in the main navigation.</p>
 <p>ii. Click on <strong>Create new collection type</strong>.</p>
@@ -484,7 +484,7 @@ Create your first administrator 💻 by going to the administration panel at:
 <p>After adding all the fields for <code>Book</code>, the type definition looks like this:</p>
 <p><img src="https://user-images.githubusercontent.com/8188/215484106-cf8f6c1a-6a5c-4ffd-8722-df0127fb862a.png" alt="The Book collection content type with all its attributes" loading="lazy">
 <em>The Book collection content type with all its attributes</em></p>
-<h3 id="create-an-author-collection-type">Create an &ldquo;Author&rdquo; collection type</h3>
+<h3 id="create-an-author-collection-type">Create an &ldquo;Author&rdquo; collection type<a class="heading-anchor" href="#create-an-author-collection-type" aria-label="Link to this section" aria-describedby="create-an-author-collection-type"></a></h3>
 <p>We will create an <code>Author</code> collection type. Every book has authors, so we will use this type to assign author(s) to a book.</p>
 <p>Let&rsquo;s create an <code>Author</code> collection type:</p>
 <p>i. Go to <strong>Content-type Builder</strong> in the main navigation.</p>
@@ -506,7 +506,7 @@ Create your first administrator 💻 by going to the administration panel at:
 <p>The Author type definition looks like this:</p>
 <p><img src="https://user-images.githubusercontent.com/8188/215487158-203d54bc-4aa8-4c45-8b3c-b6748e9b86c2.png" alt="The Author collection type with all its attributes" loading="lazy">
 <em>The Author collection type with all its attributes</em></p>
-<h3 id="configuring-the-view">Configuring the View</h3>
+<h3 id="configuring-the-view">Configuring the View<a class="heading-anchor" href="#configuring-the-view" aria-label="Link to this section" aria-describedby="configuring-the-view"></a></h3>
 <p>After we have defined the content types, Strapi allows configuring the view to manage the content. You can choose to move the layout of the fields around as you would like it to be displayed to the user managing the content data.</p>
 <p>Let&rsquo;s see what the <code>Author</code> type looks like:</p>
 <ol>
@@ -519,9 +519,9 @@ Create your first administrator 💻 by going to the administration panel at:
 <em>Configuring the view for the <code>Author</code> content type</em></p>
 <p>You can similarly, configure the view for the <code>Book</code> content type as well.</p>
 <p>That concludes the part of creating the content types. Now, let&rsquo;s see how we can create data for the content types we defined.</p>
-<h2 id="managing-content">Managing content</h2>
+<h2 id="managing-content">Managing content<a class="heading-anchor" href="#managing-content" aria-label="Link to this section" aria-describedby="managing-content"></a></h2>
 <p>Now that we have defined the content types for <code>Book</code> and <code>Author</code>, let&rsquo;s add some content entries.</p>
-<h3 id="creating-content-entries-for-book">Creating content entries for &ldquo;Book&rdquo;</h3>
+<h3 id="creating-content-entries-for-book">Creating content entries for &ldquo;Book&rdquo;<a class="heading-anchor" href="#creating-content-entries-for-book" aria-label="Link to this section" aria-describedby="creating-content-entries-for-book"></a></h3>
 <p>For adding a Book entry, follow the steps below:</p>
 <ol>
 <li>Go to <strong>Content Manager</strong> -&gt; <strong>Collection types</strong> -&gt; <strong>Book</strong> in the navigation.</li>
@@ -531,7 +531,7 @@ Create your first administrator 💻 by going to the administration panel at:
 </ol>
 <p><img src="https://user-images.githubusercontent.com/8188/218114915-a12fed37-310a-4ccc-a492-db84916a297c.png" alt="Content added for a book" loading="lazy">
 <em>Content added for a book</em></p>
-<h3 id="creating-content-entries-for-author">Creating content entries for &ldquo;Author&rdquo;</h3>
+<h3 id="creating-content-entries-for-author">Creating content entries for &ldquo;Author&rdquo;<a class="heading-anchor" href="#creating-content-entries-for-author" aria-label="Link to this section" aria-describedby="creating-content-entries-for-author"></a></h3>
 <p>For adding an Author entry, follow the steps below:</p>
 <ol>
 <li>Go to <strong>Content Manager</strong> -&gt; <strong>Collection types</strong> -&gt; <strong>Author</strong> in the navigation.</li>
@@ -541,7 +541,7 @@ Create your first administrator 💻 by going to the administration panel at:
 </ol>
 <p><img src="https://user-images.githubusercontent.com/8188/218115236-c0dfa409-af08-4772-8d96-5b2d277e26fe.png" alt="Content added for authors" loading="lazy">
 <em>Content added for authors</em></p>
-<h3 id="adding-relations-for-author-s-to-a-book">Adding relations for &ldquo;Author(s)&rdquo; to a &ldquo;Book&rdquo;</h3>
+<h3 id="adding-relations-for-author-s-to-a-book">Adding relations for &ldquo;Author(s)&rdquo; to a &ldquo;Book&rdquo;<a class="heading-anchor" href="#adding-relations-for-author-s-to-a-book" aria-label="Link to this section" aria-describedby="adding-relations-for-author-s-to-a-book"></a></h3>
 <p>We will now add the authors that are related to a book, using the Relation type that we had defined earlier.</p>
 <p>Follow the steps below:</p>
 <ol>
@@ -549,7 +549,7 @@ Create your first administrator 💻 by going to the administration panel at:
 <li>In the right sidebar, in the <strong>Authors</strong> drop-down list, select an <strong>Author</strong>.</li>
 <li>Click <strong>Save</strong>.</li>
 </ol>
-<h2 id="setting-roles-and-permissions">Setting roles and permissions</h2>
+<h2 id="setting-roles-and-permissions">Setting roles and permissions<a class="heading-anchor" href="#setting-roles-and-permissions" aria-label="Link to this section" aria-describedby="setting-roles-and-permissions"></a></h2>
 <p>We added some books and authors. To consume the content data via the API, we need to make sure that the content is publicly accessible through the API. We will only allow the <code>find</code> (get all books) and <code>fineOne</code> (get one book) APIs for now.</p>
 <p>Follow the steps below to give selected permissions to the Public role:</p>
 <ol>
@@ -565,7 +565,7 @@ Create your first administrator 💻 by going to the administration panel at:
 <p>After performing the above steps, the screen will look like this:</p>
 <p><img src="https://user-images.githubusercontent.com/8188/215494306-ff619d3f-02ed-423b-bf92-b8ae7b5f58cd.png" alt="Setting roles and permissions for Book and Author content types" loading="lazy">
 <em>Setting roles and permissions for Book and Author content types</em></p>
-<h2 id="publishing-the-content">Publishing the content</h2>
+<h2 id="publishing-the-content">Publishing the content<a class="heading-anchor" href="#publishing-the-content" aria-label="Link to this section" aria-describedby="publishing-the-content"></a></h2>
 <p>To be able to access the content data publicly, we need to publish the content. By default, Strapi keeps all the content data as drafts. This allows content creators to review the content before publishing.</p>
 <p>To publish the content, follow the steps below:</p>
 <ol>
@@ -580,12 +580,12 @@ Create your first administrator 💻 by going to the administration panel at:
 <em>The status of the book changed to Published</em></p>
 <p><strong>Note</strong>: Since the <code>Book</code> type has a relation to <code>Author</code> type, we need to make sure that we go and publish the authors related to the book we published as well.</p>
 <p>That concludes the part of creating the data for the content types we defined. Now, let&rsquo;s see how we can access the data.</p>
-<h2 id="accessing-the-content">Accessing the content</h2>
+<h2 id="accessing-the-content">Accessing the content<a class="heading-anchor" href="#accessing-the-content" aria-label="Link to this section" aria-describedby="accessing-the-content"></a></h2>
 <p>Strapi automatically creates API routes and exposes the content via APIs. Let&rsquo;s look at retrieving the content using the APIs that Strapi created for us.</p>
 <p>The general format of the API url is as follows:</p>
 <pre><code>http://localhost:1337/api/{content_type_plural}
 </code></pre>
-<h3 id="get-books">Get Books</h3>
+<h3 id="get-books">Get Books<a class="heading-anchor" href="#get-books" aria-label="Link to this section" aria-describedby="get-books"></a></h3>
 <p>Point your browser to this url: <code>http://localhost:1337/api/books</code> and you will see the books you have added as shown below:</p>
 <pre><code class="language-json">{&quot;data&quot;: 
    [{
@@ -608,7 +608,7 @@ Create your first administrator 💻 by going to the administration panel at:
 }
 </code></pre>
 <p><strong>Note</strong>: I have chopped the <code>description</code> field for brevity.</p>
-<h3 id="get-authors">Get Authors</h3>
+<h3 id="get-authors">Get Authors<a class="heading-anchor" href="#get-authors" aria-label="Link to this section" aria-describedby="get-authors"></a></h3>
 <p>Point your browser to this url: <code>http://localhost:1337/api/authors</code> and you will see the authors you have added as shown below:</p>
 <pre><code class="language-json">{&quot;data&quot;: 
    [{
@@ -636,7 +636,7 @@ Create your first administrator 💻 by going to the administration panel at:
    }
 }
 </code></pre>
-<h3 id="get-books-with-authors">Get Books with Authors</h3>
+<h3 id="get-books-with-authors">Get Books with Authors<a class="heading-anchor" href="#get-books-with-authors" aria-label="Link to this section" aria-describedby="get-books-with-authors"></a></h3>
 <p>Point your browser to this url: <code>http://localhost:1337/api/books?populate=*</code> and you will see the books along with the author data you have added as shown below:</p>
 <pre><code class="language-json">{
   &quot;data&quot;: [{
@@ -693,7 +693,7 @@ Create your first administrator 💻 by going to the administration panel at:
 <blockquote>
 <p>Check out the part 2 article on <a href="/posts/how-to-programmatically-manage-website-content-using-strapi-cms/">How to Programmatically Manage Website Content Using Strapi CMS</a>.</p>
 </blockquote>
-<h2 id="summary">Summary</h2>
+<h2 id="summary">Summary<a class="heading-anchor" href="#summary" aria-label="Link to this section" aria-describedby="summary"></a></h2>
 <p>To recap, we explored creating a <code>strapi-books-api</code> app using the Strapi CMS. We learned how to create some content types <code>Book</code> and <code>Author</code> and create data for that content, all using the Strapi Dashboard Admin UI. We then learned how to manage the content and set roles &amp; permissions for the content so that we could publish &amp; access the content publicly via the APIs. Last but not the least, we learned how to use the APIs generated automatically by Strapi CMS to retrieve the content that we created.</p>
 <p>If you have questions or feedback, please let me know in the comments below.</p>
 

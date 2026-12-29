@@ -72,9 +72,9 @@
 
 <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.79b5e4fd86be3b12615e883a93cde9e116b6c39b3fb4b024959bfcb07df4f28e.css">
+<link rel="stylesheet" href="/css/site.min.d39ef249f9f8eaef5ff6b705bf76c56e0aad89d9f9c714b8d154895a65327551.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
-<link rel="stylesheet" href="/css/print.min.cb0ec49620ed31a5117026fb5b156c3567edc039503053fe3a7256c81e298fb5.css" media="print">
+<link rel="stylesheet" href="/css/print.min.31ff7ceaac6f12b5059b26293251e4f9febf2e0c2c16e244a4ce4da967c96278.css" media="print">
 
     <script src="/js/links.min.99d882a733c468e372bf1047a6a0639c8e246ff46d423bae6ed417e0446ea093.js" defer></script>
     <script src="/js/theme.min.954bbcf4523c4ab9f784b3b6c3974aa17a384ba5b657b167149c5de8ea18f067.js" defer></script>
@@ -326,16 +326,16 @@
     <p>Many developers have heard of Linux containers and Docker. But how do you deploy your code to an application running in Linux containers?</p>
 <p>Let&rsquo;s go over that in this article, using a very simple yet effective workflow. We&rsquo;ll focus on WordPress, but these principles can be used with Ruby, Python, or even Go applications.</p>
 <p>I think most of the time, users need to manage Wordpress for adding/updating plugins, themes etc. Although, the same can be achieved via the WordPress UI, we will use it as a simple use case to demonstrate propogating code changes to the WordPress application.</p>
-<h2 id="get-panamax">Get Panamax</h2>
+<h2 id="get-panamax">Get Panamax<a class="heading-anchor" href="#get-panamax" aria-label="Link to this section" aria-describedby="get-panamax"></a></h2>
 <p>If you&rsquo;re on a Mac, installing <a href="http://panamax.io">Panamax</a> couldn&rsquo;t be easier:</p>
 <pre><code>$ brew install http://download.panamax.io/installer/brew/panamax.rb 
 $ panamax init
 </code></pre>
 <p>If you are on Linux, it is easy too. Just follow the <a href="https://github.com/CenturyLinkLabs/panamax-ui/wiki/Installing-Panamax">instructions</a></a> on the wiki. It might also be helpful to peruse the <a href="http://panamax.io/documentation/">documentation</a></a> for Panamax.</p>
-<h2 id="the-workflow">The Workflow</h2>
+<h2 id="the-workflow">The Workflow<a class="heading-anchor" href="#the-workflow" aria-label="Link to this section" aria-describedby="the-workflow"></a></h2>
 <p>We will create an application via Panamax, that will have two containers: one for MySQL, and the other for WordPress. WordPress will be linked to the MySQL container. All that part is done for you if you use the <a href="https://github.com/CenturyLinkLabs/panamax-public-templates/blob/master/wordpress.pmx">Wordpress template</a> we have.</p>
 <p>We will start with an example of how we can update themes and plugins, from our machine without using the WordPress web UI or without getting into the WordPress container.</p>
-<h3 id="creating-the-wordpress-application">Creating the Wordpress application</h3>
+<h3 id="creating-the-wordpress-application">Creating the Wordpress application<a class="heading-anchor" href="#creating-the-wordpress-application" aria-label="Link to this section" aria-describedby="creating-the-wordpress-application"></a></h3>
 <p>Assuming that you have Panamax installed and you can see the Panamax UI on your browser, we will get going and create our first application.</p>
 <p>We will use a WordPress application created in Panamax to demonstrate our solution. The reason I picked WordPress is due to the nature of simplicity of the solution, familiarity of WordPress across the community and how the code is laid out. But, the concept can be applied to any Panamax application.</p>
 <p>From the Dashboard page, click on &lsquo;Create a New Application&rsquo; button to go to the search page. Search for &lsquo;WordPress&rsquo;, and pick the official template for WordPress that appears in the search results.</p>
@@ -349,7 +349,7 @@ $ panamax init
 <p><img src="https://user-images.githubusercontent.com/8188/44743728-4c500700-aad1-11e8-8c28-c2d91598b9e2.png" alt="WordPress admin screen showing themes" loading="lazy">
 <img src="https://user-images.githubusercontent.com/8188/44743757-5ffb6d80-aad1-11e8-8404-953de66847ec.png" alt="WordPress admin screen showing plugins" loading="lazy"></p>
 <p><strong>Fig 3</strong>: <em>WordPress admin screen showing themes and plugins</em></p>
-<h3 id="the-lay-of-the-land">The lay of the land</h3>
+<h3 id="the-lay-of-the-land">The lay of the land<a class="heading-anchor" href="#the-lay-of-the-land" aria-label="Link to this section" aria-describedby="the-lay-of-the-land"></a></h3>
 <p>To understand the different realms of our application and code, we need to understand how they are mapped across different layers.</p>
 <p><img src="https://user-images.githubusercontent.com/8188/44743853-9c2ece00-aad1-11e8-93b0-86e85712e79e.png" alt="Mapping of folders in Mac/host VM/containers" loading="lazy"></p>
 <p><strong>Fig 4</strong>: <em>Mapping of folders in Mac/host VM/containers</em></p>
@@ -357,7 +357,7 @@ $ panamax init
 <p><strong>The Mac (physical machine)</strong> Code Path: <code>/my/local/path/wp-content</code></p>
 <p><strong>The Host VM (the CoreOS VM)</strong> Code Path: <code>/Users/username/src/wordpress/app/wp-content</code></p>
 <p><strong>The Container (WP)</strong> Code Path: <code>/app/wp-content</code></p>
-<h3 id="accessing-the-code">Accessing the code</h3>
+<h3 id="accessing-the-code">Accessing the code<a class="heading-anchor" href="#accessing-the-code" aria-label="Link to this section" aria-describedby="accessing-the-code"></a></h3>
 <p>Just accessing the code from within the host VM or within the container, is not sufficient. We want to use our own machine, our own tools, our favorite editor, and manage our code. We need the code on our machine. Let&rsquo;s do that.</p>
 <p>We can modify the Vagrantfile that Panamax uses to build the host VM, to further share the <code>wp-content</code> folder from inside the host VM to the working folder outside on the physical machine i.e. the Mac in my case.</p>
 <p>Add the following lines into the Vagrantfile under <code>~/.panamax</code>, to create a NFS share mount:</p>
@@ -370,7 +370,7 @@ end
 </code></pre>
 <p>For the change in the Vagrantfile to have effect, we need to restart Panamax by running <code>panamax restart</code>.</p>
 <p>Now, we can edit code in the working folder (<code>/my/local/path/wp-content</code> as configured in the Vagrantfile above) on the Mac, to propogate the changes to the shared folder (<code>/Users/username/src/wordpress/app/wp-content</code>) on the host VM.</p>
-<h3 id="injecting-code-into-the-container">Injecting code into the container</h3>
+<h3 id="injecting-code-into-the-container">Injecting code into the container<a class="heading-anchor" href="#injecting-code-into-the-container" aria-label="Link to this section" aria-describedby="injecting-code-into-the-container"></a></h3>
 <p>Before, we can mount a volume to map the host VM path to a container path, we need to make sure we have content in it.</p>
 <p>Create a code folder in the Panamax VM host, and put the relevant Wordpress code i.e. the contents of the <code>wp-content</code> folder in there. Get into the Panamax host VM by <code>panamax ssh</code>, and then execute the command at the terminal:</p>
 <pre><code>$ mkdir -p /home/core/src/wordpress/app
@@ -382,7 +382,7 @@ $ rm wordpress-3.9.1.tar.gz
 <p>After that, we can <code>exit</code> out of the Panamax shell.</p>
 <p>That will get the contents of the <code>wp-content</code> folder into the <code>/home/core/src/wordpress/app/wp-content</code> folder, and we will later volume mount that folder into the Wordpress container.</p>
 <p>Note, that the default Wordpress container has all the code that is necessary to run WordPress, but we are selectively replacing the contents of the <code>wp-content</code> folder from our working folder, so that we can change the code, without getting inside the container.</p>
-<h3 id="configuring-the-application">Configuring the application</h3>
+<h3 id="configuring-the-application">Configuring the application<a class="heading-anchor" href="#configuring-the-application" aria-label="Link to this section" aria-describedby="configuring-the-application"></a></h3>
 <p>Let&rsquo;s get back in Panamax and create a volume mount from our working folder at <code>/home/core/src/wordpress/app/wp-content</code> to the <code>/app/wp-content</code> folder inside the Wordpress container. See the screenshot below to see how to do that in Panamax.</p>
 <p><img src="https://user-images.githubusercontent.com/8188/44744135-663e1980-aad2-11e8-9e4c-acfc2930a18c.png" alt="WordPress container details page with volume mount" loading="lazy"></p>
 <p><strong>Fig 5</strong>: <em>WordPress container details page with volume mount</em></p>
@@ -390,10 +390,10 @@ $ rm wordpress-3.9.1.tar.gz
 <p><strong>Note</strong>: Since volume mounting a path on a container will override the contents from the mapped folders, if you do not have the corresponding folders mapped properly, your WordPress application will either not work or the themes/plugins will not show up properly.</p>
 <p>Since, we have not really injected the code at the folder <code>/home/core/src/wordpress/app/wp-content</code> on the host, the application is broken as of now.</p>
 <p>I promise it will work soon.</p>
-<h2 id="making-code-updates">Making code updates</h2>
+<h2 id="making-code-updates">Making code updates<a class="heading-anchor" href="#making-code-updates" aria-label="Link to this section" aria-describedby="making-code-updates"></a></h2>
 <p>For making code changes, the easiest examples would be to add a new theme and a new plugin on the working folder and see the changes being reflected all the way on the WordPress site running inside the container.</p>
 <p>Let&rsquo;s get a theme and a plugin and copy them to the <code>wp-content/themes</code> and <code>wp-content/plugins</code> folder respectively.</p>
-<h3 id="installing-a-theme">Installing a theme</h3>
+<h3 id="installing-a-theme">Installing a theme<a class="heading-anchor" href="#installing-a-theme" aria-label="Link to this section" aria-describedby="installing-a-theme"></a></h3>
 <p>I picked one of the responsive themes from the WP Featured gallery named <a href="https://wordpress.org/themes/vantage">Vantage</a>.</p>
 <p>Let&rsquo;s download and copy the theme over to the <code>wp-content/themes</code> folder by:</p>
 <pre><code>$ cd /home/core/src/wordpress/app/wp-content/themes
@@ -409,7 +409,7 @@ $ rm -rf twentythirteen
 <p>Now, let&rsquo;s look at our Wordpress admin screens:</p>
 <p><img src="https://user-images.githubusercontent.com/8188/44744282-caf97400-aad2-11e8-9ff3-395125613355.png" alt="Theme showing up on WordPress app as you can see we have our new theme installed" loading="lazy"></p>
 <p><strong>Fig 6</strong>: <em>Theme showing up on WordPress app as you can see we have our new theme installed</em></p>
-<h3 id="installing-a-plugin">Installing a plugin</h3>
+<h3 id="installing-a-plugin">Installing a plugin<a class="heading-anchor" href="#installing-a-plugin" aria-label="Link to this section" aria-describedby="installing-a-plugin"></a></h3>
 <p>I picked the <a href="http://wordpress.org/plugins/wp-mobile-detector/">WP Mobile Detector Mobile</a> plugin to be installed. Let&rsquo;s download and copy the theme over to the <code>wp-content/plugins</code> folder by:</p>
 <pre><code>$ cd /home/core/src/wordpress/app/wp-content/plugins
 $ curl -O http://downloads.wordpress.org/plugin/wp-mobile-detector.1.8.zip
@@ -423,7 +423,7 @@ $ rm -rf hello.php
 <p><img src="https://user-images.githubusercontent.com/8188/44744365-fed49980-aad2-11e8-944d-dbed1cc34f6e.png" alt="Plugin showing up on Wordpress app Viola! We have our theme and plugin i.e. our custom code deployed to the containerized WordPress application running under Panamax" loading="lazy"></p>
 <p><strong>Fig 7</strong>: <em>Plugin showing up on Wordpress app</em></p>
 <p>Viola! We have our theme and plugin i.e. our custom code deployed to the containerized WordPress application running under Panamax.</p>
-<h2 id="word-of-caution">Word of caution</h2>
+<h2 id="word-of-caution">Word of caution<a class="heading-anchor" href="#word-of-caution" aria-label="Link to this section" aria-describedby="word-of-caution"></a></h2>
 <p>Although, this article talks about mounting a folder from the host into the container, I need to caution you that this makes the container not so portable. If you move your container to a different host system, and if the folder structure on your host that you mounted changes, then your container will not work anymore.</p>
 <p>This article tries to demonstrate, the ways to make it easy to develop code for your application using the convenience and comforts of your host system or your physical system. My recommendation is to inject the code permanently inside the container while creating the image for your application.</p>
 <p>Let me know in the comments below how creative you have been with containers and managing your development workflow.</p>

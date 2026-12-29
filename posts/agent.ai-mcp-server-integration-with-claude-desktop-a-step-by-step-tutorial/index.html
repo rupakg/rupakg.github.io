@@ -75,9 +75,9 @@
 
 <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.79b5e4fd86be3b12615e883a93cde9e116b6c39b3fb4b024959bfcb07df4f28e.css">
+<link rel="stylesheet" href="/css/site.min.d39ef249f9f8eaef5ff6b705bf76c56e0aad89d9f9c714b8d154895a65327551.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
-<link rel="stylesheet" href="/css/print.min.cb0ec49620ed31a5117026fb5b156c3567edc039503053fe3a7256c81e298fb5.css" media="print">
+<link rel="stylesheet" href="/css/print.min.31ff7ceaac6f12b5059b26293251e4f9febf2e0c2c16e244a4ce4da967c96278.css" media="print">
 
     <script src="/js/links.min.99d882a733c468e372bf1047a6a0639c8e246ff46d423bae6ed417e0446ea093.js" defer></script>
     <script src="/js/theme.min.954bbcf4523c4ab9f784b3b6c3974aa17a384ba5b657b167149c5de8ea18f067.js" defer></script>
@@ -336,7 +336,7 @@
 <blockquote>
 <p>Read all about <a href="https://modelcontextprotocol.io/introduction">Model-Context-Protocol</a></p>
 </blockquote>
-<h2 id="getting-started">Getting Started</h2>
+<h2 id="getting-started">Getting Started<a class="heading-anchor" href="#getting-started" aria-label="Link to this section" aria-describedby="getting-started"></a></h2>
 <ul>
 <li><a href="https://claude.ai/download">Download</a> Claude Desktop</li>
 <li>Read the documentation for MCP Server provided by Agent.ai
@@ -349,7 +349,7 @@
 <blockquote>
 <p>If you are interested in using other MCP servers with Claude or any other MCP compatible LLM, see the <a href="https://github.com/modelcontextprotocol/servers">list here</a>.</p>
 </blockquote>
-<h3 id="getting-an-agent-ai-api-key">Getting an Agent.ai API Key</h3>
+<h3 id="getting-an-agent-ai-api-key">Getting an Agent.ai API Key<a class="heading-anchor" href="#getting-an-agent-ai-api-key" aria-label="Link to this section" aria-describedby="getting-an-agent-ai-api-key"></a></h3>
 <ul>
 <li>To get an API token from Agent.ai follow the steps:
 <ul>
@@ -362,7 +362,7 @@
 </ul>
 </li>
 </ul>
-<h3 id="setting-up-the-mcp-server-with-claude-desktop">Setting up the MCP Server with Claude Desktop</h3>
+<h3 id="setting-up-the-mcp-server-with-claude-desktop">Setting up the MCP Server with Claude Desktop<a class="heading-anchor" href="#setting-up-the-mcp-server-with-claude-desktop" aria-label="Link to this section" aria-describedby="setting-up-the-mcp-server-with-claude-desktop"></a></h3>
 <p>Follow the <a href="https://docs.agent.ai/mcp-server">instructions</a> at Agent.ai to configure Claude Desktop. You will need your Agent.ai API key for this step. Here is the summary of the steps:</p>
 <ul>
 <li>Configure the server as instructed. Use either the NPX or the Docker config options</li>
@@ -403,7 +403,7 @@
 <blockquote>
 <p><strong>Note</strong>: You can read more about the Agent.ai MCP Server npm package at <a href="https://www.npmjs.com/package/@agentai/mcp-server">https://www.npmjs.com/package/@agentai/mcp-server</a></p>
 </blockquote>
-<h2 id="using-mcp-tools-with-claude-desktop">Using MCP Tools with Claude Desktop</h2>
+<h2 id="using-mcp-tools-with-claude-desktop">Using MCP Tools with Claude Desktop<a class="heading-anchor" href="#using-mcp-tools-with-claude-desktop" aria-label="Link to this section" aria-describedby="using-mcp-tools-with-claude-desktop"></a></h2>
 <ul>
 <li>
 <p>Start a new chat in Claude</p>
@@ -421,24 +421,24 @@
 <p><img src="https://github.com/user-attachments/assets/57ff9fd7-9232-47ee-9875-f098278edf27" alt="Available MCP Tools in Claude" loading="lazy"></p>
 </li>
 </ul>
-<h2 id="querying-claude-using-agent-ai-tools">Querying Claude Using Agent.ai Tools</h2>
+<h2 id="querying-claude-using-agent-ai-tools">Querying Claude Using Agent.ai Tools<a class="heading-anchor" href="#querying-claude-using-agent-ai-tools" aria-label="Link to this section" aria-describedby="querying-claude-using-agent-ai-tools"></a></h2>
 <p>To test out the fact that the MCP server config and Claude Desktop is setup correctly, try the following example:</p>
 <p>💬 <strong>Prompt</strong>: Give me the latest company financial details about HubSpot</p>
 <p>🗣️ <strong>Claude Response</strong>:</p>
 <p><img src="https://github.com/user-attachments/assets/70327e3a-b1a8-48b9-9a77-2699beeb4b63" alt="Permissions to use tools in Claude" loading="lazy"></p>
 <p><strong>Note</strong>: Claude automatically identifies the MCP Server for Agent.ai that is configured, to be the best tool to use for this query. And, then asks permissions to use it. Note that you can give it permission to use for this chat or allow only once.</p>
 <p>I gave it permission to use the MCP tool for this chat.</p>
-<h3 id="issues">Issues</h3>
+<h3 id="issues">Issues<a class="heading-anchor" href="#issues" aria-label="Link to this section" aria-describedby="issues"></a></h3>
 <p>I kept getting an error from Claude saying that there was some network connection issues, and the Claude would kill the chat after trying for sometime.</p>
 <p><img src="https://github.com/user-attachments/assets/e2c3ad90-9a79-497f-8a5b-cf54a52cf9cc" alt="Errors in Claude" loading="lazy"></p>
-<h3 id="enable-developer-mode">Enable Developer Mode</h3>
+<h3 id="enable-developer-mode">Enable Developer Mode<a class="heading-anchor" href="#enable-developer-mode" aria-label="Link to this section" aria-describedby="enable-developer-mode"></a></h3>
 <p>To enable Developer Mode and look at the logs, do the following:</p>
 <ul>
 <li>In Claude Desktop, go to Help → Enable Developer Mode</li>
 <li>Now, you will see a new menu item “Developer”</li>
 <li>You can also see the sub-menu item “Open MCP Log File”. This will be useful for troubleshooting issues</li>
 </ul>
-<h3 id="quota-capped-by-claude">Quota Capped by Claude</h3>
+<h3 id="quota-capped-by-claude">Quota Capped by Claude<a class="heading-anchor" href="#quota-capped-by-claude" aria-label="Link to this section" aria-describedby="quota-capped-by-claude"></a></h3>
 <p>Looking at the logs, I figured that the above query was working correctly, as I could see the response from the Agent.ai MCP server as shown below:</p>
 <pre><code>{&quot;company&quot;:&quot;HUBS&quot;}},&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:12}
 2025-03-13T20:16:14.117Z [info] [agentai] Message from server: 
@@ -532,7 +532,7 @@ The domain has multiple protection statuses applied (clientUpdateProhibited, cli
 <blockquote>
 <p><strong>Note</strong>: To use the full potential of MCP servers on Claude, you need the Claude Pro plan at $20/month.</p>
 </blockquote>
-<h2 id="conclusion">Conclusion</h2>
+<h2 id="conclusion">Conclusion<a class="heading-anchor" href="#conclusion" aria-label="Link to this section" aria-describedby="conclusion"></a></h2>
 <p>Although, this article was more about setting up Agent.ai MCP Server with Claude, and give you a taste of running some queries, but you can see despite the limitations of the Claude Free Plan, the applications of this technology is limitless.</p>
 <p>The Model Context Protocol (MCP) represents a significant advancement in AI-tool integration, allowing Large Language Models like Claude to interact seamlessly with external services.</p>
 <p>This article detailed the setup process for the Agent.ai MCP Server with Claude Desktop, covering essential steps from obtaining an API key to configuring the server using either NPX or Docker options. It also addressed common issues users might encounter, such as network connection problems and quota limitations on the free plan.</p>

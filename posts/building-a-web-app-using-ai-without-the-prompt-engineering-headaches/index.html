@@ -73,9 +73,9 @@
 
 <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.79b5e4fd86be3b12615e883a93cde9e116b6c39b3fb4b024959bfcb07df4f28e.css">
+<link rel="stylesheet" href="/css/site.min.d39ef249f9f8eaef5ff6b705bf76c56e0aad89d9f9c714b8d154895a65327551.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
-<link rel="stylesheet" href="/css/print.min.cb0ec49620ed31a5117026fb5b156c3567edc039503053fe3a7256c81e298fb5.css" media="print">
+<link rel="stylesheet" href="/css/print.min.31ff7ceaac6f12b5059b26293251e4f9febf2e0c2c16e244a4ce4da967c96278.css" media="print">
 
     <script src="/js/links.min.99d882a733c468e372bf1047a6a0639c8e246ff46d423bae6ed417e0446ea093.js" defer></script>
     <script src="/js/theme.min.954bbcf4523c4ab9f784b3b6c3974aa17a384ba5b657b167149c5de8ea18f067.js" defer></script>
@@ -335,7 +335,7 @@
 <blockquote>
 <p>See my article on <a href="https://rupakganguly.com/posts/comparing-chatgpt-gemini-copilot-and-claude-ai-chatbots/">Comparing Chat GPT, Gemini, Copilot and Claude AI Chatbots</a></p>
 </blockquote>
-<h3 id="overview-of-cloving-ai">🍀 Overview of Cloving.ai</h3>
+<h3 id="overview-of-cloving-ai">🍀 Overview of Cloving.ai<a class="heading-anchor" href="#overview-of-cloving-ai" aria-label="Link to this section" aria-describedby="overview-of-cloving-ai"></a></h3>
 <p><a href="http://Cloving.ai">Cloving.ai</a> is a <strong>cutting-edge, open-source command line tool that seamlessly integrates AI into the developer workflow, enhancing productivity and code quality</strong>.</p>
 <p>It’s features include:</p>
 <ul>
@@ -345,26 +345,26 @@
 <li>AI Generated Commit Messages: replace git commit with cloving commit to generate context-aware commit messages</li>
 </ul>
 <p>Let’s first look at the setup, configuration and some pre-requisites. Then, we will jump in and build an app from scratch.</p>
-<h2 id="setup-and-configuration">⚙️ Setup and Configuration</h2>
-<h3 id="pre-requisites">Pre-requisites</h3>
+<h2 id="setup-and-configuration">⚙️ Setup and Configuration<a class="heading-anchor" href="#setup-and-configuration" aria-label="Link to this section" aria-describedby="setup-and-configuration"></a></h2>
+<h3 id="pre-requisites">Pre-requisites<a class="heading-anchor" href="#pre-requisites" aria-label="Link to this section" aria-describedby="pre-requisites"></a></h3>
 <ul>
 <li>Node.js (version 20 or higher)</li>
 <li>Git</li>
 <li>API access to AI chat models (e.g., OpenAI GPT-4, Claude, Ollama, etc.)</li>
 </ul>
-<h3 id="installation">Installation</h3>
+<h3 id="installation">Installation<a class="heading-anchor" href="#installation" aria-label="Link to this section" aria-describedby="installation"></a></h3>
 <p>👉🏼 Run the following command to install the latest version of the Cloving CLI:</p>
 <pre><code class="language-bash">&gt; npm install -g cloving@latest
 &gt; cloving -V # v0.3.16
 </code></pre>
-<h3 id="configuration">Configuration</h3>
+<h3 id="configuration">Configuration<a class="heading-anchor" href="#configuration" aria-label="Link to this section" aria-describedby="configuration"></a></h3>
 <p>👉🏼 Run the command below, to configure Cloving CLI:</p>
 <pre><code class="language-bash">&gt; cloving config
 </code></pre>
 <p>For more details, see the <a href="https://cloving.ai/docs">Cloving documentation</a>.</p>
-<h2 id="building-the-web-app">🚧 Building the web app</h2>
+<h2 id="building-the-web-app">🚧 Building the web app<a class="heading-anchor" href="#building-the-web-app" aria-label="Link to this section" aria-describedby="building-the-web-app"></a></h2>
 <p>We will be building a simple landing page Next.js web application, with a nav bar, hero section, and a footer.</p>
-<h3 id="create-the-boilerplate-web-app">Create the boilerplate web app</h3>
+<h3 id="create-the-boilerplate-web-app">Create the boilerplate web app<a class="heading-anchor" href="#create-the-boilerplate-web-app" aria-label="Link to this section" aria-describedby="create-the-boilerplate-web-app"></a></h3>
 <p>👉🏼 Run this command to create a boilerplate app project:</p>
 <pre><code class="language-bash">&gt; cloving generate shell --prompt &quot;Create a Next.js app called ai-landing-page&quot;
 </code></pre>
@@ -415,7 +415,7 @@ Initialized a git repository.
 Success! Created landing-page at &lt;your path&gt;/ai-landing-page
 </code></pre>
 <p>After taking your inputs into consideration, Cloving will generate a boilerplate project structure, and even initialize a git repository.</p>
-<h3 id="initialize-the-web-app-project">Initialize the web app project</h3>
+<h3 id="initialize-the-web-app-project">Initialize the web app project<a class="heading-anchor" href="#initialize-the-web-app-project" aria-label="Link to this section" aria-describedby="initialize-the-web-app-project"></a></h3>
 <p>👉🏼 Run the next command inside the app project folder, to let Cloving analyze the app project structure and build a configuration file for use later.</p>
 <pre><code class="language-bash">&gt; cd &lt;your path&gt;/ai-landing-page
 &gt; cloving init
@@ -437,7 +437,7 @@ https://api.anthropic.com/v1/messages? no
 Project data saved to cloving.json
 ? Do you want to review the generated data? no
 </code></pre>
-<h3 id="autogenerate-commit-messages">Autogenerate commit messages</h3>
+<h3 id="autogenerate-commit-messages">Autogenerate commit messages<a class="heading-anchor" href="#autogenerate-commit-messages" aria-label="Link to this section" aria-describedby="autogenerate-commit-messages"></a></h3>
 <p>Cloving has a cool feature of auto generating commit messages based on your latest changes. Let’s give it a shot.</p>
 <p>👉🏼 Run the following command to generate a commit message for the latest changes.</p>
 <pre><code class="language-ruby">&gt; git add cloving.json
@@ -452,7 +452,7 @@ Project data saved to cloving.json
 - Set npm as the package manager
 - Configure project as a web application
 </code></pre>
-<h3 id="create-the-landing-page-web-app">Create the landing page web app</h3>
+<h3 id="create-the-landing-page-web-app">Create the landing page web app<a class="heading-anchor" href="#create-the-landing-page-web-app" aria-label="Link to this section" aria-describedby="create-the-landing-page-web-app"></a></h3>
 <p>👉🏼 Let’s run the <code>generate code</code> command and give it a descriptive prompt which describes the landing page that we want to create. Here is the prompt that I thought of:</p>
 <p><em>Build me a responsive landing web app with tailwind styled with a blue theme. It should have a navigation bar with a placeholder for a logo on the left. The nav bar should have a Features, Pricing, and About menu items. The main area should have a hero section with a placeholder for a hero image and a hero text. Below that it should have 3 placeholder sections in a horizontal layout. Below that it should have a footer with a copyright message.</em></p>
 <p>👉🏼 Let&rsquo;s pass the above prompt to Cloving:</p>
@@ -499,7 +499,7 @@ Is there anything else you'd like me to modify or add to this landing page?? Wha
 </code></pre>
 <p>🪄 ✨This is INCREDIBLE or what !!! ✨</p>
 <p>It not only creates the code for you, it also suggests other modifications. Then at the end it gives an interactive prompt to do several other things. For now, let’s pick the <code>Save All Source Code Files</code> option. We will explore the other options later.</p>
-<h3 id="run-the-landing-page-web-app">Run the landing page web app</h3>
+<h3 id="run-the-landing-page-web-app">Run the landing page web app<a class="heading-anchor" href="#run-the-landing-page-web-app" aria-label="Link to this section" aria-describedby="run-the-landing-page-web-app"></a></h3>
 <p>👉🏼 Let’s run these commands to run our landing page web app:</p>
 <pre><code class="language-bash">&gt; npm install
 &gt; npm run dev
@@ -529,7 +529,7 @@ Is there anything else you'd like me to modify or add to this landing page?? Wha
 <p>🧑🏼‍💻 <strong>Source Code</strong>: <a href="https://github.com/rupakg/ai-landing-page">https://github.com/rupakg/ai-landing-page</a></p>
 <p>In my next series of posts, I will showcase the other features of Cloving, like the built-in chat module, code reviews and generating unit tests.</p>
 <p>Let me know what cool things you build with Cloving, and leave a comment to share with others.</p>
-<h2 id="summary">📋 Summary</h2>
+<h2 id="summary">📋 Summary<a class="heading-anchor" href="#summary" aria-label="Link to this section" aria-describedby="summary"></a></h2>
 <p><strong>Introduction to Cloving AI</strong></p>
 <ul>
 <li>Cloving AI is an open-source command line tool that integrates AI into the developer workflow, enhancing productivity and code quality⁠⁠</li>

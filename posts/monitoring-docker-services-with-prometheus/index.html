@@ -75,9 +75,9 @@
 
 <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.79b5e4fd86be3b12615e883a93cde9e116b6c39b3fb4b024959bfcb07df4f28e.css">
+<link rel="stylesheet" href="/css/site.min.d39ef249f9f8eaef5ff6b705bf76c56e0aad89d9f9c714b8d154895a65327551.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
-<link rel="stylesheet" href="/css/print.min.cb0ec49620ed31a5117026fb5b156c3567edc039503053fe3a7256c81e298fb5.css" media="print">
+<link rel="stylesheet" href="/css/print.min.31ff7ceaac6f12b5059b26293251e4f9febf2e0c2c16e244a4ce4da967c96278.css" media="print">
 
     <script src="/js/links.min.99d882a733c468e372bf1047a6a0639c8e246ff46d423bae6ed417e0446ea093.js" defer></script>
     <script src="/js/theme.min.954bbcf4523c4ab9f784b3b6c3974aa17a384ba5b657b167149c5de8ea18f067.js" defer></script>
@@ -356,14 +356,14 @@
   <div class="post">
     <p><img src="https://user-images.githubusercontent.com/8188/45176479-1b14bc80-b1de-11e8-8b8d-c9890e21fabb.png" alt="Prometheus and Docker"></p>
 <p>With the advent of the &lsquo;micro-services&rsquo; architecture and the evolving trend for using Docker, monolithic applications are being broken up into smaller and independent services. The idea is to keep the services small so that small groups of developers can work on them, upgrade or patch them quickly, and build &amp; release them continuously. Although that vision is promising, it introduces complexity as the number of services grow. With that also grows the need to monitor these services around the clock, to maintain the healthy functioning of the application.</p>
-<h2 id="overview">Overview</h2>
+<h2 id="overview">Overview<a class="heading-anchor" href="#overview" aria-label="Link to this section" aria-describedby="overview"></a></h2>
 <p>Here we look at <a href="http://prometheus.io">Prometheus</a>, and demonstrate its capabilities by using it to monitor <a href="http://panamax.io">Panamax</a> and its containerized services. Written in Go, Prometheus, is a open-source monitoring service and alerting toolkit build at SoundCloud. It boasts of a variety of <a href="http://prometheus.io/docs/introduction/overview/">features and components</a> that made it really interesting for me to evaluate it internally at CenturyLink Labs.</p>
-<h2 id="architecture">Architecture</h2>
+<h2 id="architecture">Architecture<a class="heading-anchor" href="#architecture" aria-label="Link to this section" aria-describedby="architecture"></a></h2>
 <p>Prometheus was written from the ground up, based on real use cases and experiences at SoundCloud, designed to tackle real problems faced in real production systems.</p>
 <p><img src="https://user-images.githubusercontent.com/8188/44811108-c059e000-aba1-11e8-8c58-304125ebea14.png" alt="Prometheus Architecture" loading="lazy"></p>
 <p><em>Prometheus Architecture (Pic Courtesy: prometheus.io)</em></p>
 <p>In the heart of the system is the <strong>Prometheus server</strong>, backed up by a local database server. Prometheus is based on a &lsquo;pull&rsquo; mechanism, that scrapes metrics from the configured targets. However, for short-lived jobs, it provides an intermediary <strong>push gateway</strong> for scraping metrics. It also provides <strong>PromDash</strong>, a visualization dashboard for the collected data, an <strong>Expression browser</strong> with a <strong>query language</strong> to ease filtering of data, and an <strong>AlertManager</strong> to send notifications based on triggered alerts based on an alert rules engine. You can find more resources on their <a href="http://prometheus.io/docs/introduction/media/">media</a> page.</p>
-<h2 id="monitoring-panamax">Monitoring Panamax</h2>
+<h2 id="monitoring-panamax">Monitoring Panamax<a class="heading-anchor" href="#monitoring-panamax" aria-label="Link to this section" aria-describedby="monitoring-panamax"></a></h2>
 <p>So to give Prometheus a whirl, I decided to monitor Panamax and its services. The goals were:</p>
 <ul>
 <li>Setup Prometheus</li>
@@ -384,9 +384,9 @@
 <li>Receive notifications on Hipchat So without further ado, let&rsquo;s get on with it.</li>
 </ul>
 <p><strong>Note</strong>: I am assuming that you have a working <a href="https://docs.docker.com/installation/">Docker installation</a> and a working <a href="http://panamax.io/get-panamax/">installation of Panamax</a> on your machine, if you want to follow along.</p>
-<h2 id="setup-configuration">Setup &amp; Configuration</h2>
+<h2 id="setup-configuration">Setup &amp; Configuration<a class="heading-anchor" href="#setup-configuration" aria-label="Link to this section" aria-describedby="setup-configuration"></a></h2>
 <p>The goal was to run Prometheus as a Docker service although it can be installed as a binary from the available <a href="https://github.com/prometheus/prometheus/releases">releases</a>, or built from <a href="https://github.com/prometheus/prometheus/blob/master/README.md#use-make">source</a>. Luckily, all the <a href="https://registry.hub.docker.com/repos/prom/">Prometheus services</a> are available as Docker images.</p>
-<h3 id="configure-prometheus">Configure Prometheus</h3>
+<h3 id="configure-prometheus">Configure Prometheus<a class="heading-anchor" href="#configure-prometheus" aria-label="Link to this section" aria-describedby="configure-prometheus"></a></h3>
 <p>In preparation to run Prometheus, we have to create a configuration file named <code>prometheus.yml</code> that allows setting up of jobs and targets for scraping. Create a folder named <code>prometheus</code> and create a new yaml file named <code>prometheus.yml</code> with the contents shown below.</p>
 <p><code>$ mkdir prometheus &amp;&amp; cd prometheus &amp;&amp; touch prometheus.yml</code></p>
 <pre><code>## prometheus.yml ##
@@ -422,13 +422,13 @@ scrape_configs:
 </code></pre>
 <p>The <code>global</code> section describes and overrides some defaults. The <code>labels</code> section, attaches a specific label to this instance of the Prometheus server. The <code>rule_files</code> section lists all rule files (<a href="http://prometheus.io/docs/querying/rules/">recording or alert rules</a>) that Prometheus needs to load and process. We will look at the rule file described here at a later time. The <code>scrape_configs</code> section, describes the job(s) that Prometheus needs to process. In our case, we have a job named <code>panamax</code>, with some config items, including the <code>target_groups</code> sub-section. We add a target that points to the cAdvisor address running as part of the Panamax application.</p>
 <p><strong>Note</strong>: The IP address <code>10.0.0.200</code> is my Panamax address also aliased as <code>panamax.local</code>.</p>
-<h3 id="configure-cadvisor-for-prometheus">Configure cAdvisor for Prometheus</h3>
+<h3 id="configure-cadvisor-for-prometheus">Configure cAdvisor for Prometheus<a class="heading-anchor" href="#configure-cadvisor-for-prometheus" aria-label="Link to this section" aria-describedby="configure-cadvisor-for-prometheus"></a></h3>
 <p>If you are already using <a href="https://github.com/google/cadvisor">cAdvisor</a>, version 0.11.0 and above has <a href="https://github.com/google/cadvisor/blob/master/docs/prometheus.md">Prometheus integration</a>. Prometheus can leverage the host and container level metrics exposed by cAdvisor. To see the metrics exposed by cAdvisor, go to:</p>
 <pre><code># cAdvisor metrics endpoint
 10.0.0.200:3002/metrics
 </code></pre>
 <p>Since in the <code>prometheus.yml</code> configuration we specified the target as the cAdvisor address, Prometheus will automatically look for the <code>/metrics</code> endpoint, to expose the metrics.</p>
-<h3 id="run-container-exporter-as-a-service">Run container-exporter as a service</h3>
+<h3 id="run-container-exporter-as-a-service">Run container-exporter as a service<a class="heading-anchor" href="#run-container-exporter-as-a-service" aria-label="Link to this section" aria-describedby="run-container-exporter-as-a-service"></a></h3>
 <p>If you looking to capture host and container level metrics, Prometheus also provides a <a href="https://registry.hub.docker.com/u/prom/container-exporter/">container-exporter</a>, that can be run side by side to your other docker services. Many other <a href="http://prometheus.io/docs/instrumenting/exporters/">exporters and third-party integrations</a> are also provided by Prometheus.</p>
 <pre><code>docker run -d **name PROM_CON_EXP \
               -p 9104:9104 \
@@ -449,10 +449,10 @@ scrape_configs:
 10.0.0.200:9104/metrics
 </code></pre>
 <p><strong>Note</strong>: You only need one target that exposes metrics for your application. In our case, we are using cAdvisor for collecting host and container level metrics for Panamax.</p>
-<h2 id="setup-alerts-and-notifications">Setup Alerts and Notifications</h2>
+<h2 id="setup-alerts-and-notifications">Setup Alerts and Notifications<a class="heading-anchor" href="#setup-alerts-and-notifications" aria-label="Link to this section" aria-describedby="setup-alerts-and-notifications"></a></h2>
 <p>Various alert rules can be configured within Prometheus, to detect events that happen based on metric counters that Prometheus tracks. To send notifications based on these alerts, the <strong>AlertManager</strong> component is used. An AlertManager instance can be configured via the <code>alertmanager.url</code> flag while starting Prometheus, thus enabling notifications to be sent when alerts are triggered.</p>
 <p>To start off, I wanted to set up a simple alert that detects if Panamax application is down, and notifies me on my Hipchat room.</p>
-<h3 id="add-alert-rules-to-prometheus">Add alert rules to Prometheus</h3>
+<h3 id="add-alert-rules-to-prometheus">Add alert rules to Prometheus<a class="heading-anchor" href="#add-alert-rules-to-prometheus" aria-label="Link to this section" aria-describedby="add-alert-rules-to-prometheus"></a></h3>
 <p>To configure an alert in Prometheus, we need to create an alert rules file. Create a new text file named <code>alert.rules</code> with the contents shown below.</p>
 <p><code>$ cd prometheus &amp;&amp; touch alert.rules</code></p>
 <pre><code>## alert.rules ##
@@ -468,7 +468,7 @@ ALERT pmx_down
   DESCRIPTION &quot;{{$labels.instance}} of job {{$labels.job}} has been down for more than 5 minutes.&quot;
 </code></pre>
 <p>Here we are setting up a alert named <code>pmx_down</code>, which specifies a condition <code>up == 0</code> using the <code>IF</code> clause, and the <code>FOR</code> clause specifying that the alert will be triggered after 5m that the condition remains true. In other words, if Panamax is down for 5m, this alert will be triggered. The <code>WITH</code> clause attaches an additional label of <code>severity=&quot;page&quot;</code> to the alert. The <code>SUMMARY</code> and the <code>DESCRIPTION</code> clauses are self-explanatory, but we will soon see that the text in the <code>SUMMARY</code> clause is what gets written as the notification text on Hipchat.</p>
-<h3 id="configure-alertmanager">Configure AlertManager</h3>
+<h3 id="configure-alertmanager">Configure AlertManager<a class="heading-anchor" href="#configure-alertmanager" aria-label="Link to this section" aria-describedby="configure-alertmanager"></a></h3>
 <p>Adding an alert as we did above, sets up Prometheus to trigger an alert when conditions are met, but to send notifications, Prometheus relies on the <strong>AlertManager</strong> component. So, lets set that up so we can send notifications to Hipchat, when our alert is triggered. To do so, we need to create a configuration file. Create a new text file named <code>alertmanager.conf</code> with the contents shown below.</p>
 <p><code>$ cd prometheus &amp;&amp; touch alertmanager.conf</code></p>
 <pre><code>## alertmanager.conf ##
@@ -488,7 +488,7 @@ aggregation_rule {
 }
 </code></pre>
 <p>We are setting up a <code>notification_config</code> for Hipchat, with some specific keys required by Hipchat. The <code>send_resolved</code> setting is used to trigger an additional notification when the alert condition is &lsquo;resolved&rsquo;. in our case, it would be when the Panamax application is back up. The <code>aggregation_rule</code> sets up an attribute <code>repeat_rate_seconds</code> which configures the notifications to be repeated for the specified duration in seconds. In our case, we want the notifications to be repeated every 2 hours while the Panamax application is down. The notifications are stopped when the alert condition is no longer met or the alert is manually silenced from the Prometheus UI.</p>
-<h3 id="run-alertmanager-as-a-service">Run AlertManager as a service</h3>
+<h3 id="run-alertmanager-as-a-service">Run AlertManager as a service<a class="heading-anchor" href="#run-alertmanager-as-a-service" aria-label="Link to this section" aria-describedby="run-alertmanager-as-a-service"></a></h3>
 <p>Now that we have a configuration for the AlertManager, we can run it is as a container service, passing in the <code>alertmanager.conf</code> via the <code>config.file</code> flag.</p>
 <pre><code>docker run -d -p 9093:9093
               -v $PWD/alertmanager.conf:/alertmanager.conf \
@@ -500,7 +500,7 @@ aggregation_rule {
 bd947de3d58c prom/alertmanager 22 hours ago    0.0.0.0:9093-&amp;gt;9093/tcp
 </code></pre>
 <p><strong>Note</strong>: We will record the port where the AlertManager is running as we need it in the next section.</p>
-<h3 id="run-prometheus-as-a-service">Run Prometheus as a service</h3>
+<h3 id="run-prometheus-as-a-service">Run Prometheus as a service<a class="heading-anchor" href="#run-prometheus-as-a-service" aria-label="Link to this section" aria-describedby="run-prometheus-as-a-service"></a></h3>
 <p>With the <code>prometheus.yml</code> setup, the metrics endpoint setup, the alert rules setup and the AlertManager configuration setup, we can finally run the Prometheus server as a container service. As soon as the service starts, it will start scraping the metrics, and make it available on the Prometheus UI.</p>
 <pre><code>docker run -d -p 9090:9090 \
               -v $PWD/prometheus.yml:/etc/prometheus/prometheus.yml \
@@ -515,15 +515,15 @@ bd947de3d58c prom/alertmanager 22 hours ago    0.0.0.0:9093-&amp;gt;9093/tcp
 34af30279267 prom/prometheus 22 hours ago     0.0.0.0:9090-&amp;gt;9090/tcp
 </code></pre>
 <p>This completes our setup and configuration, resulting in running Prometheus server and the AlertManager, both as container services.</p>
-<h3 id="prometheus-ui-and-querying">Prometheus UI and Querying</h3>
+<h3 id="prometheus-ui-and-querying">Prometheus UI and Querying<a class="heading-anchor" href="#prometheus-ui-and-querying" aria-label="Link to this section" aria-describedby="prometheus-ui-and-querying"></a></h3>
 <p>Now, that we are running Prometheus and scraping metrics off Panamax application, we can head over to the Prometheus UI, to visualize the metrics and query them.</p>
 <p><strong>Note</strong>: There is a separate component <a href="http://prometheus.io/docs/visualization/promdash/">PromDash</a>, which is more elaborate Prometheus dashboard, that I talk about at the end of the article.</p>
-<h3 id="prometheus-ui">Prometheus UI</h3>
+<h3 id="prometheus-ui">Prometheus UI<a class="heading-anchor" href="#prometheus-ui" aria-label="Link to this section" aria-describedby="prometheus-ui"></a></h3>
 <p>The Prometheus UI is available at your Docker Host address on port 9090. Click on the &lsquo;Graph&rsquo; menu item to open the Expression Browser.</p>
 <p><img src="https://user-images.githubusercontent.com/8188/44811644-1da26100-aba3-11e8-8be7-897e41230620.png" alt="PromDash UI" loading="lazy"></p>
 <p><em>PromDash UI</em></p>
 <p>The above screenshot shows you the metric counters that were picked up by Prometheus exposed by cAdvisor.</p>
-<h3 id="querying">Querying</h3>
+<h3 id="querying">Querying<a class="heading-anchor" href="#querying" aria-label="Link to this section" aria-describedby="querying"></a></h3>
 <p>In the query field, paste the following query, and hit &lsquo;Execute&rsquo;. Then click on the &lsquo;Graph&rsquo; tab, to see the visualization of metrics for <code>memory_usage_bytes</code> counter for the PMX_UI container.</p>
 <pre><code>container_memory_usage_bytes{instance=&quot;10.0.0.200:3002&quot;,job=&quot;panamax&quot;, name=&quot;PMX_UI&quot;}
 </code></pre>
@@ -540,13 +540,13 @@ bd947de3d58c prom/alertmanager 22 hours ago    0.0.0.0:9093-&amp;gt;9093/tcp
 <p><img src="https://user-images.githubusercontent.com/8188/44811960-fbf5a980-aba3-11e8-95e1-c65a9238989b.png" alt="Graph for WP container instances usage by bytes" loading="lazy"></p>
 <p><em>Graph for WP container instances usage by bytes</em></p>
 <p><strong>Note</strong>: You can toggle the &lsquo;duration&rsquo; parameter to zoom in/out on the data points across time.</p>
-<h3 id="status">Status</h3>
+<h3 id="status">Status<a class="heading-anchor" href="#status" aria-label="Link to this section" aria-describedby="status"></a></h3>
 <p>Click on the &lsquo;Status&rsquo; menu item to see the runtime/build information, configuration, rules, targets and startup flags that are active for the Prometheus server.</p>
 <p><img src="https://user-images.githubusercontent.com/8188/44812044-395a3700-aba4-11e8-931f-05e26c27adab.png" alt="Status" loading="lazy"></p>
 <p><em>Prometheus Status</em></p>
-<h3 id="alerts-and-notifications">Alerts and Notifications</h3>
+<h3 id="alerts-and-notifications">Alerts and Notifications<a class="heading-anchor" href="#alerts-and-notifications" aria-label="Link to this section" aria-describedby="alerts-and-notifications"></a></h3>
 <p>We had setup an alert in Prometheus and configured notifications to be sent to Hipchat if Panamax was down. Let&rsquo;s test it out.</p>
-<h3 id="triggering-alerts">Triggering Alerts</h3>
+<h3 id="triggering-alerts">Triggering Alerts<a class="heading-anchor" href="#triggering-alerts" aria-label="Link to this section" aria-describedby="triggering-alerts"></a></h3>
 <p>On the Prometheus UI, go to the &lsquo;Alerts&rsquo; menu, and you will see the <code>pmx_down</code> alert inactive and green in color. If you click on it, you can see the actual alert condition that we had setup earlier.</p>
 <p><img src="https://user-images.githubusercontent.com/8188/44812182-91913900-aba4-11e8-8de2-c6c22e762307.png" alt="Prometheus Alerts" loading="lazy"></p>
 <p><em>Prometheus Alerts</em></p>
@@ -560,7 +560,7 @@ bd947de3d58c prom/alertmanager 22 hours ago    0.0.0.0:9093-&amp;gt;9093/tcp
 <p><img src="https://user-images.githubusercontent.com/8188/44812609-b508b380-aba5-11e8-875d-13d899e1b771.png" alt="AlertManager API call" loading="lazy"></p>
 <p><em>AlertManager API call</em></p>
 <p><strong>Note</strong>: The IP address <code>http://192.168.59.103</code> is my Docker Host address.</p>
-<h3 id="getting-notifications">Getting Notifications</h3>
+<h3 id="getting-notifications">Getting Notifications<a class="heading-anchor" href="#getting-notifications" aria-label="Link to this section" aria-describedby="getting-notifications"></a></h3>
 <p>The expectation is to receive a notification on Hipchat and we do so immediately as shown below. The notifications are repeated every 2 hours till Panamax comes back up.</p>
 <p><img src="https://user-images.githubusercontent.com/8188/44812651-cfdb2800-aba5-11e8-8043-80295b1f3403.png" alt="Alert notifications on Hipchat" loading="lazy"></p>
 <p><em>Alert notifications on Hipchat</em></p>
@@ -569,9 +569,9 @@ bd947de3d58c prom/alertmanager 22 hours ago    0.0.0.0:9093-&amp;gt;9093/tcp
 <p><em>Alert notifications on Hipchat</em></p>
 <p><strong>Update</strong>:
 Based on a few requests, I have created a <a href="https://lorry.io:443/#/?gist=https%3A%2F%2Fgist.githubusercontent.com%2Fanonymous%2Fa317f62c99a626124df0%2Fraw%2F61e789c639fa1a599ab374aa31775b43e7647759%2Fdocker-compose.yml">docker-compose.yml</a> file in <a href="http://Lorry.io">Lorry.io</a> for the deployment of the above setup. Note, that the PromDash setup is not included as it needs some manual setup steps.</p>
-<h2 id="prometheus-dashboard">Prometheus Dashboard</h2>
+<h2 id="prometheus-dashboard">Prometheus Dashboard<a class="heading-anchor" href="#prometheus-dashboard" aria-label="Link to this section" aria-describedby="prometheus-dashboard"></a></h2>
 <p>Prometheus also comes with a graphical dashboard named PromDash. Let&rsquo;s setup PromDash as a container service.</p>
-<h3 id="creating-a-local-sqlite3-database">Creating a local Sqlite3 database</h3>
+<h3 id="creating-a-local-sqlite3-database">Creating a local Sqlite3 database<a class="heading-anchor" href="#creating-a-local-sqlite3-database" aria-label="Link to this section" aria-describedby="creating-a-local-sqlite3-database"></a></h3>
 <p>PromDash needs a database to store its data, so let&rsquo;s create a local file based Sqlite3 database for simplicity.</p>
 <pre><code>$ cd prometheus
 $ sqlite3
@@ -606,7 +606,7 @@ ee6275f1b625 prom/promdash     22 hours ago    3000/tcp, 0.0.0.0:3000-&amp;gt;40
 <p><strong>Note</strong>: The IP address <code>http://192.168.59.103</code> is my Docker Host address. Without getting into details, here is what my PromDash UI looks like:</p>
 <p><img src="https://user-images.githubusercontent.com/8188/44812817-3eb88100-aba6-11e8-8068-4c4e0737f80c.png" alt="PromDash Dahboard" loading="lazy"></p>
 <p><em>PromDash Dahboard</em></p>
-<h2 id="summary">Summary</h2>
+<h2 id="summary">Summary<a class="heading-anchor" href="#summary" aria-label="Link to this section" aria-describedby="summary"></a></h2>
 <p>In summary, we looked at running a Prometheus server, configured a metric scraping target, created alerts, enabled notifications to Hipchat, and ran an AlertManager. We then looked at the Prometheus UI and PromDash, to visualize the collected data and performed query operations on them. We triggered alerts and got notifications on Hipchat, by shutting down our monitored application. Prometheus is an excellent monitoring service and alerting toolkit, that could help you better monitor your applications and its containerized services. We have just scratched the surface in this article, but you should find Prometheus able to handle most monitoring scenarios.</p>
 
 

@@ -75,9 +75,9 @@
 
 <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.79b5e4fd86be3b12615e883a93cde9e116b6c39b3fb4b024959bfcb07df4f28e.css">
+<link rel="stylesheet" href="/css/site.min.d39ef249f9f8eaef5ff6b705bf76c56e0aad89d9f9c714b8d154895a65327551.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
-<link rel="stylesheet" href="/css/print.min.cb0ec49620ed31a5117026fb5b156c3567edc039503053fe3a7256c81e298fb5.css" media="print">
+<link rel="stylesheet" href="/css/print.min.31ff7ceaac6f12b5059b26293251e4f9febf2e0c2c16e244a4ce4da967c96278.css" media="print">
 
     <script src="/js/links.min.99d882a733c468e372bf1047a6a0639c8e246ff46d423bae6ed417e0446ea093.js" defer></script>
     <script src="/js/theme.min.954bbcf4523c4ab9f784b3b6c3974aa17a384ba5b657b167149c5de8ea18f067.js" defer></script>
@@ -354,17 +354,17 @@
 <p>Part 3 covers <a href="https://rupakganguly.com/posts/meet-the-team-four-ai-agents-one-pipeline/">the four specialist agents and the human review step</a>.</p>
 </blockquote>
 <hr>
-<h2 id="what-the-system-actually-produces-each-week">What the System Actually Produces Each Week</h2>
+<h2 id="what-the-system-actually-produces-each-week">What the System Actually Produces Each Week<a class="heading-anchor" href="#what-the-system-actually-produces-each-week" aria-label="Link to this section" aria-describedby="what-the-system-actually-produces-each-week"></a></h2>
 <p>Before the failures, here&rsquo;s what the pipeline generates on a good week, and why each output exists.</p>
 <p><img src="/img/part4-output-destinations.svg" alt="Output Destinations" loading="lazy"></p>
 <p><em>[What the System Actually Produces Each Week]</em></p>
-<h3 id="the-draft">The Draft</h3>
+<h3 id="the-draft">The Draft<a class="heading-anchor" href="#the-draft" aria-label="Link to this section" aria-describedby="the-draft"></a></h3>
 <p>The draft lives in <code>.tmp/newsletter-writer/newsletter-content-{date}.md</code>. <strong>This is the file I read and edit</strong>. It contains everything the writer agent produced: all four sections, 20+ news items with their headlines and summaries, the full bullet detail, News Date fields for every item so I can verify recency, and placeholder comments where the Introduction and Key Takeaways will go. The <code>[NEW ITEM]</code> and <code>[DO NOT PUBLISH]</code> markers are visible and ready to edit.</p>
 <p>This file is deliberately messy. It&rsquo;s a working document, not a publishable one. The <code>**News Date: 2026-07-18**</code> fields that sit above every headline look cluttered, and they&rsquo;re supposed to. If I&rsquo;m reading the draft and a date is wrong or missing, I want to see it, not have it stripped before I can verify it.</p>
-<h3 id="the-processed-file">The Processed File</h3>
+<h3 id="the-processed-file">The Processed File<a class="heading-anchor" href="#the-processed-file" aria-label="Link to this section" aria-describedby="the-processed-file"></a></h3>
 <p>After I edit the draft and run the publisher, the processed file at <code>.tmp/newsletter-publisher/newsletter-content-processed-{date}.md</code> gets created. The markers are gone. The <code>[DO NOT PUBLISH]</code> items are removed entirely, not just hidden, but deleted from the document. The date fields are stripped. Sub-bullet indentation is normalized from 2 spaces to 4 (more on why that matters below). The Introduction and Key Takeaways are generated from whatever is in the final edited content at that point.</p>
 <p>This file is the source of truth for every downstream destination. If I publish to disk first and then decide to push to Notion two hours later, the publisher finds this processed file and uses it. The Notion page and the disk file are identical. There&rsquo;s no version drift.</p>
-<h3 id="the-final-outputs">The Final Outputs</h3>
+<h3 id="the-final-outputs">The Final Outputs<a class="heading-anchor" href="#the-final-outputs" aria-label="Link to this section" aria-describedby="the-final-outputs"></a></h3>
 <ul>
 <li><strong>Disk:</strong> the output is stored at <code>output/ai-newsletter/newsletter-ai-news-{date}.md</code>, a clean Markdown file that I use as the canonical archive and as source for my website</li>
 <li><strong>Notion:</strong> A new page under the &ldquo;Latest in AI Newsletter&rdquo; parent which I use as the working draft for final formatting before publishing from the Substack dashboard</li>
@@ -372,28 +372,28 @@
 <li><strong>Hero image:</strong> It is generated at <code>.tmp/newsletter-hero-image/latest-in_ai-news_hero_{date}.jpg</code>, a composited cover image overlaid with the date, tag line and keywords over a rotating base photo</li>
 </ul>
 <hr>
-<h2 id="the-honest-failures">The Honest Failures</h2>
-<h3 id="failure-1-python-agent-boilerplate">Failure 1: Python Agent Boilerplate</h3>
+<h2 id="the-honest-failures">The Honest Failures<a class="heading-anchor" href="#the-honest-failures" aria-label="Link to this section" aria-describedby="the-honest-failures"></a></h2>
+<h3 id="failure-1-python-agent-boilerplate">Failure 1: Python Agent Boilerplate<a class="heading-anchor" href="#failure-1-python-agent-boilerplate" aria-label="Link to this section" aria-describedby="failure-1-python-agent-boilerplate"></a></h3>
 <p>The original version of this system had Python agents. Actual Python classes that wrapped the Claude API, managed prompts, and called tools. I was treating Claude like a service endpoint and writing glue code around it.</p>
 <p>The agents were 200–300 lines each. They needed to be installed, maintained, and tested. They had their own error handling. Every time the prompt logic needed to change, I was editing Python, not Markdown. It also necessitated using the Anthropic API and not use my paid Claude Pro subscription.</p>
 <p>Eventually, I also realized I was writing abstractions around a tool that already handles abstraction natively. Claude subagents, defined as Markdown files in <code>.claude/agents/</code>, eliminated every line of that boilerplate. The researcher, writer, publisher, and hero image agents are now four Markdown files totaling maybe 600 lines combined. No Python. No API calls to manage. No class hierarchies.</p>
 <p>The lesson wasn&rsquo;t &ldquo;Python is bad.&rdquo; The lesson was: <strong>if you&rsquo;re writing code to make an LLM do something, check whether the LLM can already do it directly.</strong></p>
-<h3 id="failure-2-notion-sub-bullet-indentation">Failure 2: Notion Sub-Bullet Indentation</h3>
+<h3 id="failure-2-notion-sub-bullet-indentation">Failure 2: Notion Sub-Bullet Indentation<a class="heading-anchor" href="#failure-2-notion-sub-bullet-indentation" aria-label="Link to this section" aria-describedby="failure-2-notion-sub-bullet-indentation"></a></h3>
 <p>The newsletter uses nested bullets: main items with 2-3 sub-bullets for context. For weeks, these looked right in the draft file but wrong in Notion and Substack. Sub-bullets were rendering at the same depth as top-level bullets. Everything was flat.</p>
 <p>At first, I was manually editing and fixing the indentations in Notion. Then I got tired and fixed the directive.</p>
 <p>The problem: the writer agent was using 2-space indentation for sub-bullets, which is correct Markdown in most contexts. Notion and Substack require 4-space indentation to recognize nesting. Two spaces looks correct in a Markdown preview and fails silently in production.</p>
 <p>Once I understood the issue, the fix took five minutes. I added a pre-publishing step to the publisher agent: convert all 2-space sub-bullet indentation to 4-space before writing any output. I updated the directive to document why the conversion exists.</p>
 <p>That bug never happened again. Not because I&rsquo;m more careful now, but because the system is incapable of producing the wrong indentation. That&rsquo;s the difference between remembering to fix something and making it impossible to break.</p>
-<h3 id="failure-3-duplicate-news-items-between-weeks">Failure 3: Duplicate News Items Between Weeks</h3>
+<h3 id="failure-3-duplicate-news-items-between-weeks">Failure 3: Duplicate News Items Between Weeks<a class="heading-anchor" href="#failure-3-duplicate-news-items-between-weeks" aria-label="Link to this section" aria-describedby="failure-3-duplicate-news-items-between-weeks"></a></h3>
 <p>Early on, the researcher agent had no memory of what it had published before. It was scoring articles by relevance and recency, and a well-written article about a major model release could stay highly relevant for two or three weeks after it first ran.</p>
 <p>I noticed it when a subscriber mentioned they&rsquo;d seen an article in the previous edition. I went back and checked. The researcher had surfaced the same article because it was still the top result for its category.</p>
 <p>The fix: the researcher&rsquo;s first action is now to read the most recent processed newsletter from <code>.tmp/newsletter-publisher/</code>. It extracts every headline that ran in the previous edition. Those headlines are excluded from the new research, even if they&rsquo;re the top result.</p>
 <p>This seems obvious in retrospect. It wasn&rsquo;t obvious at design time. It took a live failure to surface the gap.</p>
-<h3 id="failure-4-hero-image-keywords-for-removed-items">Failure 4: Hero Image Keywords for Removed Items</h3>
+<h3 id="failure-4-hero-image-keywords-for-removed-items">Failure 4: Hero Image Keywords for Removed Items<a class="heading-anchor" href="#failure-4-hero-image-keywords-for-removed-items" aria-label="Link to this section" aria-describedby="failure-4-hero-image-keywords-for-removed-items"></a></h3>
 <p>This one I noticed myself before a subscriber did, but only barely.</p>
 <p>The publisher generates hero image keywords from the newsletter&rsquo;s header. If an item has a keyword like &ldquo;GPT-5&rdquo; and I remove the item with <code>[DO NOT PUBLISH]</code>, the keyword still appears in the header, and therefore on the hero image. I&rsquo;d published a cover image that mentioned a topic that wasn&rsquo;t in the newsletter.</p>
 <p>The hero image agent now runs a keyword filter before compositing. It reads both the raw keyword list from the header and the final newsletter content. If a keyword doesn&rsquo;t appear in the content, it gets removed from the header before the image is generated. The cover image reflects what was actually published.</p>
-<h3 id="failure-5-introduction-and-key-takeaways-generated-too-early">Failure 5: Introduction and Key Takeaways Generated Too Early</h3>
+<h3 id="failure-5-introduction-and-key-takeaways-generated-too-early">Failure 5: Introduction and Key Takeaways Generated Too Early<a class="heading-anchor" href="#failure-5-introduction-and-key-takeaways-generated-too-early" aria-label="Link to this section" aria-describedby="failure-5-introduction-and-key-takeaways-generated-too-early"></a></h3>
 <p>The first version of the writer agent generated everything: research formatting, news items, and the Introduction and Key Takeaways in a single pass.</p>
 <p>The problem: I often edit the draft significantly after the writer finishes. I cut items. I add items. I restructure sections. When I&rsquo;d publish, the Introduction would describe a newsletter that no longer existed in quite the way it was written.</p>
 <p>The solution is the design you see in Part 3: the Introduction and Key Takeaways are placeholders in the writer&rsquo;s output (<code>&lt;!-- PLACEHOLDER: INTRODUCTION --&gt;</code>) and are generated by the publisher agent from the final, human-reviewed content. The publisher generates them last, after markers are processed and items are finalized.</p>
@@ -401,7 +401,7 @@
 <p><img src="/img/part4-time-comparison.svg" alt="Before and After Time Comparison" loading="lazy"></p>
 <p><em>[Before and After Time Comparison]</em></p>
 <hr>
-<h2 id="the-self-annealing-principle">The Self-Annealing Principle</h2>
+<h2 id="the-self-annealing-principle">The Self-Annealing Principle<a class="heading-anchor" href="#the-self-annealing-principle" aria-label="Link to this section" aria-describedby="the-self-annealing-principle"></a></h2>
 <p>Here&rsquo;s the pattern across every failure above:</p>
 <ol>
 <li>Something broke.</li>
@@ -414,7 +414,7 @@
 <p>The opposite of this is a system that requires you to remember to do things correctly. <strong>Human memory is unreliable. Directive-enforced behavior is not</strong>. When I add &ldquo;check the previous newsletter before researching&rdquo; to the directive, that rule runs every week without me thinking about it.</p>
 <p>This is also why I update the directive immediately when something breaks, not after I&rsquo;ve finished everything else, not in a cleanup pass at the end. The directive is the memory of the system. If I don&rsquo;t write it down, the system doesn&rsquo;t know.</p>
 <hr>
-<h2 id="this-isn-t-about-newsletters">This Isn&rsquo;t About Newsletters</h2>
+<h2 id="this-isn-t-about-newsletters">This Isn&rsquo;t About Newsletters<a class="heading-anchor" href="#this-isn-t-about-newsletters" aria-label="Link to this section" aria-describedby="this-isn-t-about-newsletters"></a></h2>
 <p>The reason I&rsquo;ve spent four posts documenting this is not because newsletter automation is inherently interesting. It&rsquo;s because the pattern is reusable.</p>
 <p>The same three-layer architecture (directive, orchestration, execution) applies to any repeating workflow where a human needs to make judgment calls in the middle and the rest is mechanical overhead.</p>
 <p>Some places I&rsquo;d use it:</p>
@@ -429,7 +429,7 @@
 <p><strong>2. Who are the specialists?</strong> Design agents with tight scope. One job each. Clear inputs and outputs. An agent that does everything also fails at everything, and the failures are hard to diagnose because the error surface is everywhere. When each agent has a single responsibility, failures are loud and localized.</p>
 <p><strong>3. Where does a human stay in the loop?</strong> This is the most important question and the one most automation frameworks skip. Design the review step deliberately. Decide exactly where in the pipeline a human sees the output, makes decisions, and confirms before execution continues. Automation without a human checkpoint isn&rsquo;t fully autonomous, it just fails silently.</p>
 <hr>
-<h2 id="ai-is-the-tool-you-re-the-editor">AI Is the Tool. You&rsquo;re the Editor.</h2>
+<h2 id="ai-is-the-tool-you-re-the-editor">AI Is the Tool. You&rsquo;re the Editor.<a class="heading-anchor" href="#ai-is-the-tool-you-re-the-editor" aria-label="Link to this section" aria-describedby="ai-is-the-tool-you-re-the-editor"></a></h2>
 <p>Every week, I read the draft. I read every news item. I cut the ones that aren&rsquo;t worth my readers&rsquo; time. I add the ones the system missed. Sometimes the draft is excellent and I confirm it immediately. Sometimes I make ten edits. The system doesn&rsquo;t know which it is until I decide.</p>
 <p>The newsletter still sounds like me because I&rsquo;m still in it. The AI handles the mechanical overhead: the research, the formatting, the publishing logistics, the cover image, the social posts. I handle the editorial judgment that determines what goes out under my name.</p>
 <p>That&rsquo;s the right distribution of work. Not &ldquo;AI does everything&rdquo; and not &ldquo;AI is a fancy autocomplete.&rdquo; AI handles the parts that are repeatable and mechanical. You handle the parts that require judgment, taste, and accountability.</p>

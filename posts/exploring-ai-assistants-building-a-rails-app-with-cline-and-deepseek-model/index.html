@@ -78,9 +78,9 @@ Creating a new Rails application with specific configurations Setting up authent
 
 <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.79b5e4fd86be3b12615e883a93cde9e116b6c39b3fb4b024959bfcb07df4f28e.css">
+<link rel="stylesheet" href="/css/site.min.d39ef249f9f8eaef5ff6b705bf76c56e0aad89d9f9c714b8d154895a65327551.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
-<link rel="stylesheet" href="/css/print.min.cb0ec49620ed31a5117026fb5b156c3567edc039503053fe3a7256c81e298fb5.css" media="print">
+<link rel="stylesheet" href="/css/print.min.31ff7ceaac6f12b5059b26293251e4f9febf2e0c2c16e244a4ce4da967c96278.css" media="print">
 
     <script src="/js/links.min.99d882a733c468e372bf1047a6a0639c8e246ff46d423bae6ed417e0446ea093.js" defer></script>
     <script src="/js/theme.min.954bbcf4523c4ab9f784b3b6c3974aa17a384ba5b657b167149c5de8ea18f067.js" defer></script>
@@ -347,7 +347,7 @@ Creating a new Rails application with specific configurations Setting up authent
 <p>Throughout this journey, we&rsquo;ll see how Cline handles various tasks, from basic setup to error resolution, while keeping track of costs and providing transparent feedback about its operations. Whether you&rsquo;re new to Rails or an experienced developer, this exploration offers valuable insights into how AI can assist in web application development.</p>
 <p><img src="https://images.unsplash.com/photo-1684369175833-4b445ad6bfb5?q=80&amp;w=1592&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="An AI coding assistant">
 <em>[Photo by <a href="https://unsplash.com/@coopery?utm_content=creditCopyText&amp;utm_medium=referral&amp;utm_source=unsplash">Mohamed Nohassi</a> at <a href="https://unsplash.com/photos/a-white-robot-with-blue-eyes-and-a-laptop--0xMiYQmk8g?utm_content=creditCopyText&amp;utm_medium=referral&amp;utm_source=unsplash">Unsplash</a>]</em></p>
-<h2 id="getting-started">Getting Started</h2>
+<h2 id="getting-started">Getting Started<a class="heading-anchor" href="#getting-started" aria-label="Link to this section" aria-describedby="getting-started"></a></h2>
 <p>Getting started with Cline was pretty simple.</p>
 <ul>
 <li><a href="https://docs.cline.bot/getting-started/getting-started-new-coders">Read the docs</a></li>
@@ -361,7 +361,7 @@ Creating a new Rails application with specific configurations Setting up authent
 </li>
 </ul>
 <p>I started with a $10 credit on OpenRouter. Let’s see how far can we go in building a Rails app without adding more funds! Let’s get cracking&hellip;</p>
-<h2 id="task-set-up-a-new-rails-app">Task: Set up a new Rails app</h2>
+<h2 id="task-set-up-a-new-rails-app">Task: Set up a new Rails app<a class="heading-anchor" href="#task-set-up-a-new-rails-app" aria-label="Link to this section" aria-describedby="task-set-up-a-new-rails-app"></a></h2>
 <p>Let’s first explore planning to set up and configure a basic Rails 7 app. Once we have the plan, we will implement it.</p>
 <blockquote>
 <p><strong>Note</strong>: I started with a “Plan” using <code>deepseek/deepseek-chat</code> model as it is super cheap and very good at reasoning. I have the <strong>Auto-approve</strong> option turned off to start with.</p>
@@ -369,7 +369,7 @@ Creating a new Rails application with specific configurations Setting up authent
 <p><img src="https://github.com/user-attachments/assets/904d9e03-7004-4760-8ce2-124eb9272399" alt="Cline Auto-approve" loading="lazy"></p>
 <p>I like Cline showing the context window data and cost of the operations.</p>
 <p><img src="https://github.com/user-attachments/assets/b382330b-72ed-4d56-9ed4-70df55823f0a" alt="Initial prompt and costs" loading="lazy"></p>
-<h3 id="plan-mode">Plan Mode</h3>
+<h3 id="plan-mode">Plan Mode<a class="heading-anchor" href="#plan-mode" aria-label="Link to this section" aria-describedby="plan-mode"></a></h3>
 <p><strong>Task Prompt</strong>: You are a Ruby on Rails engineer who is an expert in developing Rails web applications. Build a web app project named “ai-freelance-mkt” using Rails version 7.1.4 and Ruby version 3.1.4. Use Bootstrap version 5.0 for UI. Use Devise version 4.9 for authentication. Use FontAwesome for icons. Use a SQLite database. Use Minitest as the testing framework. Use Guard as a watcher to run tests. Use esbuild instead of Import Maps. Use Hotwire/Turbo and Stimulus. The web app should be responsive for web, and all mobile device sizes.</p>
 <p><strong>Cline Response</strong>:</p>
 <p>To build the &ldquo;ai-freelance-marketplace&rdquo; Rails application, I need to gather more information about the user&rsquo;s environment and preferences. Since we&rsquo;re in PLAN MODE, I&rsquo;ll focus on creating a detailed plan and asking any necessary follow-up questions before proceeding.</p>
@@ -534,7 +534,7 @@ Creating a new Rails application with specific configurations Setting up authent
 <li>I love how it then acknowledges user responses and creates a detailed plan.</li>
 <li>I love the fact that it shows the cost for the operations.</li>
 </ol>
-<h3 id="implementation-mode">Implementation Mode</h3>
+<h3 id="implementation-mode">Implementation Mode<a class="heading-anchor" href="#implementation-mode" aria-label="Link to this section" aria-describedby="implementation-mode"></a></h3>
 <p><strong>User Action</strong>: Toggling to “Act Mode” and letting it implement the plan.</p>
 <p><strong>Cline Response</strong>:</p>
 <p>Now that we&rsquo;re in Act Mode, I&rsquo;ll start by creating the new Rails application in the specified directory. The first step is to generate the Rails app with the required configuration. I&rsquo;ll use the following command:</p>
@@ -602,7 +602,7 @@ File not found: /&lt;path&gt;/projects/cline/ai-freelance-mkt/Gemfile
 <p><strong>User Input</strong>: Run Command</p>
 <p>💰<strong>Cline Response</strong>: API Request - $0.0030</p>
 <p>The gems have been successfully installed. Next, I&rsquo;ll generate the Devise authentication system by running the Devise installer. This will create the necessary models, migrations, and configuration files.</p>
-<h2 id="task-set-up-testing">Task: Set up testing</h2>
+<h2 id="task-set-up-testing">Task: Set up testing<a class="heading-anchor" href="#task-set-up-testing" aria-label="Link to this section" aria-describedby="task-set-up-testing"></a></h2>
 <p><strong>User Prompt</strong>:</p>
 <p>Before you move on to Devise installation, let&rsquo;s make some changes to the Gemfile.</p>
 <ol>
@@ -671,7 +671,7 @@ File not found: /&lt;path&gt;/projects/cline/ai-freelance-mkt/Gemfile
 <li>Mocha for mocking</li>
 </ul>
 <p>The debug gem has been moved to the test group where it belongs. The file is now properly structured and ready for use. You can run <code>bundle install</code> to install the new testing gems.</p>
-<h3 id="test-running-the-app">Test running the app</h3>
+<h3 id="test-running-the-app">Test running the app<a class="heading-anchor" href="#test-running-the-app" aria-label="Link to this section" aria-describedby="test-running-the-app"></a></h3>
 <p><strong>User Prompt</strong>: Run the app and verify that there are no errors or issues. Fix errors as needed.</p>
 <p><strong>Cline Response</strong>:</p>
 <p>To verify the app runs correctly after the Gemfile changes, I need to:</p>
@@ -736,8 +736,8 @@ File not found: /&lt;path&gt;/projects/cline/ai-freelance-mkt/Gemfile
 <li>It shows the tokens, context window and API costs in a sticky window on the top for the task. That way, the user is always aware of the costs at a simple glance.</li>
 <li>It will encounter errors that it will get confused and wind up in a loop. A human has to takeover.</li>
 </ol>
-<h2 id="task-adding-devise">Task: Adding Devise</h2>
-<h3 id="plan-mode-1">Plan Mode</h3>
+<h2 id="task-adding-devise">Task: Adding Devise<a class="heading-anchor" href="#task-adding-devise" aria-label="Link to this section" aria-describedby="task-adding-devise"></a></h2>
+<h3 id="plan-mode-1">Plan Mode<a class="heading-anchor" href="#plan-mode-1" aria-label="Link to this section" aria-describedby="plan-mode-1"></a></h3>
 <p><strong>Task Prompt</strong>: Take a look at the original plan you suggested and move to 3. Devise Configuration. Elaborate the steps.</p>
 <p>💰<strong>Cline Response</strong>: API Request - $0.0015</p>
 <p>The user has asked to elaborate on the &ldquo;Devise Configuration&rdquo; step from the original plan. Based on the environment details, this appears to be a Ruby on Rails application, as evidenced by the presence of files like Gemfile, config/routes.rb, and app/controllers/application_controller.rb.</p>
@@ -823,7 +823,7 @@ File not found: /&lt;path&gt;/projects/cline/ai-freelance-mkt/Gemfile
 </li>
 </ol>
 <p>Would you like me to proceed with any specific part of this plan? If you&rsquo;re ready to implement, please toggle to Act mode.</p>
-<h3 id="implementation-mode-1">Implementation Mode</h3>
+<h3 id="implementation-mode-1">Implementation Mode<a class="heading-anchor" href="#implementation-mode-1" aria-label="Link to this section" aria-describedby="implementation-mode-1"></a></h3>
 <p><strong>User Action</strong>: Switch to Act mode</p>
 <p>💰<strong>Cline Response:</strong> API Request - 0.0029</p>
 <p>I see that the Gemfile already contains the Devise gem (<code>gem &quot;devise&quot;, &quot;~&gt; 4.9&quot;</code>), so we can skip adding it. I&rsquo;ll proceed with the next step which is installing Devise and generating the necessary configuration files.</p>
@@ -904,7 +904,7 @@ File not found: /&lt;path&gt;/projects/cline/ai-freelance-mkt/Gemfile
 </blockquote>
 <p><strong>User Input</strong>: Reject</p>
 <p><strong>User Prompt</strong>: I have modified the <code>app/config/application.rb</code> file to fix the issue.</p>
-<h2 id="task-generate-user-model">Task: Generate User model</h2>
+<h2 id="task-generate-user-model">Task: Generate User model<a class="heading-anchor" href="#task-generate-user-model" aria-label="Link to this section" aria-describedby="task-generate-user-model"></a></h2>
 <p><strong>Task Prompt</strong>: From your original plan, please implement these point 3. Generate User model:</p>
 <ul>
 <li>Run <code>rails generate devise User</code></li>
@@ -970,7 +970,7 @@ File not found: /&lt;path&gt;/projects/cline/ai-freelance-mkt/Gemfile
 <p><strong>Task Completed</strong>: Devise views have been generated for the users model. You can now customize the authentication interface in app/views/users.</p>
 <p>The Rails server is running. You can access the sign-in page at: <code>http://localhost:3000/users/sign_in</code></p>
 <p>To open it directly in your browser, run: <code>open http://localhost:3000/users/sign_in</code></p>
-<h3 id="test-the-authentication-setup">Test the Authentication setup</h3>
+<h3 id="test-the-authentication-setup">Test the Authentication setup<a class="heading-anchor" href="#test-the-authentication-setup" aria-label="Link to this section" aria-describedby="test-the-authentication-setup"></a></h3>
 <p>Taking a quick look at the routes and testing all the usual routes, they all work just fine as expected.</p>
 <p><strong>Costs</strong></p>
 <p>At the end of the task , we are at the following tokens, context window and costs. Not bad for $0.1140.</p>
@@ -985,7 +985,7 @@ File not found: /&lt;path&gt;/projects/cline/ai-freelance-mkt/Gemfile
 <li>After creating the Devise user model, and running the app, there was an error due to a missing partial for <code>flash</code>, which Cline detected and fixed.</li>
 </ol>
 <p>I know the article got pretty long but I wanted to give you the “real” feel of what to expect when working with Cline and the Deepseek model. Hope you enjoyed it.</p>
-<h2 id="summary">Summary</h2>
+<h2 id="summary">Summary<a class="heading-anchor" href="#summary" aria-label="Link to this section" aria-describedby="summary"></a></h2>
 <p>Here are the key points, we discussed in the article:</p>
 <p><strong>Initial Setup</strong></p>
 <ul>
@@ -1005,7 +1005,7 @@ File not found: /&lt;path&gt;/projects/cline/ai-freelance-mkt/Gemfile
 <li>Has limitations in maintaining context between tasks</li>
 <li>Can detect and fix errors, though sometimes requires human intervention</li>
 </ul>
-<h2 id="conclusion">Conclusion</h2>
+<h2 id="conclusion">Conclusion<a class="heading-anchor" href="#conclusion" aria-label="Link to this section" aria-describedby="conclusion"></a></h2>
 <p>I wanted to take Cline for a spin using the Deepseek model, and explore the reasoning and code generation capabilities. I also wanted to get a feel for the Cline chat user interface, and the associated costs.</p>
 <p>I specifically picked generating a Rails app from scratch as it has a lot of moving parts. Especially with the Devise install and configuration. By no means, am I suggesting that you should be using an AI-assistant of any sort to create a basic Rails app as we did in this article.</p>
 <p>I would say Cline did pretty well. As for the Deepseek model, I think the planning / reasoning part was very good but the code generation / assistance part could have been better.</p>

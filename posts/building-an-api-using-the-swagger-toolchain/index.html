@@ -73,9 +73,9 @@
 
 <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.79b5e4fd86be3b12615e883a93cde9e116b6c39b3fb4b024959bfcb07df4f28e.css">
+<link rel="stylesheet" href="/css/site.min.d39ef249f9f8eaef5ff6b705bf76c56e0aad89d9f9c714b8d154895a65327551.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
-<link rel="stylesheet" href="/css/print.min.cb0ec49620ed31a5117026fb5b156c3567edc039503053fe3a7256c81e298fb5.css" media="print">
+<link rel="stylesheet" href="/css/print.min.31ff7ceaac6f12b5059b26293251e4f9febf2e0c2c16e244a4ce4da967c96278.css" media="print">
 
     <script src="/js/links.min.99d882a733c468e372bf1047a6a0639c8e246ff46d423bae6ed417e0446ea093.js" defer></script>
     <script src="/js/theme.min.954bbcf4523c4ab9f784b3b6c3974aa17a384ba5b657b167149c5de8ea18f067.js" defer></script>
@@ -328,16 +328,16 @@ Credit: swagger.io</p>
 <blockquote>
 <p>See my post about <a href="/glossary/what-is-swagger-and-why-it-is-used/">What Is Swagger and Why It Is Used</a></p>
 </blockquote>
-<h2 id="life-cycle-of-creating-an-api">Life-cycle of creating an API</h2>
+<h2 id="life-cycle-of-creating-an-api">Life-cycle of creating an API<a class="heading-anchor" href="#life-cycle-of-creating-an-api" aria-label="Link to this section" aria-describedby="life-cycle-of-creating-an-api"></a></h2>
 <p>In the interest of time, we will be using the <a href="https://petstore.swagger.io/">PetStore API</a> as our sample API. The focus of the article will be to go through the lifecycle of API development.</p>
 <p><strong>Note</strong>: If you are interested in creating your own API spec from scratch, please use the <a href="https://swagger.io/tools/swagger-editor/">Swagger Editor</a>.</p>
-<h3 id="pre-requisites">Pre-requisites</h3>
+<h3 id="pre-requisites">Pre-requisites<a class="heading-anchor" href="#pre-requisites" aria-label="Link to this section" aria-describedby="pre-requisites"></a></h3>
 <p>Since we will be using Swagger tools, please go ahead and create an account on <a href="https://swagger.io/">Swagger.io</a>. Then choose SwaggerHub as your product.</p>
-<h3 id="designing-the-api-specs">Designing the API Specs</h3>
+<h3 id="designing-the-api-specs">Designing the API Specs<a class="heading-anchor" href="#designing-the-api-specs" aria-label="Link to this section" aria-describedby="designing-the-api-specs"></a></h3>
 <p>For the design phase of the life-cycle, we have two options in the Swagger toolchain. You could use the <a href="https://swagger.io/">Swagger Editor</a> if you prefer a local machine development experience. The Swagger Editor is a <a href="https://swagger.io/tools/swagger-editor/download/">downloadable</a> tool.</p>
 <p>But the <a href="https://app.swaggerhub.com/">SwaggerHub</a> brings the Swagger Editor, UI, and Codegen tools to the cloud in an integrated API design and documentation, built for API teams working with the Swagger (OpenAPI) specification.</p>
 <p>Since we will be using the Editor, UI, and Codegen tools, I will be using SwaggerHub for this post. Let&rsquo;s get started.</p>
-<h4 id="create-or-import-an-api">Create or Import an API</h4>
+<h4 id="create-or-import-an-api">Create or Import an API<a class="heading-anchor" href="#create-or-import-an-api" aria-label="Link to this section" aria-describedby="create-or-import-an-api"></a></h4>
 <p>Although you can design your API in SwaggerHub from scratch, we will be creating our sample API using the <a href="https://petstore.swagger.io/">Petstore API</a> template to save some cycles.</p>
 <p>Let&rsquo;s create a new API by clicking on <strong>Create New</strong> -&gt; <strong>Create New API</strong> menu item, as shown below:</p>
 <p><img src="https://user-images.githubusercontent.com/8188/46311198-66c54680-c58f-11e8-9dba-c36d46a2a776.png" alt="image" loading="lazy"></p>
@@ -346,7 +346,7 @@ Credit: swagger.io</p>
 <p><img src="https://user-images.githubusercontent.com/8188/46311460-421d9e80-c590-11e8-982a-9a17db4adbe5.png" alt="image" loading="lazy"></p>
 <p><strong>Note</strong>: API Auto Mocking integration creates and maintains a mock of your API using the static responses defined in your spec. You can read about the <a href="https://app.swaggerhub.com/help/integrations/api-auto-mocking">Auto-Mocking feature</a> in detail.</p>
 <p>The next page is the <strong>Design View</strong> and it is a bit busy. But it is a gold mine. Let&rsquo;s review what we got.</p>
-<h4 id="the-api-design-view">The API Design View</h4>
+<h4 id="the-api-design-view">The API Design View<a class="heading-anchor" href="#the-api-design-view" aria-label="Link to this section" aria-describedby="the-api-design-view"></a></h4>
 <p>The API Design View shows information about your API.</p>
 <p><img src="https://user-images.githubusercontent.com/8188/46380453-4caf6500-c670-11e8-9502-5682290fafde.png" alt="image" loading="lazy"></p>
 <p>The left-hand side column shows a searchable list of API methods, that you can click on to see the specs in the middle column. The API methods are grouped by categories - Pet, Store, and User in our case. This view also lists the object models that our API spec defines. If you click on a model, you can see the model definition in the middle column.</p>
@@ -354,12 +354,12 @@ Credit: swagger.io</p>
 <p>The right-hand side column is the API Docs for the Petstore API we just created. You can view it in full screen by clicking on <strong>Preview Docs</strong> menu as shown below:</p>
 <p><img src="https://user-images.githubusercontent.com/8188/46312196-5e223f80-c592-11e8-9fb4-87255c4883f5.png" alt="image" loading="lazy"></p>
 <p>The Swagger API Docs are not only verbose documentation of the API but they are also an interactive playground to test your APIs. We will learn about that in the testing section later.</p>
-<h4 id="standardization">Standardization</h4>
+<h4 id="standardization">Standardization<a class="heading-anchor" href="#standardization" aria-label="Link to this section" aria-describedby="standardization"></a></h4>
 <p>To have a consistent and standard for all APIs within an organization, it is important to have an org-wide style guide of conventions while creating API specs.</p>
 <p>SwaggerHub provides a <a href="https://app.swaggerhub.com/help/integrations/style-validator">Style Validator</a>, that can check if the API matches the guidelines set forth by the company. The style validator lets you define the validation rules, automates all those checks, and notifies you of any failed validations or mismatches. The style validator can be added as an Integration and can validate aspects of the basic API info., operations, naming strategies, and object models.</p>
-<h3 id="building-the-api-from-specs">Building the API from Specs</h3>
+<h3 id="building-the-api-from-specs">Building the API from Specs<a class="heading-anchor" href="#building-the-api-from-specs" aria-label="Link to this section" aria-describedby="building-the-api-from-specs"></a></h3>
 <p>After designing the API, SwaggerHub allows for the server and client code generation, and interactive documentation.</p>
-<h4 id="code-generation">Code Generation</h4>
+<h4 id="code-generation">Code Generation<a class="heading-anchor" href="#code-generation" aria-label="Link to this section" aria-describedby="code-generation"></a></h4>
 <p>To test our API locally, SwaggerHub can generate server stub code in many languages. In our case, let&rsquo;s generate a server stub for NodeJS, as shown below:</p>
 <p><img src="https://user-images.githubusercontent.com/8188/46375646-f9361a80-c661-11e8-8777-bb838c06f5aa.png" alt="image" loading="lazy"></p>
 <p>A file named <code>nodejs-server-server-generated.zip</code> will be downloaded to your local machine. Let&rsquo;s unzip the zip file and review the contents. Here are all the files that came with it:</p>
@@ -395,36 +395,36 @@ Credit: swagger.io</p>
 ​​You can also use the <a href="https://swagger.io/tools/swagger-ui/">Swagger UI</a> interface to visualize and interact with your API just by having an API spec in place.
 ​​
 ​​​​​​Although you can tweak the <a href="https://app.swaggerhub.com/help/apis/generating-code/options">code generation options</a> in SwaggerHub, if you want a lot of flexibility with code generation you should use the <a href="https://swagger.io/tools/swagger-codegen/">Swagger Codegen</a> tool. It is an open-source tool with a <a href="https://github.com/swagger-api/swagger-codegen#public-docker-image">lot more flexibility</a> for generating code.</p>
-<h3 id="team-collaboration-sharing">Team Collaboration &amp; Sharing</h3>
+<h3 id="team-collaboration-sharing">Team Collaboration &amp; Sharing<a class="heading-anchor" href="#team-collaboration-sharing" aria-label="Link to this section" aria-describedby="team-collaboration-sharing"></a></h3>
 <p>SwaggerHub has built-in capabilities to share and collaborate the API specs with the whole team.</p>
 <p>Team members can be made <a href="https://app.swaggerhub.com/help/collaboration/collaborators">collaborators</a> and <a href="https://app.swaggerhub.com/help/collaboration/sharing-api">share the API</a> specs with other members. The users can be assigned Editor, Viewer, or Commentator roles based on their needs. All collaborators can receive <a href="https://app.swaggerhub.com/help/email-notifications">email notifications</a> as and when changes are done to the API specs.</p>
 <p>Users can edit the API specs concurrently and SwaggerHub provides an elegant way to <a href="https://app.swaggerhub.com/help/apis/compare-and-merge">compare and merge</a> such changes.</p>
-<h4 id="orgs-teams-and-projects">Orgs, Teams and Projects</h4>
+<h4 id="orgs-teams-and-projects">Orgs, Teams and Projects<a class="heading-anchor" href="#orgs-teams-and-projects" aria-label="Link to this section" aria-describedby="orgs-teams-and-projects"></a></h4>
 <p>SwaggerHub also provides further flexibility in managing control over the API specs by allowing the creation of <a href="https://app.swaggerhub.com/help/organizations/index">Organizations, Teams, and Projects</a>. This simplifies and structures the different APIs across the organization. Access controls specified at the Org, team, or project levels govern permissions allowed for collaborators.</p>
 <p><strong>Note</strong>: Organizations need a paid plan based on the number of users and features.</p>
-<h4 id="reviewing-the-api">Reviewing the API</h4>
+<h4 id="reviewing-the-api">Reviewing the API<a class="heading-anchor" href="#reviewing-the-api" aria-label="Link to this section" aria-describedby="reviewing-the-api"></a></h4>
 <p>​SwaggerHub allows adding <a href="https://app.swaggerhub.com/help/collaboration/comments">comments</a> to any part of the API specs. It allows for team collaboration and discussion regarding the API specs. Once the comments have been discussed they can be resolved. It provides an easy workflow for the team to evolve the API in a very interactive way.</p>
-<h4 id="api-versioning">API Versioning</h4>
+<h4 id="api-versioning">API Versioning<a class="heading-anchor" href="#api-versioning" aria-label="Link to this section" aria-describedby="api-versioning"></a></h4>
 <p>​In the real world, while developing an API spec, it is imperative that there is a lot of back and forth that happens which leads to many versions of the API. SwaggerHub recognizes that and allows for the <a href="https://app.swaggerhub.com/help/apis/versioning">versioning</a> of APIs along the way. Team members can edit the API and specify a new version that can later be <a href="https://app.swaggerhub.com/help/apis/compare-and-merge">compared and merged</a>.</p>
 <p>Multiple versions of an API can live side-by-side and the design view on SwaggerHub allows users to easily switch between the different versions.</p>
 <p>When a particular version is ready to be released, it can be <a href="https://app.swaggerhub.com/help/apis/publishing-api">published</a>. Publishing an API makes the API spec read-only and it is not allowed to be modified after that.</p>
 <p><strong>Note</strong>: An API spec can be unpublished and changes made to it, but that should happen only sparingly and with a lot of caution.</p>
-<h3 id="testing-the-api">Testing the API</h3>
+<h3 id="testing-the-api">Testing the API<a class="heading-anchor" href="#testing-the-api" aria-label="Link to this section" aria-describedby="testing-the-api"></a></h3>
 <p>After designing an API and before the developers actually implement it in code, some initial testing provides a lot of value. This kind of testing involves testing the API methods, requests, responses, object models, and security aspects. It allows the design team to fine-tune and solidifies the API design before the API is implemented in code. It jump starts the process of developers to start writing client code and testing against the stub generated from the API spec.</p>
-<h4 id="mock-implementations">Mock Implementations</h4>
+<h4 id="mock-implementations">Mock Implementations<a class="heading-anchor" href="#mock-implementations" aria-label="Link to this section" aria-describedby="mock-implementations"></a></h4>
 <p>SwaggerHub provides a cool feature of <a href="https://app.swaggerhub.com/help/integrations/api-auto-mocking">Auto Mocking</a> as part of its integrations. To make use of auto-mocking, the API spec can specify examples for requests and response schemas for its methods.</p>
 <p>The API spec can define formats for the data types, reference object models in responses, and specify request/response headers.</p>
 <p>Authorization on API calls can be mocked by allowing users to send in arbitrary API tokens along with the requests.</p>
 <p>It also supports CORS requests and can automatically add CORS headers to all responses.</p>
 <p>Rate-limiting can be configured and appropriate error codes can be returned based on API call volume.</p>
-<h3 id="publishing-the-api">Publishing the API</h3>
+<h3 id="publishing-the-api">Publishing the API<a class="heading-anchor" href="#publishing-the-api" aria-label="Link to this section" aria-describedby="publishing-the-api"></a></h3>
 <p>Once you are ready to release an API, you can choose a particular version and <a href="https://app.swaggerhub.com/help/apis/publishing-api">publish</a> it. Published APIs are read-only and they are not allowed to be modified. Unpublished APIs can be held as working drafts in SwaggerHub and modified at will. Published versions can be kept private or made public based on readiness. Swagger allows the usage of API tokens to access private APIs.</p>
-<h2 id="leveraging-swagger-for-existing-apis">Leveraging Swagger for existing APIs</h2>
+<h2 id="leveraging-swagger-for-existing-apis">Leveraging Swagger for existing APIs<a class="heading-anchor" href="#leveraging-swagger-for-existing-apis" aria-label="Link to this section" aria-describedby="leveraging-swagger-for-existing-apis"></a></h2>
 <p>Swagger toolchain provides a <a href="https://inspector.swagger.io">Swagger Inspector</a>, a web-based, Postman-style testing of APIs. It allows making requests on your API methods and validates API requests/responses. All tests are saved so you can replay them and view the responses later. The Swagger Inspector can test any kind of API including REST, SOAP or GraphQL-based APIs.</p>
 <p>The best use case for the Inspector is if you have any existing API and you want to create an API definition for it. You can make calls to your API methods and can easily <a href="https://swagger.io/docs/swagger-inspector/how-to-create-an-openapi-definition-using-swagger/">generate OpenAPI definitions</a> from the request and responses. You can auto-generate documentation for your API endpoints from the previously saved tests.</p>
 <p>Another interesting open-source project useful for Java developers is the <a href="https://github.com/swagger-api/swagger-inflector">Swagger Inflector</a> which can be used to <a href="https://swagger.io/blog/api-development/writing-apis-with-the-swagger-inflector/">parse and generate OpenAPI definitions</a> during runtime.</p>
 <p>Once you have the API spec generated and saved into SwaggerHub, you can take advantage of the full Swagger toolchain from there on.</p>
-<h2 id="summary">Summary</h2>
+<h2 id="summary">Summary<a class="heading-anchor" href="#summary" aria-label="Link to this section" aria-describedby="summary"></a></h2>
 <p>In this post, we looked at the workflow of building an API using the various tools available in the Swagger toolchain. We looked at designing an API using a template on SwaggerHub. We explored how SwaggerHub allows for the standardization of APIs via styling guidelines and validation rules via the Style Validator. Swagger Codegen allows the generation of server and client code stubs for easy testing. We looked at the team collaboration and sharing features of SwaggerHub, and explored ways to manage access controls using orgs., teams and projects. Then we looked at versioning and testing the APIs using mock implementations.</p>
 <p>As you can see, the Swagger toolchain has all the tools to help you through the life-cycle of designing, testing, and publishing an API from scratch.</p>
 <p>If you have any feedback or questions, feel free to let me know in the comments below.</p>

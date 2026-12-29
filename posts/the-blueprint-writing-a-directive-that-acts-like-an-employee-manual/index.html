@@ -75,9 +75,9 @@
 
 <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.79b5e4fd86be3b12615e883a93cde9e116b6c39b3fb4b024959bfcb07df4f28e.css">
+<link rel="stylesheet" href="/css/site.min.d39ef249f9f8eaef5ff6b705bf76c56e0aad89d9f9c714b8d154895a65327551.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
-<link rel="stylesheet" href="/css/print.min.cb0ec49620ed31a5117026fb5b156c3567edc039503053fe3a7256c81e298fb5.css" media="print">
+<link rel="stylesheet" href="/css/print.min.31ff7ceaac6f12b5059b26293251e4f9febf2e0c2c16e244a4ce4da967c96278.css" media="print">
 
     <script src="/js/links.min.99d882a733c468e372bf1047a6a0639c8e246ff46d423bae6ed417e0446ea093.js" defer></script>
     <script src="/js/theme.min.954bbcf4523c4ab9f784b3b6c3974aa17a384ba5b657b167149c5de8ea18f067.js" defer></script>
@@ -332,14 +332,14 @@
 <p><em>If you missed the intro post <a href="https://rupakganguly.com/posts/i-stopped-writing-my-newsletter-an-ai-system-does-it-now/">I Stopped Writing My Newsletter. An AI System Does It Now.</a>, that&rsquo;s the right place to start. It covers the full system at a high level and explains why I built it the way I did.</em></p>
 </blockquote>
 <hr>
-<h2 id="why-just-ask-chatgpt-fails-for-repeating-workflows">Why &ldquo;Just Ask ChatGPT&rdquo; Fails for Repeating Workflows</h2>
+<h2 id="why-just-ask-chatgpt-fails-for-repeating-workflows">Why &ldquo;Just Ask ChatGPT&rdquo; Fails for Repeating Workflows<a class="heading-anchor" href="#why-just-ask-chatgpt-fails-for-repeating-workflows" aria-label="Link to this section" aria-describedby="why-just-ask-chatgpt-fails-for-repeating-workflows"></a></h2>
 <p>There&rsquo;s a number I keep coming back to: 90% accuracy per step compounds to 59% success over five steps.</p>
 <p>That&rsquo;s not a knock on LLMs. That&rsquo;s the math of any probabilistic system running without guardrails. If a model gets a fact right 90% of the time, strings five of those judgments together and you&rsquo;ve got barely coin-flip odds that the output is correct end-to-end.</p>
 <p>LLMs are probabilistic. They&rsquo;re excellent at judgment calls, synthesis, and language. But business logic is deterministic. It has rules. Rules like: &ldquo;all news items must have a published date within Saturday to Friday of the target week.&rdquo; Or: &ldquo;never repeat a headline that ran in last week&rsquo;s newsletter.&rdquo; Or: &ldquo;the summary and bullet points cannot say the same thing twice.&rdquo;</p>
 <p>These aren&rsquo;t style preferences. They&rsquo;re quality gates. And quality gates need to be written down somewhere permanent, enforced every single run, not just when they happen to fit inside a prompt you typed this Tuesday.</p>
 <p>The mismatch between probabilistic AI and deterministic business logic is the real design problem. Not the model. Not the tools. The architecture.</p>
 <hr>
-<h2 id="the-3-layer-architecture-that-actually-holds-up">The 3-Layer Architecture That Actually Holds Up</h2>
+<h2 id="the-3-layer-architecture-that-actually-holds-up">The 3-Layer Architecture That Actually Holds Up<a class="heading-anchor" href="#the-3-layer-architecture-that-actually-holds-up" aria-label="Link to this section" aria-describedby="the-3-layer-architecture-that-actually-holds-up"></a></h2>
 <p>The system I built to run my newsletter rests on three layers. Each one has a single job.</p>
 <p><strong>Layer 1 is the Directive.</strong> This is a Markdown file that lives in <code>directives/write_ai_news_newsletter.md</code>. Think of it as the permanent employee manual for your newsletter. It defines the goal, the inputs, the newsletter structure, the tone and voice guidelines, the sources to check, the sources to exclude, what to do during a slow news week, what to do when a story straddles two categories. It doesn&rsquo;t change week to week. It&rsquo;s the standing instruction set.</p>
 <p><strong>Layer 2 is Orchestration.</strong> This is Claude acting as the intelligent decision-maker. Not doing the work. Making routing decisions. Reading the directive, calling the right agents in the right order, handling errors, checking for edge cases. Claude&rsquo;s job at this layer is judgment, not execution. And because judgment is exactly what probabilistic systems are good at, this layer works.</p>
@@ -348,7 +348,7 @@
 <p><img src="/img/part1-3layer-architecture.svg" alt="The 3-Layer Architecture" loading="lazy"></p>
 <p><em>[The 3-Layer Architecture]</em></p>
 <hr>
-<h2 id="deep-dive-what-s-actually-in-the-newsletter-directive">Deep Dive: What&rsquo;s Actually in the Newsletter Directive</h2>
+<h2 id="deep-dive-what-s-actually-in-the-newsletter-directive">Deep Dive: What&rsquo;s Actually in the Newsletter Directive<a class="heading-anchor" href="#deep-dive-what-s-actually-in-the-newsletter-directive" aria-label="Link to this section" aria-describedby="deep-dive-what-s-actually-in-the-newsletter-directive"></a></h2>
 <p>The directive file isn&rsquo;t a prompt. It doesn&rsquo;t start with &ldquo;You are a helpful assistant.&rdquo; It reads more like a policy document that a mid-level employee would use to do their job without having to ask questions.</p>
 <p>Here&rsquo;s what it defines:</p>
 <p><strong>The goal and inputs.</strong> The newsletter covers AI news from Saturday to Friday of the previous week. The input is a Friday date. The date range is calculated from that date. That sounds simple until you realize that without this explicit rule, the researcher agent will happily include articles from three weeks ago because they happened to come up in a search.</p>
@@ -362,7 +362,7 @@
 <p><img src="/img/part1-directive-anatomy.svg" alt="Anatomy of a Directive" loading="lazy"></p>
 <p><em>[Anatomy of a Directive]</em></p>
 <hr>
-<h2 id="the-living-document-principle">The Living Document Principle</h2>
+<h2 id="the-living-document-principle">The Living Document Principle<a class="heading-anchor" href="#the-living-document-principle" aria-label="Link to this section" aria-describedby="the-living-document-principle"></a></h2>
 <p>The directive I have today is not the directive I had in March.</p>
 <p>In March, the sub-bullet indentation in Notion and Substack was broken. Items rendered flat, no nesting, everything at the same depth. It looked good on the Markdown published to disk, but broke when published to Notion and Substack. I found the fix: convert 2-space indents to 4-space before publishing. I fixed the publisher agent. Then I documented the fix in the directive so that anyone reading it would understand why that pre-processing step exists.</p>
 <p>A few weeks later, I noticed that the researcher agent was pulling items from the previous newsletter and not catching all of them. It was checking the right file, but the exclusion logic was too loose. Fixed the agent&rsquo;s instructions. Added an explicit note to the directive: &ldquo;Exclude duplicate coverage — if a news item&rsquo;s core announcement was covered in the previous newsletter, do not include it even if there is follow-up coverage or ongoing discussion.&rdquo;</p>
@@ -373,7 +373,7 @@
 <p>Every one of these became a permanent improvement. The directive is now the accumulated knowledge of six months of edge cases. The agent running today has all of that context baked in from the first line it reads.</p>
 <p>This is what I mean by <strong>self-annealing</strong>. The system gets smarter because every failure becomes a documented update. Not a workaround buried in a prompt. A standing rule in the instruction set.</p>
 <hr>
-<h2 id="how-to-write-your-first-directive-for-any-repeating-task">How to Write Your First Directive for Any Repeating Task</h2>
+<h2 id="how-to-write-your-first-directive-for-any-repeating-task">How to Write Your First Directive for Any Repeating Task<a class="heading-anchor" href="#how-to-write-your-first-directive-for-any-repeating-task" aria-label="Link to this section" aria-describedby="how-to-write-your-first-directive-for-any-repeating-task"></a></h2>
 <p>I&rsquo;ve started using this same pattern for other workflows: a lead generation pipeline, a blog post series, competitive research reports. The structure that works is always the same:</p>
 <p><strong>Goal.</strong> One sentence. What does this process produce, and for whom?</p>
 <p><strong>Inputs.</strong> What does the process need to start? Be specific. &ldquo;A date&rdquo; is not as good as &ldquo;the Friday date of the week being covered, used to calculate the Saturday-to-Friday news window.&rdquo;</p>
@@ -383,7 +383,7 @@
 <p><strong>Edge cases.</strong> Document the non-obvious situations. Slow week. Major breaking news. Story that spans categories. Rate limit on a source. What does the right behavior look like in each case?</p>
 <p><strong>A quality checklist at the end.</strong> The agent reads this before it considers the task complete. It&rsquo;s a forcing function to catch the things that are easy to skip. My newsletter directive&rsquo;s checklist includes: verify all news items have a published date within the week&rsquo;s range, verify no items duplicate last week&rsquo;s newsletter, verify the summary and bullets don&rsquo;t repeat each other, check the tone guidelines one more time and remove any AI slop.</p>
 <hr>
-<h2 id="what-this-changes">What This Changes</h2>
+<h2 id="what-this-changes">What This Changes<a class="heading-anchor" href="#what-this-changes" aria-label="Link to this section" aria-describedby="what-this-changes"></a></h2>
 <p>The first time I ran the system and walked away while it researched, wrote, and produced a draft that was actually good, I felt something close to relief. Not amazement. Relief.</p>
 <p>Because it had been a grind. Not the thinking part. The mechanical overhead around the thinking part. The checking, the formatting, the de-duplicating, the worrying about whether I&rsquo;d missed something.</p>
 <p>The directive offloaded all of that. The thinking still happens, by me, when I review the draft. But the mechanical scaffolding runs itself.</p>

@@ -75,9 +75,9 @@
 
 <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.79b5e4fd86be3b12615e883a93cde9e116b6c39b3fb4b024959bfcb07df4f28e.css">
+<link rel="stylesheet" href="/css/site.min.d39ef249f9f8eaef5ff6b705bf76c56e0aad89d9f9c714b8d154895a65327551.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
-<link rel="stylesheet" href="/css/print.min.cb0ec49620ed31a5117026fb5b156c3567edc039503053fe3a7256c81e298fb5.css" media="print">
+<link rel="stylesheet" href="/css/print.min.31ff7ceaac6f12b5059b26293251e4f9febf2e0c2c16e244a4ce4da967c96278.css" media="print">
 
     <script src="/js/links.min.99d882a733c468e372bf1047a6a0639c8e246ff46d423bae6ed417e0446ea093.js" defer></script>
     <script src="/js/theme.min.954bbcf4523c4ab9f784b3b6c3974aa17a384ba5b657b167149c5de8ea18f067.js" defer></script>
@@ -338,14 +338,14 @@
 <p>Part 2 covers <a href="https://rupakganguly.com/posts/one-command-to-run-it-all-how-the-ai-newsletter-skill-works/">the skill and how one command drives everything</a>.</p>
 </blockquote>
 <hr>
-<h2 id="why-one-giant-prompt-fails">Why One Giant Prompt Fails</h2>
+<h2 id="why-one-giant-prompt-fails">Why One Giant Prompt Fails<a class="heading-anchor" href="#why-one-giant-prompt-fails" aria-label="Link to this section" aria-describedby="why-one-giant-prompt-fails"></a></h2>
 <p>Early versions of this pipeline used a single agent that researched, wrote, and published in one pass. The failure mode was slow and hard to diagnose. The research stage would pull in a headline from three weeks ago. That old headline would get formatted into the newsletter. The newsletter would go out. I&rsquo;d notice a week later.</p>
 <p>There&rsquo;s a compound accuracy problem here. If each stage of a five-step workflow has 90% reliability, the end-to-end success rate is around 59%. You can&rsquo;t feel that degradation as it happens. You see the output, assume it&rsquo;s correct, and move on.</p>
 <p>Specialist agents fix this by giving each step its own quality checklist, its own scope, and its own opportunity to fail loudly instead of silently passing bad data to the next stage.</p>
 <p><img src="/img/part3-agent-pipeline.svg" alt="The Agent Pipeline" loading="lazy"></p>
 <p><em>[The Agent Pipeline]</em></p>
 <hr>
-<h2 id="agent-1-the-researcher">Agent 1: The Researcher</h2>
+<h2 id="agent-1-the-researcher">Agent 1: The Researcher<a class="heading-anchor" href="#agent-1-the-researcher" aria-label="Link to this section" aria-describedby="agent-1-the-researcher"></a></h2>
 <ul>
 <li><strong>File:</strong> <code>.claude/agents/newsletter-researcher.md</code></li>
 <li><strong>Tools:</strong> WebSearch, WebFetch, Read, Write</li>
@@ -357,7 +357,7 @@
 <p>The excluded sources list is another quality gate I added after experience: no Bloomberg, no Forbes, no Reuters, no individual LinkedIn posts unless from a verified author. &ldquo;Use reputable sources&rdquo; is too vague to enforce. An explicit exclusion list isn&rsquo;t.</p>
 <p>Output goes to <code>.tmp/newsletter-research/research-{date}.json</code> — a structured file with four category arrays: breakthroughs, tech moves, trends, and developer tools. The writer agent reads this file. The researcher never touches what the writer produces.</p>
 <hr>
-<h2 id="agent-2-the-writer">Agent 2: The Writer</h2>
+<h2 id="agent-2-the-writer">Agent 2: The Writer<a class="heading-anchor" href="#agent-2-the-writer" aria-label="Link to this section" aria-describedby="agent-2-the-writer"></a></h2>
 <ul>
 <li><strong>File:</strong> <code>.claude/agents/newsletter-writer.md</code></li>
 <li><strong>Tools:</strong> Read, Write, WebFetch, WebSearch</li>
@@ -370,7 +370,7 @@
 <p>When <code>[NEW ITEM]</code> markers exist in a draft, the writer runs in re-write mode: it reads the draft, fetches the source URL from each marker, writes a properly formatted news item in the same structure as everything else, and replaces the marker. It doesn&rsquo;t regenerate the whole newsletter. Just the items I flagged.</p>
 <p>Output goes to <code>.tmp/newsletter-writer/newsletter-content-{date}.md</code> with the placeholders intact and the <code>[NEW ITEM]</code> and <code>[DO NOT PUBLISH]</code> markers visible. <strong>That file is what I review</strong>. Full editorial control.</p>
 <hr>
-<h2 id="the-human-review-step-in-the-middle-not-the-end">The Human Review Step (In the Middle, Not the End)</h2>
+<h2 id="the-human-review-step-in-the-middle-not-the-end">The Human Review Step (In the Middle, Not the End)<a class="heading-anchor" href="#the-human-review-step-in-the-middle-not-the-end" aria-label="Link to this section" aria-describedby="the-human-review-step-in-the-middle-not-the-end"></a></h2>
 <p><img src="/img/part3-human-review.svg" alt="The Human Review Step" loading="lazy"></p>
 <p><em>[The Human Review Step]</em></p>
 <p>After the writer finishes, the pipeline stops.</p>
@@ -379,7 +379,7 @@
 <p>I open the draft at <code>.tmp/newsletter-writer/newsletter-content-{date}.md</code>. I read it. I cut anything that isn&rsquo;t worth my readers&rsquo; time — I add <code>[DO NOT PUBLISH]</code> before the headline and it vanishes from the final output. I add anything the research missed by dropping a <code>[NEW ITEM]</code> marker with a source URL. Sometimes I do both. Sometimes the draft is exactly right and I confirm it immediately.</p>
 <p><strong>That 15 minutes of editorial judgment is where the newsletter actually becomes the newsletter.</strong> The rest of the pipeline is scaffolding around that moment.</p>
 <hr>
-<h2 id="agent-3-the-publisher">Agent 3: The Publisher</h2>
+<h2 id="agent-3-the-publisher">Agent 3: The Publisher<a class="heading-anchor" href="#agent-3-the-publisher" aria-label="Link to this section" aria-describedby="agent-3-the-publisher"></a></h2>
 <ul>
 <li><strong>File:</strong> <code>.claude/agents/newsletter-publisher.md</code></li>
 <li><strong>Tools:</strong> Read, Write, Bash</li>
@@ -391,7 +391,7 @@
 <p>The processed file is saved to <code>.tmp/newsletter-publisher/newsletter-content-processed-{date}.md</code>. If I publish to disk first and then decide to push to Notion, the publisher finds that processed file and reuses it. The Introduction and Key Takeaways are identical across both destinations. There&rsquo;s no drift between versions.</p>
 <p>The publisher calls a Python script for external API operations — Notion and Substack require authenticated HTTP calls, and <strong>that kind of deterministic work belongs in a script, not an agent prompt</strong>. The agent makes the decision to publish; the script executes it.</p>
 <hr>
-<h2 id="agent-4-the-hero-image-agent">Agent 4: The Hero Image Agent</h2>
+<h2 id="agent-4-the-hero-image-agent">Agent 4: The Hero Image Agent<a class="heading-anchor" href="#agent-4-the-hero-image-agent" aria-label="Link to this section" aria-describedby="agent-4-the-hero-image-agent"></a></h2>
 <ul>
 <li><strong>File:</strong> <code>.claude/agents/newsletter-hero-image.md</code></li>
 <li><strong>Tools:</strong> Read, Bash, Glob</li>
@@ -401,7 +401,7 @@
 <p>The filtered keywords and the publication date go to a Python script that composites text onto a base image. The base images rotate by ISO week number — consistent within a week, different across weeks. I add new base images by dropping a <code>hero_*.jpg</code> file into <code>assets/newsletter/</code>. The rotation picks it up automatically.</p>
 <p>Output lands at <code>.tmp/newsletter-hero-image/latest-in_ai-news_hero_{date}.jpg</code>. I use that file as the cover image when I publish from the Substack dashboard.</p>
 <hr>
-<h2 id="what-each-agent-is-not-allowed-to-do">What Each Agent Is Not Allowed to Do</h2>
+<h2 id="what-each-agent-is-not-allowed-to-do">What Each Agent Is Not Allowed to Do<a class="heading-anchor" href="#what-each-agent-is-not-allowed-to-do" aria-label="Link to this section" aria-describedby="what-each-agent-is-not-allowed-to-do"></a></h2>
 <p>The boundaries matter as much as the capabilities.</p>
 <p>The researcher doesn&rsquo;t write. It produces structured data and stops. The writer doesn&rsquo;t research — unless it&rsquo;s processing a <code>[NEW ITEM]</code> marker, in which case it fetches exactly the source URL I provided. The publisher doesn&rsquo;t change news content: it processes markers, fixes formatting, generates the wrapper sections, and publishes. The hero image agent doesn&rsquo;t modify the newsletter; it reads it and calls a script.</p>
 <p>These aren&rsquo;t arbitrary restrictions. They&rsquo;re what keeps quality from quietly degrading as the pipeline runs. An agent that can cross into another agent&rsquo;s territory will, eventually, under the right conditions. And when it does, you won&rsquo;t see it in the output. You&rsquo;ll see a newsletter that&rsquo;s slightly off in a way you can&rsquo;t immediately diagnose.</p>

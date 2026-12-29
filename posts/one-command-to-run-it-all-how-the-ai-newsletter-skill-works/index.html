@@ -75,9 +75,9 @@
 
 <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.79b5e4fd86be3b12615e883a93cde9e116b6c39b3fb4b024959bfcb07df4f28e.css">
+<link rel="stylesheet" href="/css/site.min.d39ef249f9f8eaef5ff6b705bf76c56e0aad89d9f9c714b8d154895a65327551.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
-<link rel="stylesheet" href="/css/print.min.cb0ec49620ed31a5117026fb5b156c3567edc039503053fe3a7256c81e298fb5.css" media="print">
+<link rel="stylesheet" href="/css/print.min.31ff7ceaac6f12b5059b26293251e4f9febf2e0c2c16e244a4ce4da967c96278.css" media="print">
 
     <script src="/js/links.min.99d882a733c468e372bf1047a6a0639c8e246ff46d423bae6ed417e0446ea093.js" defer></script>
     <script src="/js/theme.min.954bbcf4523c4ab9f784b3b6c3974aa17a384ba5b657b167149c5de8ea18f067.js" defer></script>
@@ -333,7 +333,7 @@
 <p>Part 1 covers <a href="https://rupakganguly.com/posts/the-blueprint-writing-a-directive-that-acts-like-an-employee-manual/">the directive and the 3-layer architecture</a>.</p>
 </blockquote>
 <hr>
-<h2 id="the-command-map-ten-plus-commands-from-one-entry-point">The Command Map: Ten-Plus Commands from One Entry Point</h2>
+<h2 id="the-command-map-ten-plus-commands-from-one-entry-point">The Command Map: Ten-Plus Commands from One Entry Point<a class="heading-anchor" href="#the-command-map-ten-plus-commands-from-one-entry-point" aria-label="Link to this section" aria-describedby="the-command-map-ten-plus-commands-from-one-entry-point"></a></h2>
 <p>The <code>/ai-newsletter</code> skill accepts sub-commands. Here&rsquo;s the full map:</p>
 <div class="table-scroll"><table>
   <thead>
@@ -394,7 +394,7 @@
 <p><img src="/img/part2-skill-command-tree.svg" alt="The /ai-newsletter skill Command Tree" loading="lazy"></p>
 <p><em>[The <code>/ai-newsletter</code> skill Command Tree]</em></p>
 <hr>
-<h2 id="the-draft-first-check-preventing-wasted-work">The Draft-First Check: Preventing Wasted Work</h2>
+<h2 id="the-draft-first-check-preventing-wasted-work">The Draft-First Check: Preventing Wasted Work<a class="heading-anchor" href="#the-draft-first-check-preventing-wasted-work" aria-label="Link to this section" aria-describedby="the-draft-first-check-preventing-wasted-work"></a></h2>
 <p>Before running any agent, the skill checks for an existing draft.</p>
 <p>This was not in the original design. I added it after running research twice in the same week because I forgot I&rsquo;d already done it. That&rsquo;s an expensive mistake when research involves 15-plus web searches across company blogs, research archives, and tech publications.</p>
 <p>The check works like this:</p>
@@ -409,7 +409,7 @@
 <p><img src="/img/part2-draft-first-check.svg" alt="Draft-First Check Flowchart" loading="lazy"></p>
 <p><em>[Draft-First Check Flowchart]</em></p>
 <hr>
-<h2 id="the-marker-system-editorial-control-in-plain-text">The Marker System: Editorial Control in Plain Text</h2>
+<h2 id="the-marker-system-editorial-control-in-plain-text">The Marker System: Editorial Control in Plain Text<a class="heading-anchor" href="#the-marker-system-editorial-control-in-plain-text" aria-label="Link to this section" aria-describedby="the-marker-system-editorial-control-in-plain-text"></a></h2>
 <p>Two markers give you control over the draft without opening any tool other than your text editor.</p>
 <p><strong><code>[DO NOT PUBLISH]</code></strong> — place it at the start of any news item headline to exclude that item from the final newsletter. The publisher agent removes the entire item: headline, summary, all bullets. The marker never appears in what gets published to Notion, Substack, or disk.</p>
 <p><strong><code>[NEW ITEM]</code></strong> — place it on its own line with a description and a source URL:</p>
@@ -430,7 +430,7 @@ Proceed? (yes to continue / no to cancel)
 </code></pre>
 <p>Nothing runs until you say yes. If you want to go back and edit the draft more, say no and the system waits.</p>
 <hr>
-<h2 id="the-routing-logic-how-decisions-actually-get-made">The Routing Logic: How Decisions Actually Get Made</h2>
+<h2 id="the-routing-logic-how-decisions-actually-get-made">The Routing Logic: How Decisions Actually Get Made<a class="heading-anchor" href="#the-routing-logic-how-decisions-actually-get-made" aria-label="Link to this section" aria-describedby="the-routing-logic-how-decisions-actually-get-made"></a></h2>
 <p>The skill file doesn&rsquo;t contain Python. It contains instructions for Claude. Here&rsquo;s what the decision tree looks like when you run <code>/ai-newsletter publish disk</code>:</p>
 <ol>
 <li>Find the latest draft in <code>.tmp/newsletter-writer/</code></li>
@@ -445,7 +445,7 @@ Proceed? (yes to continue / no to cancel)
 </ol>
 <p>Step 7 is worth noting. If you&rsquo;ve already published to disk and now want to push to Notion, the publisher doesn&rsquo;t reprocess the newsletter from scratch. It finds the already-processed file and uses it. That means the Intro and Takeaways are identical across destinations. No drift between the Notion version and the Substack version.</p>
 <hr>
-<h2 id="why-this-matters-for-non-engineers">Why This Matters for Non-Engineers</h2>
+<h2 id="why-this-matters-for-non-engineers">Why This Matters for Non-Engineers<a class="heading-anchor" href="#why-this-matters-for-non-engineers" aria-label="Link to this section" aria-describedby="why-this-matters-for-non-engineers"></a></h2>
 <p>I want to be direct about something: most people who could benefit from this pattern won&rsquo;t build it because they assume it requires engineering skills. It doesn&rsquo;t.</p>
 <p>The skill file is a Markdown document. The directive is a Markdown document. The agent definitions are Markdown documents. The configuration that makes all of this work is text that Claude reads and follows. There is no pipeline configuration UI, no YAML, no environment to set up beyond a <code>.env</code> file with API keys.</p>
 <p>If you can write a standard operating procedure — a clear description of a repeating task, what it needs, what it produces, and what can go wrong — you can design a workflow like this. The skill is just the entry point. What&rsquo;s underneath it is a set of documented rules that Claude enforces.</p>

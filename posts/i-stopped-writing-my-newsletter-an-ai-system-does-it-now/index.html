@@ -75,9 +75,9 @@
 
 <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.79b5e4fd86be3b12615e883a93cde9e116b6c39b3fb4b024959bfcb07df4f28e.css">
+<link rel="stylesheet" href="/css/site.min.d39ef249f9f8eaef5ff6b705bf76c56e0aad89d9f9c714b8d154895a65327551.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
-<link rel="stylesheet" href="/css/print.min.cb0ec49620ed31a5117026fb5b156c3567edc039503053fe3a7256c81e298fb5.css" media="print">
+<link rel="stylesheet" href="/css/print.min.31ff7ceaac6f12b5059b26293251e4f9febf2e0c2c16e244a4ce4da967c96278.css" media="print">
 
     <script src="/js/links.min.99d882a733c468e372bf1047a6a0639c8e246ff46d423bae6ed417e0446ea093.js" defer></script>
     <script src="/js/theme.min.954bbcf4523c4ab9f784b3b6c3974aa17a384ba5b657b167149c5de8ea18f067.js" defer></script>
@@ -325,13 +325,13 @@
 <p>I want to be honest about what that sentence actually means, because &ldquo;an AI system does it now&rdquo; is doing a lot of work. I didn&rsquo;t just hand over my newsletter to a chatbot. I designed a system, wrote documentation for it, defined how each part behaves, and made deliberate choices about <strong>where I stay in the editorial seat</strong>. The AI runs the system. <strong>I built the system</strong>. That distinction matters, and it&rsquo;s the whole point of this series.</p>
 <p><img src="/img/intro-pipeline-overview.svg" alt="The AI Newsletter Pipeline" loading="lazy">
 <em>[The AI Newsletter Pipeline]</em></p>
-<h2 id="the-real-problem-wasn-t-writing-it-was-overhead">The Real Problem Wasn&rsquo;t Writing. It Was Overhead.</h2>
+<h2 id="the-real-problem-wasn-t-writing-it-was-overhead">The Real Problem Wasn&rsquo;t Writing. It Was Overhead.<a class="heading-anchor" href="#the-real-problem-wasn-t-writing-it-was-overhead" aria-label="Link to this section" aria-describedby="the-real-problem-wasn-t-writing-it-was-overhead"></a></h2>
 <p>The newsletter itself, &ldquo;Latest in AI News,&rdquo; is something I genuinely want to produce. I care about it. The content is valuable. But producing it involved a specific set of steps that had nothing to do with editorial judgment: scan sources, curate items, check for duplicates from last week, format everything consistently, write intro, write takeaways, export to Notion, draft on Substack, generate a cover image, create social posts for three platforms.</p>
 <p>Every one of those steps is repetitive. Each one is mechanical. And every week, those steps consumed the time I actually wanted to spend reading, thinking, and deciding what was worth sharing.</p>
 <p>This is the trap with most content workflows. The valuable work is judgment: deciding what matters, what to cut, what angle to take. The exhausting work is everything surrounding it. And most people, including me until recently, treat all of it as one undifferentiated block of effort called &ldquo;producing the newsletter.&rdquo;</p>
 <p>Separating those two things was the design insight that changed everything.</p>
 <hr>
-<h2 id="what-the-system-actually-looks-like">What the System Actually Looks Like</h2>
+<h2 id="what-the-system-actually-looks-like">What the System Actually Looks Like<a class="heading-anchor" href="#what-the-system-actually-looks-like" aria-label="Link to this section" aria-describedby="what-the-system-actually-looks-like"></a></h2>
 <p>The entire workflow runs on six components. This series covers each one in depth, so I&rsquo;ll just give you the shape here.</p>
 <p><strong>The Directive</strong> is a Markdown file called <code>write_ai_news_newsletter.md</code>. Think of it as a permanent employee manual for my newsletter. It defines the newsletter structure, the date-range rules for news items, what sources to check, what sources to exclude, how to handle a slow news week, and about a dozen edge cases I&rsquo;ve added over time every time something broke. It also points to my tone and voice guidelines: separate files built from examples of my actual writing, blog posts, reflections, and articles I&rsquo;ve published over the years. The AI reads those before it writes a single word. That&rsquo;s how the output sounds like me rather than a generic AI summary. The directive doesn&rsquo;t change week to week. It&rsquo;s the standing instruction set.</p>
 <p><strong>The Skill</strong> is a Claude Code command: <code>/ai-newsletter</code>. That single entry point routes the entire pipeline. It accepts sub-commands like <code>/ai-newsletter research</code>, <code>/ai-newsletter write</code>, and <code>/ai-newsletter publish notion</code>, so you can run individual stages or the whole thing. You can also just type in plain English: &ldquo;write this week&rsquo;s newsletter&rdquo; works exactly as well as the slash command.</p>
@@ -340,7 +340,7 @@
 <p><strong>Publishing</strong> goes three places: a Markdown file on disk, a new page in Notion, and a draft on Substack. Always a draft on Substack. I open it there and publish it manually. I customize it further to add nuances of the Substack platform. That&rsquo;s another intentional choice, not an oversight.</p>
 <p><strong>Social posts</strong> come last. After publishing, <code>/social-posts</code> skill generates three variations each for X, LinkedIn, and Facebook, pulled from the actual published content. I pick what I like, tweak if needed, and post.</p>
 <hr>
-<h2 id="the-idea-behind-all-of-it">The Idea Behind All of It</h2>
+<h2 id="the-idea-behind-all-of-it">The Idea Behind All of It<a class="heading-anchor" href="#the-idea-behind-all-of-it" aria-label="Link to this section" aria-describedby="the-idea-behind-all-of-it"></a></h2>
 <p>If I had to put the core principle in one line:</p>
 <blockquote>
 <p>&ldquo;Prompts are the code. The directive is the SOP. The agents are your specialists. The human has the control.&rdquo;</p>
@@ -349,7 +349,7 @@
 <p>When something breaks, I don&rsquo;t fix a prompt buried inside a Python class. I update the directive, and the fix is permanent. The system today is meaningfully smarter than it was in March, not because I rewrote anything from scratch, but because every failure became an update. Sub-bullet indentation broke in Notion. Fixed, documented, never broke again. Duplicate news items slipped through between weeks. Fixed, documented, never happened again. The system compounds.</p>
 <p>I didn&rsquo;t expect it to hold up as reliably as it has. But it has, week after week, for months.</p>
 <hr>
-<h2 id="what-this-series-covers">What This Series Covers</h2>
+<h2 id="what-this-series-covers">What This Series Covers<a class="heading-anchor" href="#what-this-series-covers" aria-label="Link to this section" aria-describedby="what-this-series-covers"></a></h2>
 <p>This is the first post in a five-part series. Each part stands on its own, but they build on each other.</p>
 <p><strong>Part 1</strong> covers the directive and the 3-layer architecture. If you&rsquo;ve ever wondered why &ldquo;just ask ChatGPT&rdquo; falls apart for anything you need to repeat reliably, this explains the mismatch. LLMs are probabilistic. Business logic is deterministic. A directive is how you bridge that gap.</p>
 <p><strong>Part 2</strong> goes deep on the skill: how one command routes an entire pipeline, the Draft-First Check that prevents wasted work, and the marker system that lets you control the draft with editorial annotations like <code>[DO NOT PUBLISH]</code> and <code>[NEW ITEM]</code>. You&rsquo;ll see how natural language commands map to agent routing without any code changes.</p>

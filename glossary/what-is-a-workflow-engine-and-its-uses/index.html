@@ -70,9 +70,9 @@
 
 <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.79b5e4fd86be3b12615e883a93cde9e116b6c39b3fb4b024959bfcb07df4f28e.css">
+<link rel="stylesheet" href="/css/site.min.d39ef249f9f8eaef5ff6b705bf76c56e0aad89d9f9c714b8d154895a65327551.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
-<link rel="stylesheet" href="/css/print.min.cb0ec49620ed31a5117026fb5b156c3567edc039503053fe3a7256c81e298fb5.css" media="print">
+<link rel="stylesheet" href="/css/print.min.31ff7ceaac6f12b5059b26293251e4f9febf2e0c2c16e244a4ce4da967c96278.css" media="print">
 
     <script src="/js/links.min.99d882a733c468e372bf1047a6a0639c8e246ff46d423bae6ed417e0446ea093.js" defer></script>
     <script src="/js/theme.min.954bbcf4523c4ab9f784b3b6c3974aa17a384ba5b657b167149c5de8ea18f067.js" defer></script>
@@ -329,26 +329,26 @@
     <div class="definition"><p>Every business has processes that follow certain work that needs to be done in a particular order, has conditional logic that can branch out work, and may involve data transformation or processing of data based on certain business rules. To facilitate the automation of such complex processing rules and logic, workflow engines and business rule engines were developed.</p>
 <p>We will learn about workflow engines, different types of workflows, the components of a workflow, their benefits, and how they can be used to solve business process automation.</p></div>
     
-<h2 id="what-is-a-workflow-engine">What is a workflow engine?</h2>
+<h2 id="what-is-a-workflow-engine">What is a workflow engine?<a class="heading-anchor" href="#what-is-a-workflow-engine" aria-label="Link to this section" aria-describedby="what-is-a-workflow-engine"></a></h2>
 <p>A workflow engine is a piece of software or service that allows a user to define the processes, steps, conditional logic, and data transformation needs, in a structured manner. This allows capturing the workflow rules in a standard and programmatic form, which other software applications can use to automate processing business rules.</p>
 <p>The basic components of a workflow or business rules engine are input, conditional logic (optional), transformation, and output.</p>
 <p>Workflow and business rules engines use conditionals, transitions, and tasks, to allow smaller blocks of workflows to be included as part of a bigger workflow. The tasks can do basic computations, data transformation, and implement integration with existing business processes.</p>
-<h2 id="what-are-the-uses-and-benefits-of-a-workflow-engine">What are the uses and benefits of a workflow engine?</h2>
+<h2 id="what-are-the-uses-and-benefits-of-a-workflow-engine">What are the uses and benefits of a workflow engine?<a class="heading-anchor" href="#what-are-the-uses-and-benefits-of-a-workflow-engine" aria-label="Link to this section" aria-describedby="what-are-the-uses-and-benefits-of-a-workflow-engine"></a></h2>
 <p>Workflows and business rules automation can streamline and automate mundane, repeatable tasks, thereby reducing human errors and increasing efficiency, standardization, and reliability. It also helps in documenting the business processes in a way that can be easily versioned and kept updated to the changing business needs.</p>
 <p>Workflows and business rules engines can manage complex transitions, data life cycles, and flows to meet a predefined business objective.</p>
 <p>With visual, low-code, or no-code workflow and business rule automation tools, it further enhances the capabilities of a business user to define and manage workflows &amp; business rules without the need for developers to program the business processes.</p>
-<h2 id="what-are-the-types-of-workflows">What are the types of workflows?</h2>
+<h2 id="what-are-the-types-of-workflows">What are the types of workflows?<a class="heading-anchor" href="#what-are-the-types-of-workflows" aria-label="Link to this section" aria-describedby="what-are-the-types-of-workflows"></a></h2>
 <p>Based on the complexity of the business needs, workflows can be categorized into sequential, transitional with state, and rules-driven. Let&rsquo;s describe each type in detail and see some examples.</p>
-<h3 id="sequential">Sequential</h3>
+<h3 id="sequential">Sequential<a class="heading-anchor" href="#sequential" aria-label="Link to this section" aria-describedby="sequential"></a></h3>
 <p>A sequential workflow is the simplest type of workflow, where a series of steps are executed in a sequential manner in a forward direction. It has a distinct start and end state and can have conditional logic interspersed in between.</p>
 <p><strong>Example</strong>: The process of requesting vacation or leave. The requestor starts the workflow by specifying the dates, reason, etc. for the leave, and submits the request. The request is sent to an approver. The conditional logic being the approver can either approve the request or reject it. Based on the action of the approver, the workflow ends with either an approved request or a rejected request.</p>
 <p><img src="https://github.com/rupakg/blog/assets/8188/f829c0b8-3aa9-462f-aa3b-50a74302286f" alt="Sequential workflow of a leave requisition process"></p>
-<h3 id="transitional-with-state">Transitional with State</h3>
+<h3 id="transitional-with-state">Transitional with State<a class="heading-anchor" href="#transitional-with-state" aria-label="Link to this section" aria-describedby="transitional-with-state"></a></h3>
 <p>Another type of workflow is that has a series of steps that can transition from one state to another and can go back and forth between the steps. It has an idle state where the workflow starts and where the workflow ultimately ends. It can have conditional logic interspersed in between that determines the state at any point in the workflow.</p>
 <p><strong>Example</strong>: A travel booking tool with the customer transitioning from state to state as they make decisions. The example assumes a simple workflow without rules, to determine the state and uses simple user-driven actions to manage the workflow.</p>
 <p>In the following state diagram, the user starts in the <code>Idle</code> state. They can then select a flight by moving to the <code>FlightSelection</code> state. From here, they can either cancel and return to the <code>Idle</code> state, or select a hotel and move to the <code>HotelSelection</code> state. They can continue to select or cancel options until they reach the <code>PaymentProcessing</code> state, where they can confirm their booking or cancel and return to the <code>RentalCarSelection</code> state. Once the booking is confirmed, they move to the <code>BookingConfirmed</code> state, where they can finish the process or cancel and move to the <code>CustomerCanceled</code> state.</p>
 <p><img src="https://github.com/rupakg/blog/assets/8188/3aacc0c9-9468-4b77-bdc1-f343cd38a9db" alt="Transitional workflow of a travel booking process" loading="lazy"></p>
-<h3 id="rules-driven">Rules-driven</h3>
+<h3 id="rules-driven">Rules-driven<a class="heading-anchor" href="#rules-driven" aria-label="Link to this section" aria-describedby="rules-driven"></a></h3>
 <p>A more complex type of workflow is which has a series of steps and the transition between those is determined by a set of predetermined rules. It can use a combination of states between the steps, conditionals, and specific rules.</p>
 <p><strong>Example</strong>: A bank loan application process using certain rules that determine whether an application is approved or rejected based on the applicant&rsquo;s credit score, income, and other factors.</p>
 <p>Here&rsquo;s how the workflow might look:</p>
@@ -360,14 +360,14 @@
 </ol>
 <p>It is an example of a rules-based workflow, where each step in the process is determined by a set of predetermined rules.</p>
 <p><img src="https://github.com/rupakg/blog/assets/8188/d3e1b379-e1da-4d5c-91d7-4edeb798496b" alt="Rules-driven workflow of a bank loan application process" loading="lazy"></p>
-<h2 id="what-are-some-examples-of-workflow-engines">What are some examples of workflow engines?</h2>
+<h2 id="what-are-some-examples-of-workflow-engines">What are some examples of workflow engines?<a class="heading-anchor" href="#what-are-some-examples-of-workflow-engines" aria-label="Link to this section" aria-describedby="what-are-some-examples-of-workflow-engines"></a></h2>
 <ul>
 <li><a href="https://decisions.com/">Decisions</a></li>
 <li><a href="https://www.decisionrules.io/">DecisionRules</a></li>
 <li><a href="https://inrule.com/">InRule</a></li>
 <li>and others&hellip;</li>
 </ul>
-<h2 id="what-are-some-examples-of-workflows">What are some examples of workflows?</h2>
+<h2 id="what-are-some-examples-of-workflows">What are some examples of workflows?<a class="heading-anchor" href="#what-are-some-examples-of-workflows" aria-label="Link to this section" aria-describedby="what-are-some-examples-of-workflows"></a></h2>
 <p>In our day-to-day life, we come across and use several different types of workflows, and here are some examples of simple to very complex workflows, using a mix of all the types of workflows described earlier:</p>
 <ul>
 <li>Leave/vacation request</li>
