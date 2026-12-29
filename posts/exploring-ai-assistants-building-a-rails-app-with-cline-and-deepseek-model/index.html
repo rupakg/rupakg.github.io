@@ -78,7 +78,7 @@ Creating a new Rails application with specific configurations Setting up authent
 
 <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.825b250f5d580e2efd7c302fdaa35608b3e067320ed75549ab09fb9845a848e4.css">
+<link rel="stylesheet" href="/css/site.min.79b5e4fd86be3b12615e883a93cde9e116b6c39b3fb4b024959bfcb07df4f28e.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
 <link rel="stylesheet" href="/css/print.min.cb0ec49620ed31a5117026fb5b156c3567edc039503053fe3a7256c81e298fb5.css" media="print">
 
@@ -366,9 +366,9 @@ Creating a new Rails application with specific configurations Setting up authent
 <blockquote>
 <p><strong>Note</strong>: I started with a “Plan” using <code>deepseek/deepseek-chat</code> model as it is super cheap and very good at reasoning. I have the <strong>Auto-approve</strong> option turned off to start with.</p>
 </blockquote>
-<p><img src="https://github.com/user-attachments/assets/904d9e03-7004-4760-8ce2-124eb9272399" alt="Cline Auto-approve"></p>
+<p><img src="https://github.com/user-attachments/assets/904d9e03-7004-4760-8ce2-124eb9272399" alt="Cline Auto-approve" loading="lazy"></p>
 <p>I like Cline showing the context window data and cost of the operations.</p>
-<p><img src="https://github.com/user-attachments/assets/b382330b-72ed-4d56-9ed4-70df55823f0a" alt="Initial prompt and costs"></p>
+<p><img src="https://github.com/user-attachments/assets/b382330b-72ed-4d56-9ed4-70df55823f0a" alt="Initial prompt and costs" loading="lazy"></p>
 <h3 id="plan-mode">Plan Mode</h3>
 <p><strong>Task Prompt</strong>: You are a Ruby on Rails engineer who is an expert in developing Rails web applications. Build a web app project named “ai-freelance-mkt” using Rails version 7.1.4 and Ruby version 3.1.4. Use Bootstrap version 5.0 for UI. Use Devise version 4.9 for authentication. Use FontAwesome for icons. Use a SQLite database. Use Minitest as the testing framework. Use Guard as a watcher to run tests. Use esbuild instead of Import Maps. Use Hotwire/Turbo and Stimulus. The web app should be responsive for web, and all mobile device sizes.</p>
 <p><strong>Cline Response</strong>:</p>
@@ -550,7 +550,7 @@ Creating a new Rails application with specific configurations Setting up authent
 </code></pre>
 <p><strong>User Input</strong>: Run command</p>
 <p><strong>Cline Error</strong>:</p>
-<p><img src="https://github.com/user-attachments/assets/e2bcfda1-1439-4a26-8d6a-1e576d0308fc" alt="Shell Integration Error"></p>
+<p><img src="https://github.com/user-attachments/assets/e2bcfda1-1439-4a26-8d6a-1e576d0308fc" alt="Shell Integration Error" loading="lazy"></p>
 <p><strong>Cline Response</strong>:</p>
 <p>The Rails application has been successfully created. Next, I&rsquo;ll navigate to the project directory and install the required gems. The essential gems we need are:</p>
 <ol>
@@ -726,7 +726,7 @@ File not found: /&lt;path&gt;/projects/cline/ai-freelance-mkt/Gemfile
 </blockquote>
 <p><strong>Costs</strong></p>
 <p>At the end of the task , we are at the following tokens, context window and costs. Not bad for $0.0503.</p>
-<p><img src="https://github.com/user-attachments/assets/d960efd0-4303-4b67-85bf-15ed357e951b" alt="Task costs"></p>
+<p><img src="https://github.com/user-attachments/assets/d960efd0-4303-4b67-85bf-15ed357e951b" alt="Task costs" loading="lazy"></p>
 <p>🫴🏼 <strong>Takeaways</strong>:</p>
 <ol>
 <li>It shows the exact command and ask for approval to run it. This is the “computer use” part of the model in action where it can use “tools” to perform a task.</li>
@@ -960,7 +960,7 @@ File not found: /&lt;path&gt;/projects/cline/ai-freelance-mkt/Gemfile
 <p><strong>Cline Response</strong>:</p>
 <p>The flash messages partial has been successfully created and the sign-in page is now working correctly. The server is running and the authentication system is functional. I&rsquo;ll provide the command to open the sign-in page in the browser.</p>
 <p>We now have a running login screen:</p>
-<p><img src="https://github.com/user-attachments/assets/63ef6527-5f88-49a9-bdca-e2933b9603f6" alt="Login screen"></p>
+<p><img src="https://github.com/user-attachments/assets/63ef6527-5f88-49a9-bdca-e2933b9603f6" alt="Login screen" loading="lazy"></p>
 <p><strong>User Prompt</strong>: Run <code>rails generate devise:views users</code></p>
 <p><strong>Cline Response</strong>:</p>
 <p>The user wants to generate Devise views scoped to the &lsquo;users&rsquo; model. This will create all the necessary view files for authentication in the app/views/users directory. I&rsquo;ll execute the command to generate these views.</p>
@@ -974,7 +974,7 @@ File not found: /&lt;path&gt;/projects/cline/ai-freelance-mkt/Gemfile
 <p>Taking a quick look at the routes and testing all the usual routes, they all work just fine as expected.</p>
 <p><strong>Costs</strong></p>
 <p>At the end of the task , we are at the following tokens, context window and costs. Not bad for $0.1140.</p>
-<p><img src="https://github.com/user-attachments/assets/2a63bf17-68ef-493e-aac6-36dc9af33a50" alt="Task costs"></p>
+<p><img src="https://github.com/user-attachments/assets/2a63bf17-68ef-493e-aac6-36dc9af33a50" alt="Task costs" loading="lazy"></p>
 <p>🫴🏼 <strong>Takeaways</strong>:</p>
 <ol>
 <li>Cline does not remember between different tasks. But, it reviewed the project files and deduced that it is a Rails app.</li>

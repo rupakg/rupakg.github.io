@@ -75,7 +75,7 @@
 
 <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.825b250f5d580e2efd7c302fdaa35608b3e067320ed75549ab09fb9845a848e4.css">
+<link rel="stylesheet" href="/css/site.min.79b5e4fd86be3b12615e883a93cde9e116b6c39b3fb4b024959bfcb07df4f28e.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
 <link rel="stylesheet" href="/css/print.min.cb0ec49620ed31a5117026fb5b156c3567edc039503053fe3a7256c81e298fb5.css" media="print">
 
@@ -410,27 +410,27 @@
 </li>
 <li>
 <p>Click the Tools icon in Claude</p>
-<p><img src="https://github.com/user-attachments/assets/3c3fc73b-7e32-4439-ac24-093870be0675" alt="MCP tools icon in Claude"></p>
+<p><img src="https://github.com/user-attachments/assets/3c3fc73b-7e32-4439-ac24-093870be0675" alt="MCP tools icon in Claude" loading="lazy"></p>
 </li>
 <li>
 <p>Verify that you can see the Agent.ai MCP server listed.</p>
-<p><img src="https://github.com/user-attachments/assets/afba9ae0-b011-44be-84ab-e8ebea291c89" alt="Installed MCP Servers on Claude"></p>
+<p><img src="https://github.com/user-attachments/assets/afba9ae0-b011-44be-84ab-e8ebea291c89" alt="Installed MCP Servers on Claude" loading="lazy"></p>
 </li>
 <li>
 <p>And, clicking on the hammer icon you will see the available MCP Tools (not a full list in the screenshot)</p>
-<p><img src="https://github.com/user-attachments/assets/57ff9fd7-9232-47ee-9875-f098278edf27" alt="Available MCP Tools in Claude"></p>
+<p><img src="https://github.com/user-attachments/assets/57ff9fd7-9232-47ee-9875-f098278edf27" alt="Available MCP Tools in Claude" loading="lazy"></p>
 </li>
 </ul>
 <h2 id="querying-claude-using-agent-ai-tools">Querying Claude Using Agent.ai Tools</h2>
 <p>To test out the fact that the MCP server config and Claude Desktop is setup correctly, try the following example:</p>
 <p>💬 <strong>Prompt</strong>: Give me the latest company financial details about HubSpot</p>
 <p>🗣️ <strong>Claude Response</strong>:</p>
-<p><img src="https://github.com/user-attachments/assets/70327e3a-b1a8-48b9-9a77-2699beeb4b63" alt="Permissions to use tools in Claude"></p>
+<p><img src="https://github.com/user-attachments/assets/70327e3a-b1a8-48b9-9a77-2699beeb4b63" alt="Permissions to use tools in Claude" loading="lazy"></p>
 <p><strong>Note</strong>: Claude automatically identifies the MCP Server for Agent.ai that is configured, to be the best tool to use for this query. And, then asks permissions to use it. Note that you can give it permission to use for this chat or allow only once.</p>
 <p>I gave it permission to use the MCP tool for this chat.</p>
 <h3 id="issues">Issues</h3>
 <p>I kept getting an error from Claude saying that there was some network connection issues, and the Claude would kill the chat after trying for sometime.</p>
-<p><img src="https://github.com/user-attachments/assets/e2c3ad90-9a79-497f-8a5b-cf54a52cf9cc" alt="Errors in Claude"></p>
+<p><img src="https://github.com/user-attachments/assets/e2c3ad90-9a79-497f-8a5b-cf54a52cf9cc" alt="Errors in Claude" loading="lazy"></p>
 <h3 id="enable-developer-mode">Enable Developer Mode</h3>
 <p>To enable Developer Mode and look at the logs, do the following:</p>
 <ul>
@@ -470,14 +470,14 @@
 <p>To confirm my suspicion, I asked a very specific question about HubSpot that does not involve a lot of data.</p>
 <p>💬 <strong>Prompt</strong>: Give the number of full-time employees in HubSpot</p>
 <p>🗣️ <strong>Claude Response</strong>:</p>
-<p><img src="https://github.com/user-attachments/assets/e8922485-c6d9-413b-ae16-e7402097e202" alt="Claude response"></p>
+<p><img src="https://github.com/user-attachments/assets/e8922485-c6d9-413b-ae16-e7402097e202" alt="Claude response" loading="lazy"></p>
 <p>🫴🏼 <strong>Takeaway</strong>: And, I had the answer, but I guess the company info. API response was still pretty large as seen in the logs, and it exhausted the quota for output tokens in Claude. So, instead of using the more richer API from Agent.ai, Claude used a Google search to find the answer. Notice the key pair <code>&quot;fullTimeEmployees\&quot;: \&quot;8246\&quot;</code> in the above JSON chunk that confirms the answer.</p>
 <p>It also shows how Claude can automatically switch between given tools to come up with an answer.</p>
 <p>👉🏼 I was wondering that if the API call had a filter or allowed passing query params, for only specific items that I needed, the API response would have been smaller, and then Claude could return a response within the quota limits. That might be a significant design choice that API developers have to make when dealing with LLMs that call them via tools.</p>
 <p>Let’s try another one.</p>
 <p>💬 <strong>Prompt</strong>: Get domain info for chat.com</p>
 <p>🗣️ <strong>Claude Response</strong>:</p>
-<p><img src="https://github.com/user-attachments/assets/59efc9fd-7fa3-4ad9-ac71-e9c2784d91d4" alt="Claude response"></p>
+<p><img src="https://github.com/user-attachments/assets/59efc9fd-7fa3-4ad9-ac71-e9c2784d91d4" alt="Claude response" loading="lazy"></p>
 <p>🫴🏼 <strong>Takeaway</strong>: Claude inspected the tools available to it and correctly identified that it can call the <code>domain_info</code> tool from Agent.ai to get the results.</p>
 <p>Here&rsquo;s the domain information for chat.com:</p>
 <p><strong>Domain Details:</strong></p>
@@ -511,7 +511,7 @@ The domain has multiple protection statuses applied (clientUpdateProhibited, cli
 <p>Let’s try another one.</p>
 <p>💬 <strong>Prompt</strong>: Get 3 recent tweets from Sam Altman&rsquo;s Twitter account</p>
 <p>🗣️ <strong>Claude Response</strong>:</p>
-<p><img src="https://github.com/user-attachments/assets/e497ce5e-1f7f-4b57-b5f0-0eb81eb08d2e" alt="Claude response"></p>
+<p><img src="https://github.com/user-attachments/assets/e497ce5e-1f7f-4b57-b5f0-0eb81eb08d2e" alt="Claude response" loading="lazy"></p>
 <p>I tried to retrieve Sam Altman&rsquo;s recent tweets, but it appears there was no data returned. This could be due to a few reasons:</p>
 <ol>
 <li>There might be an issue with accessing Twitter data at the moment</li>
@@ -519,7 +519,7 @@ The domain has multiple protection statuses applied (clientUpdateProhibited, cli
 <li>There might be API limitations</li>
 </ol>
 <p>Let me try searching for his Twitter profile to confirm the handle:</p>
-<p><img src="https://github.com/user-attachments/assets/e24300b1-b430-4894-8dc6-58ab4250467e" alt="Claude response"></p>
+<p><img src="https://github.com/user-attachments/assets/e24300b1-b430-4894-8dc6-58ab4250467e" alt="Claude response" loading="lazy"></p>
 <p>I apologize, but I&rsquo;m currently unable to retrieve Sam Altman&rsquo;s tweets. It appears there&rsquo;s an authentication limitation with the Twitter/X API.</p>
 <p>If you&rsquo;d like to see Sam Altman&rsquo;s recent tweets, I recommend:</p>
 <ol>

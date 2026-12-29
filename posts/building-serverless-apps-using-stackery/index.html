@@ -73,7 +73,7 @@
 
 <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.825b250f5d580e2efd7c302fdaa35608b3e067320ed75549ab09fb9845a848e4.css">
+<link rel="stylesheet" href="/css/site.min.79b5e4fd86be3b12615e883a93cde9e116b6c39b3fb4b024959bfcb07df4f28e.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
 <link rel="stylesheet" href="/css/print.min.cb0ec49620ed31a5117026fb5b156c3567edc039503053fe3a7256c81e298fb5.css" media="print">
 
@@ -342,16 +342,16 @@
 <p><img src="https://user-images.githubusercontent.com/8188/45839693-158d9b00-bce3-11e8-9958-dad464fec161.png" alt="image"></p>
 <h3 id="linking-an-aws-account">Linking an AWS Account</h3>
 <p>Before we get to linking our AWS Account, it is important to assess what we are getting into. The Stackery docs mention this important notice:</p>
-<p><img src="https://user-images.githubusercontent.com/8188/45841997-6d2f0500-bce9-11e8-9eff-5dae5e306580.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/45841997-6d2f0500-bce9-11e8-9eff-5dae5e306580.png" alt="image" loading="lazy"></p>
 <p>This is a very important point that differentiates it from what other serverless frameworks require.</p>
 <h3 id="setting-up-a-user">Setting up a user</h3>
 <p>As a best practice, <strong>you should never link your root AWS account</strong> to Stackery or any other tool for that matter. It is best to create a new IAM user specifically for this purpose. You need to allow programmatic access when you create the user. Then, create a new group named <code>stackery</code> and give it the access as described in the next section. Then AWS provides you with an AWS credential. Don&rsquo;t forget to download the credential <code>.csv</code> file to your machine.</p>
 <h3 id="managing-iam-permissions">Managing IAM Permissions</h3>
 <p>Giving <strong>AdminstratorAccess</strong> to the user for using Stackery is not acceptable. So I ventured into finding out what permissions Stackery needed for its initial setup. After 17 attempts, reviewing the errors in the CloudFormation Console, and tweaking the custom policy, I was finally able to get the setup to succeed.</p>
 <p>Here are the permissions for my <code>stackery</code> IAM group.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/45848287-d9b2ff80-bcfb-11e8-8c1b-fdf59429a068.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/45848287-d9b2ff80-bcfb-11e8-8c1b-fdf59429a068.png" alt="image" loading="lazy"></p>
 <p>And, here is how my <code>stackery-setup</code> custom IAM policy looks like. Although, it is a huge list of permissions that are needed but it is much safer and secure than giving <strong>AdminstratorAccess</strong> permission.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/45848098-3b269e80-bcfb-11e8-9653-57f31d22e425.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/45848098-3b269e80-bcfb-11e8-9653-57f31d22e425.png" alt="image" loading="lazy"></p>
 <p>And, so that you don&rsquo;t have to waste 30 mins of your life doing this, here is the <a href="https://gist.github.com/rupakg/8c14080d20381cf4de51e7b2a0d886e7">JSON for the above policy</a>. Enjoy!</p>
 <p>To link AWS and Stackery run <code>stackery aws setup</code> on your terminal.</p>
 <pre><code class="language-bash">~ ⚡ stackery aws setup
@@ -381,12 +381,12 @@ Stackery Agent setup was successful.
 <h2 id="creating-our-first-app-in-stackery">Creating our first app in Stackery</h2>
 <p>Once you have linked your AWS account with Stackery, we can now create our first serverless application.</p>
 <p>On the Stackery website, click on the <strong>Stacks</strong> button, and follow the prompts to link your Github, GitLab or AWS CodeCommit account with Stackery. That will allow us to commit code or import code from the repositories. We will be linking our Github account.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/45850501-68c41580-bd04-11e8-892c-181d0773b7d5.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/45850501-68c41580-bd04-11e8-892c-181d0773b7d5.png" alt="image" loading="lazy"></p>
 <p>Select &lsquo;GitHub&rsquo; in the above screen. Then, fill in the details in the following screen as shown:</p>
-<p><img src="https://user-images.githubusercontent.com/8188/45850576-a5900c80-bd04-11e8-8b5a-c5594e1af069.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/45850576-a5900c80-bd04-11e8-8b5a-c5594e1af069.png" alt="image" loading="lazy"></p>
 <p>Since it is our first application, we will use the <em>default template</em> provided by Stackery, but note that you can provide a Github repository with a <code>template.yaml</code> file (AWS SAM template file) to create your application.</p>
 <p>Now, hit the <strong>Create Stack</strong> button. And, boom - there we have a shiny new serverless application.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/45851692-361d1b80-bd0a-11e8-9ddc-bb93219278a2.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/45851692-361d1b80-bd0a-11e8-9ddc-bb93219278a2.png" alt="image" loading="lazy"></p>
 <p>Let&rsquo;s explore what was created by default.</p>
 <h2 id="visual-representation">Visual Representation</h2>
 <p>First of all, we see that the canvas has been populated with what looks like an architecture diagram. Cool! Really impressive. And, on the left-hand side, we see a link to a commit SHA titled <strong>Current Stack</strong>. If you click on it, you will be taken to the Github project for the application that was automatically built and committed to Github. Is that awesome or what? We will get back to other things like the Environment, Account Details and Deployment a bit later.</p>
@@ -399,11 +399,11 @@ Stackery Agent setup was successful.
 <li>A <code>logErrors</code> Lambda function that is connected to the Errors component</li>
 </ul>
 <p>Clicking on the <code>getWelcomePage</code> component, you get a popup that shows the details about the Lambda function.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/45851343-6663ba80-bd08-11e8-9e44-b9f0a219fb63.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/45851343-6663ba80-bd08-11e8-9e44-b9f0a219fb63.png" alt="image" loading="lazy"></p>
 <p>Note, that the <strong>Source Path</strong> is set to <code>src/getWelcomePage</code> which is the <a href="https://github.com/rupakg/hello-world-stackery/blob/fb58a06d09e27ac62ec06b5c554287e93fc55483/src/getWelcomePage/index.js">code</a> for the Lambda function that returns some HTML code for a <code>welcome.html</code> page. Similarly, the <code>logErrors</code> component is set to <code>src/logErrors</code> which is the <a href="https://github.com/rupakg/hello-world-stackery/blob/fb58a06d09e27ac62ec06b5c554287e93fc55483/src/logErrors/index.js">code</a> for the Lambda function that logs errors to the console. Everything is already hooked up and ready to go.</p>
 <h2 id="proposing-changes">Proposing Changes</h2>
 <p>On the left-hand side panel, we see that the <strong>Environment</strong> is set to <code>development</code>. This is the AWS Lambda stage that the application will be deployed. Let&rsquo;s click the <strong>Prepare Deployment</strong> to see what happens next.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/45851769-7e3c3e00-bd0a-11e8-86b4-31eb14af6f2b.png" alt="image"> <img src="https://user-images.githubusercontent.com/8188/45851799-ac218280-bd0a-11e8-8b7e-a9adf88d8439.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/45851769-7e3c3e00-bd0a-11e8-86b4-31eb14af6f2b.png" alt="image" loading="lazy"> <img src="https://user-images.githubusercontent.com/8188/45851799-ac218280-bd0a-11e8-8b7e-a9adf88d8439.png" alt="image" loading="lazy"></p>
 <p>The <strong>Prepared Deployment</strong> section shows that a deployment is being prepared, and then in a few seconds, the <strong>Deploy</strong> button is highlighted telling me that it is ready to deploy the application. Exciting!</p>
 <p>Let&rsquo;s hit the <strong>Deploy</strong> button to deploy the application to AWS.</p>
 <h2 id="separation-of-concerns">Separation of Concerns</h2>
@@ -411,25 +411,25 @@ Stackery Agent setup was successful.
 <p>By Stackery handing over the baton for the actual deployment of the application to the customer, it keeps things under the control of the customer.</p>
 <h2 id="deployment">Deployment</h2>
 <p>Put your customer or DevOps hat on! Clicking on the <strong>Deploy</strong> button actually takes us to the CloudFormation console with the changeset. Let&rsquo;s review what changes are proposed in the changeset.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/45851865-f86cc280-bd0a-11e8-9b2d-d9d3179886dc.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/45851865-f86cc280-bd0a-11e8-9b2d-d9d3179886dc.png" alt="image" loading="lazy"></p>
 <p>And, a new <strong>Change Set</strong> has been created.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/45851947-51d4f180-bd0b-11e8-8c1a-ce804bf4c65f.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/45851947-51d4f180-bd0b-11e8-8c1a-ce804bf4c65f.png" alt="image" loading="lazy"></p>
 <p>Clicking into the changeset above, and digging into the <strong>Change set input section</strong> we see the same values we saw under Stackery&rsquo;s Environment section.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/45901548-489e6000-bdb1-11e8-9f01-e8053bb7a81b.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/45901548-489e6000-bdb1-11e8-9f01-e8053bb7a81b.png" alt="image" loading="lazy"></p>
 <p>Digging further into <strong>Changes</strong> section, we see a list of proposed changes that exist in the changeset, ready to be executed.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/45901597-75527780-bdb1-11e8-8a57-125dc873c892.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/45901597-75527780-bdb1-11e8-8a57-125dc873c892.png" alt="image" loading="lazy"></p>
 <p>We can clearly see that an AWS:ApiGetway:RestAPI, a couple of AWS:Lambda:Function, a couple of AWS:IAM:Role, a couple of AWS:Lambda:Permission, an AWS:ApiGetway:Stage and AWS:ApiGetway:Deployment are proposed to be created. You can look at other things like the Details of the changes, and the CF template used to create the changeset.</p>
 <p>Moment of truth - let&rsquo;s <strong>Execute</strong> the proposed changeset from the CloudFormation Console. After a confirmation popup, the changeset is executed.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/45852366-792cbe00-bd0d-11e8-8c5c-21869eb17e72.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/45852366-792cbe00-bd0d-11e8-8c5c-21869eb17e72.png" alt="image" loading="lazy"></p>
 <p>The above screen tells me that there were no errors and the stack is deployed successfully. If you are curious to see the final AWS SAM <code>template.yaml</code> file, that is the basis for the application we built, you can have look <a href="https://github.com/rupakg/hello-world-stackery/blob/master/template.yaml">here</a>.</p>
 <h2 id="running-the-application">Running the Application</h2>
 <p>Back on the Stackery site, we see a new tab on the left-hand side appear named <strong>Deployments</strong>. And, on the right-hand side, the application diagram has been updated with familiar AWS Lambda metrics.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/45852423-c315a400-bd0d-11e8-8d79-8cf2aaadebfa.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/45852423-c315a400-bd0d-11e8-8d79-8cf2aaadebfa.png" alt="image" loading="lazy"></p>
 <p>Clicking on the <strong>/GET endpoint</strong> inside the <strong>Api component</strong>, take note of the <strong>Stage Location</strong>, which is the url for our application.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/45852607-a5950a00-bd0e-11e8-93cc-3b56cdd02404.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/45852607-a5950a00-bd0e-11e8-93cc-3b56cdd02404.png" alt="image" loading="lazy"></p>
 <p>The display also features the ARN and links to Metrics &amp; Logs.</p>
 <p>Clicking on the url takes us to our deployed application.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/45901662-b64a8c00-bdb1-11e8-825b-5f016f76cf16.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/45901662-b64a8c00-bdb1-11e8-825b-5f016f76cf16.png" alt="image" loading="lazy"></p>
 <p>Hurray! We have our first serverless application built visually with Stackery, using a simple to use boilerplate template.</p>
 <p>You can access the full <a href="https://github.com/rupakg/hello-world-stackery">code for the hello-world-stackery</a> project that we built in this blog post.</p>
 <p>Before you start building your own applications, you can try out the awesome tutorials to build a <a href="https://docs.stackery.io/docs/tutorials/serverless-form-tutorial/">Simple Serverless Web application</a> or building a <a href="https://docs.stackery.io/docs/tutorials/cron-job-tutorial/">Serverless Cron Job</a> application, using the detailed instructions provided on the Stackery documentation site.</p>

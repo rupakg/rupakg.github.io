@@ -73,7 +73,7 @@
 
 <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.825b250f5d580e2efd7c302fdaa35608b3e067320ed75549ab09fb9845a848e4.css">
+<link rel="stylesheet" href="/css/site.min.79b5e4fd86be3b12615e883a93cde9e116b6c39b3fb4b024959bfcb07df4f28e.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
 <link rel="stylesheet" href="/css/print.min.cb0ec49620ed31a5117026fb5b156c3567edc039503053fe3a7256c81e298fb5.css" media="print">
 
@@ -340,19 +340,19 @@ Credit: swagger.io</p>
 <h4 id="create-or-import-an-api">Create or Import an API</h4>
 <p>Although you can design your API in SwaggerHub from scratch, we will be creating our sample API using the <a href="https://petstore.swagger.io/">Petstore API</a> template to save some cycles.</p>
 <p>Let&rsquo;s create a new API by clicking on <strong>Create New</strong> -&gt; <strong>Create New API</strong> menu item, as shown below:</p>
-<p><img src="https://user-images.githubusercontent.com/8188/46311198-66c54680-c58f-11e8-9dba-c36d46a2a776.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/46311198-66c54680-c58f-11e8-9dba-c36d46a2a776.png" alt="image" loading="lazy"></p>
 <p><strong>Note</strong>: You can also import an existing API by specifying the path or URL to your API JSON or YAML spec, or browse to select a local file. Use the <strong>Import and Document API</strong> menu item.</p>
 <p>Next, pick the <code>Petstore</code> template, give a name <code>Demo-Petstore</code> and leave everything else as default. Click the <strong>Create API</strong> button.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/46311460-421d9e80-c590-11e8-982a-9a17db4adbe5.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/46311460-421d9e80-c590-11e8-982a-9a17db4adbe5.png" alt="image" loading="lazy"></p>
 <p><strong>Note</strong>: API Auto Mocking integration creates and maintains a mock of your API using the static responses defined in your spec. You can read about the <a href="https://app.swaggerhub.com/help/integrations/api-auto-mocking">Auto-Mocking feature</a> in detail.</p>
 <p>The next page is the <strong>Design View</strong> and it is a bit busy. But it is a gold mine. Let&rsquo;s review what we got.</p>
 <h4 id="the-api-design-view">The API Design View</h4>
 <p>The API Design View shows information about your API.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/46380453-4caf6500-c670-11e8-9502-5682290fafde.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/46380453-4caf6500-c670-11e8-9502-5682290fafde.png" alt="image" loading="lazy"></p>
 <p>The left-hand side column shows a searchable list of API methods, that you can click on to see the specs in the middle column. The API methods are grouped by categories - Pet, Store, and User in our case. This view also lists the object models that our API spec defines. If you click on a model, you can see the model definition in the middle column.</p>
 <p>The middle column shows the full API specs that include the basic info., the method paths, the security definitions, and the model definitions.</p>
 <p>The right-hand side column is the API Docs for the Petstore API we just created. You can view it in full screen by clicking on <strong>Preview Docs</strong> menu as shown below:</p>
-<p><img src="https://user-images.githubusercontent.com/8188/46312196-5e223f80-c592-11e8-9fb4-87255c4883f5.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/46312196-5e223f80-c592-11e8-9fb4-87255c4883f5.png" alt="image" loading="lazy"></p>
 <p>The Swagger API Docs are not only verbose documentation of the API but they are also an interactive playground to test your APIs. We will learn about that in the testing section later.</p>
 <h4 id="standardization">Standardization</h4>
 <p>To have a consistent and standard for all APIs within an organization, it is important to have an org-wide style guide of conventions while creating API specs.</p>
@@ -361,7 +361,7 @@ Credit: swagger.io</p>
 <p>After designing the API, SwaggerHub allows for the server and client code generation, and interactive documentation.</p>
 <h4 id="code-generation">Code Generation</h4>
 <p>To test our API locally, SwaggerHub can generate server stub code in many languages. In our case, let&rsquo;s generate a server stub for NodeJS, as shown below:</p>
-<p><img src="https://user-images.githubusercontent.com/8188/46375646-f9361a80-c661-11e8-8777-bb838c06f5aa.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/46375646-f9361a80-c661-11e8-8777-bb838c06f5aa.png" alt="image" loading="lazy"></p>
 <p>A file named <code>nodejs-server-server-generated.zip</code> will be downloaded to your local machine. Let&rsquo;s unzip the zip file and review the contents. Here are all the files that came with it:</p>
 <pre><code>├── nodejs-server-server-generated
 │   ├── README.md
@@ -388,7 +388,7 @@ Credit: swagger.io</p>
 <pre><code>open http://localhost:8080/docs
 </code></pre>
 <p>​
-​<img src="https://user-images.githubusercontent.com/8188/46378276-17534900-c669-11e8-9bba-0dc3226d191e.png" alt="image">
+​<img src="https://user-images.githubusercontent.com/8188/46378276-17534900-c669-11e8-9bba-0dc3226d191e.png" alt="image" loading="lazy">
 ​
 ​​And, we have a local API server running with the full interactive API documentation. The server exposes a very similar interface to SwaggerHub. But, the local server code can be updated with custom implementation for further testing.
 ​​

@@ -75,7 +75,7 @@
 
 <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.825b250f5d580e2efd7c302fdaa35608b3e067320ed75549ab09fb9845a848e4.css">
+<link rel="stylesheet" href="/css/site.min.79b5e4fd86be3b12615e883a93cde9e116b6c39b3fb4b024959bfcb07df4f28e.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
 <link rel="stylesheet" href="/css/print.min.cb0ec49620ed31a5117026fb5b156c3567edc039503053fe3a7256c81e298fb5.css" media="print">
 
@@ -323,7 +323,7 @@
     <p>I had a bad dream&hellip; a disturbing one&hellip;</p>
 <p>I plugged an AI agent into a production internal API. The API had been running in production for many years. Solid REST design, reasonable error handling, decent OpenAPI coverage. By every measure we used when we built it, it was a good API.</p>
 <p><strong>The agent broke it in about four minutes.</strong></p>
-<p><img src="/img/hero_designing-backends-for-ai-agents.jpg" alt="header image">
+<p><img src="/img/hero_designing-backends-for-ai-agents_hu_8646acf2fdf1070a.webp" srcset="/img/hero_designing-backends-for-ai-agents_hu_8646acf2fdf1070a.webp 750w, /img/hero_designing-backends-for-ai-agents_hu_87ecc16aae65120a.webp 1024w" sizes="(min-width: 48em) 44rem, calc(100vw - 3rem)" width="1024" height="1024" alt="header image">
 <em>[The AI agent that broke the API]</em></p>
 <p>Not catastrophically: no data corruption, no cascading failures. But the agent got stuck in a retry loop on a vague <code>400 Bad Request</code> that gave it no signal about what was actually wrong. It hit the same endpoint nine times in sixty seconds. It called a <code>POST /transfer</code> endpoint twice because the first call timed out and it had no way of knowing whether the operation had actually gone through. It hallucinated a query parameter that appeared in some of our other endpoints but not this one, and when it got back a <code>404</code>, it concluded the entire resource didn&rsquo;t exist rather than that it had called the endpoint wrong.</p>
 <p>None of these things would have happened with a human developer at the keyboard. A human reads the error message and looks up the docs. A human waits before retrying when they&rsquo;re not sure if a write went through. A human notices the pattern and adapts. The agent just executed, and in doing so, it exposed every assumption we&rsquo;d quietly baked into the API over the years, assumptions that only worked because a human was on the other end.</p>

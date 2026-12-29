@@ -75,7 +75,7 @@
 
 <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.825b250f5d580e2efd7c302fdaa35608b3e067320ed75549ab09fb9845a848e4.css">
+<link rel="stylesheet" href="/css/site.min.79b5e4fd86be3b12615e883a93cde9e116b6c39b3fb4b024959bfcb07df4f28e.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
 <link rel="stylesheet" href="/css/print.min.cb0ec49620ed31a5117026fb5b156c3567edc039503053fe3a7256c81e298fb5.css" media="print">
 
@@ -342,57 +342,57 @@ npm run dev
 <p>So, to get started I selected a portion of the code and hit [CMD + K] to let Cursor analyze the code and show me a prompt. In the prompt I wrote:</p>
 <p>💬 <strong>Prompt</strong>: <em>Put the Todo List and the “Stay organized and productive” items to the center of the screen. Move Manage Categories to the next line and right align it.</em></p>
 <p>Cursor suggested the changes and showed a diff of the code as shown below.</p>
-<p><img src="https://github.com/user-attachments/assets/2b0f2794-a7fb-4d22-8f5d-eb70356912e9" alt="image"></p>
+<p><img src="https://github.com/user-attachments/assets/2b0f2794-a7fb-4d22-8f5d-eb70356912e9" alt="image" loading="lazy"></p>
 <p>The suggested change was made correctly and the preview below shows it in action.</p>
-<p><img src="https://github.com/user-attachments/assets/d66d02bc-4e62-4335-adf4-d435b296d6ca" alt="image"></p>
+<p><img src="https://github.com/user-attachments/assets/d66d02bc-4e62-4335-adf4-d435b296d6ca" alt="image" loading="lazy"></p>
 <p>I clicked “Accept”, to accept the suggested code changes.</p>
 <p>🫴🏼 <strong>Takeaway</strong>: I like the intuitive and simple interface to prompt an edit, verify changes and accept them.</p>
 <h2 id="feature-change-the-color-of-a-button">Feature: Change the color of a button</h2>
 <p>💬 <strong>Prompt</strong>: <em>Change the Add Category button to the blue color in the theme.</em></p>
 <p>At first, Cursor suggested to add a <code>variant=”default”</code> attribute assuming that it will use the primary blue color.</p>
-<p><img src="https://github.com/user-attachments/assets/1c11677d-2b25-4c1b-aa13-f312f90e18b8" alt="image"></p>
+<p><img src="https://github.com/user-attachments/assets/1c11677d-2b25-4c1b-aa13-f312f90e18b8" alt="image" loading="lazy"></p>
 <p>❌ But, that suggested change did not work. So, I told cursor that it did not work. So, a new change was suggested.</p>
-<p><img src="https://github.com/user-attachments/assets/ac52b8c0-735b-4e4a-aa0f-d1ad76c4cc6b" alt="image"></p>
+<p><img src="https://github.com/user-attachments/assets/ac52b8c0-735b-4e4a-aa0f-d1ad76c4cc6b" alt="image" loading="lazy"></p>
 <p>✅ And, this time the suggested change worked!</p>
 <p>🫴🏼 <strong>Takeaway</strong>: Cursor will sometimes suggest code changes that will not work, but it can re-analyze the code and make new suggestions.</p>
 <h2 id="feature-add-a-color-theme">Feature: Add a color theme</h2>
 <p>I wanted to check if there is a color theme defined, so that the app can have a consistent look. I wanted to explore Cursor’s feature to chat with the code base.</p>
 <p>💬 <strong>Prompt</strong>: <em>Does the code base have a color theme defined?</em></p>
 <p>Here is what Cursor chat responded with. Pretty easy to understand explanation, reasoning and gives me an action to perform.</p>
-<p><img src="https://github.com/user-attachments/assets/6821c374-922f-43bb-af1c-2c5045e297c1" alt="image"></p>
+<p><img src="https://github.com/user-attachments/assets/6821c374-922f-43bb-af1c-2c5045e297c1" alt="image" loading="lazy"></p>
 <p>I dragged the <code>tailwind.config.ts</code> and the <code>globals.css files</code>, and Cursor gave me a suggestion after analyzing these files.</p>
-<p><img src="https://github.com/user-attachments/assets/975c58af-5940-44d6-899c-a57b1353af1b" alt="image"></p>
+<p><img src="https://github.com/user-attachments/assets/975c58af-5940-44d6-899c-a57b1353af1b" alt="image" loading="lazy"></p>
 <p>✅ I accepted the changes and the app looks good.</p>
 <p>🫴🏼 <strong>Takeaway</strong>: Cursor will ask for files that it can analyze to answer questions about your code. It will then suggest changes to your code.</p>
 <h2 id="fixing-errors">Fixing Errors</h2>
 <p>❌ But, I noticed that when I refresh the “Manage Categories” screen, I get some errors.</p>
-<p><img src="https://github.com/user-attachments/assets/c08e62be-68fa-4224-a9ea-857dd98c7853" alt="image"></p>
+<p><img src="https://github.com/user-attachments/assets/c08e62be-68fa-4224-a9ea-857dd98c7853" alt="image" loading="lazy"></p>
 <p>Let’s fix these errors using Cursor’s help.</p>
 <p>💬 <strong>Prompt</strong>: I am getting these errors on refreshing the Manage Categories screen.</p>
 <p><code>Unhandled Runtime Error Error: Hydration failed because the initial UI does not match what was rendered on the server. Warning: Expected server HTML to contain a matching &lt;div&gt; in &lt;div&gt;. See more info here: https://nextjs.org/docs/messages/react-hydration-error</code></p>
 <p>Cursor gave a reasoning for the error and then suggested a fix outlining the changes that it is suggesting.</p>
-<p><img src="https://github.com/user-attachments/assets/51d96f77-7720-47b7-907a-c3060909d887" alt="image">
-<img src="https://github.com/user-attachments/assets/94ccac8a-2fd0-46fd-9b15-3573f73110eb" alt="image"></p>
+<p><img src="https://github.com/user-attachments/assets/51d96f77-7720-47b7-907a-c3060909d887" alt="image" loading="lazy">
+<img src="https://github.com/user-attachments/assets/94ccac8a-2fd0-46fd-9b15-3573f73110eb" alt="image" loading="lazy"></p>
 <p>✅ After I accepted the changes, and the errors went away.</p>
 <p>🫴🏼 <strong>Takeaway</strong>: Code changes and other suggestions may cause runtime errors. Always make sure to test the app with the latest code changes. Cursor can definitely help to analyze and fix those errors.</p>
 <h2 id="feature-add-filter-by-category">Feature: Add filter by category</h2>
 <p>💬 <strong>Prompt</strong>: <em>Add a feature to filter by category. Add a dropdown for selecting categories and a label &ldquo;Category&rdquo;. It should be put next to the existing filters.</em></p>
-<p><img src="https://github.com/user-attachments/assets/d0201cbe-f873-4bcf-a9c7-463a12b295f3" alt="image">
-<img src="https://github.com/user-attachments/assets/c0e39b9d-c5e1-4cf3-ab2b-27d799b3fc9a" alt="image"></p>
+<p><img src="https://github.com/user-attachments/assets/d0201cbe-f873-4bcf-a9c7-463a12b295f3" alt="image" loading="lazy">
+<img src="https://github.com/user-attachments/assets/c0e39b9d-c5e1-4cf3-ab2b-27d799b3fc9a" alt="image" loading="lazy"></p>
 <p>I asked Cursor to suggest the necessary code changes to the parent and other components. I dragged in the parent  <code>TodoApp.tsx</code> file for it to analyze.</p>
 <p>💬 <strong>Prompt</strong>: <em>Make the necessary changes.</em></p>
-<p><img src="https://github.com/user-attachments/assets/ec370806-fba6-4f9b-b208-a0f3136f64c6" alt="image">
-<img src="https://github.com/user-attachments/assets/4c5a6c1a-6552-4efd-9bae-4b6d1fee949d" alt="image">
-<img src="https://github.com/user-attachments/assets/e7adb347-6f59-4730-a537-b45d62988fa9" alt="image"></p>
+<p><img src="https://github.com/user-attachments/assets/ec370806-fba6-4f9b-b208-a0f3136f64c6" alt="image" loading="lazy">
+<img src="https://github.com/user-attachments/assets/4c5a6c1a-6552-4efd-9bae-4b6d1fee949d" alt="image" loading="lazy">
+<img src="https://github.com/user-attachments/assets/e7adb347-6f59-4730-a537-b45d62988fa9" alt="image" loading="lazy"></p>
 <p>With the new filter for categories implemented, here is how it looks:</p>
-<p><img src="https://github.com/user-attachments/assets/4a2f24b3-267e-4adf-bd30-c3d1febaa31d" alt="image">
-<img src="https://github.com/user-attachments/assets/f4140770-6aea-47de-b918-2648adff3623" alt="image"></p>
+<p><img src="https://github.com/user-attachments/assets/4a2f24b3-267e-4adf-bd30-c3d1febaa31d" alt="image" loading="lazy">
+<img src="https://github.com/user-attachments/assets/f4140770-6aea-47de-b918-2648adff3623" alt="image" loading="lazy"></p>
 <p>❌ I quickly realized that there was an issue. After the filtering by category feature was added, the existing todo items that I had added, vanished.</p>
-<p><img src="https://github.com/user-attachments/assets/832ede44-f0d4-4891-a303-e78c66a2c616" alt="image"></p>
+<p><img src="https://github.com/user-attachments/assets/832ede44-f0d4-4891-a303-e78c66a2c616" alt="image" loading="lazy"></p>
 <p>So, asked Cursor to investigate.</p>
 <p>💬 <strong>Prompt</strong>: <em>These changes are making the existing todo items that were added to vanish.</em></p>
-<p><img src="https://github.com/user-attachments/assets/c2b0cff0-3167-49f1-84c5-38d41639079c" alt="image">
-<img src="https://github.com/user-attachments/assets/8249ab7b-7dd3-4a92-a71a-6099b543bd72" alt="image"></p>
+<p><img src="https://github.com/user-attachments/assets/c2b0cff0-3167-49f1-84c5-38d41639079c" alt="image" loading="lazy">
+<img src="https://github.com/user-attachments/assets/8249ab7b-7dd3-4a92-a71a-6099b543bd72" alt="image" loading="lazy"></p>
 <p>✅ On further testing, the issues were fixed and the existing todo items were not wiped off anymore.</p>
 <p>🫴🏼 <strong>Takeaway</strong>: Thoroughly test your app for functional issues and/or regression bugs after code refactoring. Code changes can have unwanted consequences.</p>
 <p>I could have kept going but I think I have demonstrated the power of iterative development for adding features, asking questions about the code, fixing errors and getting suggestions about the code base from Cursor.</p>

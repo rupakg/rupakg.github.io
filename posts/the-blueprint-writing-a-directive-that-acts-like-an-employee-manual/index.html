@@ -75,7 +75,7 @@
 
 <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.825b250f5d580e2efd7c302fdaa35608b3e067320ed75549ab09fb9845a848e4.css">
+<link rel="stylesheet" href="/css/site.min.79b5e4fd86be3b12615e883a93cde9e116b6c39b3fb4b024959bfcb07df4f28e.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
 <link rel="stylesheet" href="/css/print.min.cb0ec49620ed31a5117026fb5b156c3567edc039503053fe3a7256c81e298fb5.css" media="print">
 
@@ -345,7 +345,7 @@
 <p><strong>Layer 2 is Orchestration.</strong> This is Claude acting as the intelligent decision-maker. Not doing the work. Making routing decisions. Reading the directive, calling the right agents in the right order, handling errors, checking for edge cases. Claude&rsquo;s job at this layer is judgment, not execution. And because judgment is exactly what probabilistic systems are good at, this layer works.</p>
 <p><strong>Layer 3 is Execution.</strong> The actual work gets done by Claude subagents and Python scripts. Subagents handle AI-powered tasks: research, writing, publishing. Python scripts handle deterministic operations: date calculations, Notion API calls, hero image compositing. The split is intentional. AI does what AI is good at. Deterministic code does what deterministic code is good at.</p>
 <p>The insight that ties it together: <strong>push complexity into deterministic code so Claude focuses on decision-making.</strong> Every rule you move out of a runtime prompt and into a directive or a script is a rule that will be enforced the same way every single time.</p>
-<p><img src="/img/part1-3layer-architecture.svg" alt="The 3-Layer Architecture"></p>
+<p><img src="/img/part1-3layer-architecture.svg" alt="The 3-Layer Architecture" loading="lazy"></p>
 <p><em>[The 3-Layer Architecture]</em></p>
 <hr>
 <h2 id="deep-dive-what-s-actually-in-the-newsletter-directive">Deep Dive: What&rsquo;s Actually in the Newsletter Directive</h2>
@@ -359,7 +359,7 @@
 <p><strong>Edge cases.</strong> What to do on a slow news week. What to do when a major story breaks mid-week. What to do when a story fits two categories equally. These aren&rsquo;t hypothetical. They&rsquo;re documented because they happened.</p>
 <p><strong>Excluded sources.</strong> Bloomberg, Forbes, Reuters, individual LinkedIn posts (unless from a verified author). Listed explicitly because &ldquo;use reputable sources&rdquo; is too vague to enforce.</p>
 <p><strong>Tone and voice guidelines.</strong> The directive points to two separate files: <code>directives/output-styles/executive.md</code> for newsletter tone, and <code>directives/output-styles/mytonevoice.md</code> for the blog posts. The researcher and writer agents read these before they produce any output.</p>
-<p><img src="/img/part1-directive-anatomy.svg" alt="Anatomy of a Directive"></p>
+<p><img src="/img/part1-directive-anatomy.svg" alt="Anatomy of a Directive" loading="lazy"></p>
 <p><em>[Anatomy of a Directive]</em></p>
 <hr>
 <h2 id="the-living-document-principle">The Living Document Principle</h2>

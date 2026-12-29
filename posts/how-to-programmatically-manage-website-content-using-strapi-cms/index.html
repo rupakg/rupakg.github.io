@@ -72,7 +72,7 @@
 
 <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.825b250f5d580e2efd7c302fdaa35608b3e067320ed75549ab09fb9845a848e4.css">
+<link rel="stylesheet" href="/css/site.min.79b5e4fd86be3b12615e883a93cde9e116b6c39b3fb4b024959bfcb07df4f28e.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
 <link rel="stylesheet" href="/css/print.min.cb0ec49620ed31a5117026fb5b156c3567edc039503053fe3a7256c81e298fb5.css" media="print">
 
@@ -516,7 +516,7 @@ tree -L 3 -I node_modules
 ✔  ++ /api/homepage/routes/homepage.js
 </code></pre>
 <p>Now that the <code>Homepage</code> single content type is created, let&rsquo;s go back to the Strapi Dashboard Admin UI site and verify that it was created as we needed.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/218310728-f183fa1b-342a-4fd2-bb18-88c507f27e5d.png" alt="The Homepage single content type with all its attributes">
+<p><img src="https://user-images.githubusercontent.com/8188/218310728-f183fa1b-342a-4fd2-bb18-88c507f27e5d.png" alt="The Homepage single content type with all its attributes" loading="lazy">
 <em>The <code>Homepage</code> single content type with all its attributes</em></p>
 <h3 id="creating-a-bookshelf-collection-content-type">Creating a &ldquo;Bookshelf&rdquo; collection content type</h3>
 <p>The bookshelf page will display a list of shelves which in turn will have a list of books.  So we will define a <code>collection</code> content type named <code>Bookshelf</code>. The collection content type <code>Bookshelf</code> will have these attributes: <code>name</code>, and <code>description</code>.</p>
@@ -550,7 +550,7 @@ tree -L 3 -I node_modules
 ✔  ++ /api/bookshelf/routes/bookshelf.js
 </code></pre>
 <p>Now that the <code>Bookshelf</code> collection content type is created, let&rsquo;s go back to the Strapi Dashboard Admin UI site and verify that it was created as we needed.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/218311163-d5ec7a06-1957-4e99-9126-99721698c038.png" alt="The Bookshelf collection content type with all its attributes">
+<p><img src="https://user-images.githubusercontent.com/8188/218311163-d5ec7a06-1957-4e99-9126-99721698c038.png" alt="The Bookshelf collection content type with all its attributes" loading="lazy">
 <em>The <code>Bookshelf</code> collection content type with all its attributes</em></p>
 <h3 id="review-auto-generated-code">Review auto-generated code</h3>
 <p>Now that we created the <code>Homepage</code> and <code>Bookshelf</code> content types, let&rsquo;s review the code that Strapi CLI generated automatically for us.</p>
@@ -714,7 +714,7 @@ src/api
 <li>Check the <strong>delete</strong> and <strong>update</strong> checkboxes.</li>
 <li>Click <strong>Save</strong>.</li>
 </ol>
-<p><img src="https://user-images.githubusercontent.com/8188/218317300-24618c94-a5a0-4a3a-a0e0-5205293fc0ba.png" alt="Setting roles and permissions for the Authenticated role for the Bookshelf content type">
+<p><img src="https://user-images.githubusercontent.com/8188/218317300-24618c94-a5a0-4a3a-a0e0-5205293fc0ba.png" alt="Setting roles and permissions for the Authenticated role for the Bookshelf content type" loading="lazy">
 <em>Setting roles and permissions for the Authenticated role for the Bookshelf content type</em></p>
 <p>Follow the steps below to give selected permissions to the <strong>Public</strong> role:</p>
 <ol>
@@ -728,7 +728,7 @@ src/api
 <li>Check the <strong>find</strong> checkbox.</li>
 <li>Click <strong>Save</strong>.</li>
 </ol>
-<p><img src="https://user-images.githubusercontent.com/8188/218317871-6024ca57-5a58-47a2-b00d-840c259623ef.png" alt="image">
+<p><img src="https://user-images.githubusercontent.com/8188/218317871-6024ca57-5a58-47a2-b00d-840c259623ef.png" alt="image" loading="lazy">
 <em>Setting roles and permissions for the Public role for the Bookshelf content type</em></p>
 <h3 id="create-users-with-roles">Create users with roles</h3>
 <p>Strapi allows different roles for different access control for users to access content data. It allows a <strong>Public</strong> role for public access and an <strong>Authenticated</strong> role for authenticated access.</p>
@@ -791,7 +791,7 @@ src/api
 }
 </code></pre>
 <p>You can verify that the two users got created by going to the Strapi Dashboard Admin UI.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/218321951-bedc49e3-4c36-402d-b8a7-2b6ab37b3ac8.png" alt="Registered users Bob and Alice created">
+<p><img src="https://user-images.githubusercontent.com/8188/218321951-bedc49e3-4c36-402d-b8a7-2b6ab37b3ac8.png" alt="Registered users Bob and Alice created" loading="lazy">
 <em>Registered users Bob and Alice created</em></p>
 <blockquote>
 <p>To get in-depth details of using the Strapi Dashboard Admin UI to manage content, please check out my article on <a href="/posts/how-to-create-a-strapi-cms-app-to-manage-content/">How to create a Strapi CMS app to manage content</a>.</p>
@@ -961,7 +961,7 @@ curl -X POST http://localhost:1337/api/bookshelves \
 </code></pre>
 <p><strong>Note</strong>: <strong>This above call does not work. Or at least I could not get it to work</strong>.</p>
 <p>For that reason, I used the Strapi Dashboard Admin UI to associate the bookshelves to the homepage.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/218335612-11dda036-0d4e-4306-8199-26a9dd54870c.png" alt="Associating the bookshelves to the homepage">
+<p><img src="https://user-images.githubusercontent.com/8188/218335612-11dda036-0d4e-4306-8199-26a9dd54870c.png" alt="Associating the bookshelves to the homepage" loading="lazy">
 <em>Associating the bookshelves to the homepage</em></p>
 <h3 id="consuming-data-including-relations">Consuming data including relations</h3>
 <p>Let&rsquo;s verify that the relations have been set properly:</p>

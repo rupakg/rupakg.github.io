@@ -74,7 +74,7 @@ From that idea, we are happy to announce our latest project, Lorry.io, a docker-
 
 <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.825b250f5d580e2efd7c302fdaa35608b3e067320ed75549ab09fb9845a848e4.css">
+<link rel="stylesheet" href="/css/site.min.79b5e4fd86be3b12615e883a93cde9e116b6c39b3fb4b024959bfcb07df4f28e.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
 <link rel="stylesheet" href="/css/print.min.cb0ec49620ed31a5117026fb5b156c3567edc039503053fe3a7256c81e298fb5.css" media="print">
 
@@ -331,19 +331,19 @@ From that idea, we are happy to announce our latest project, Lorry.io, a docker-
 </blockquote>
 <p>You can also create a <code>docker-compose.yml</code> file from scratch or see some examples of good and bad <code>docker-compose.yml</code> files. Once editing is complete the file can easily be copied, shared or downloaded.</p>
 <h2 id="the-lorry-workflow">The Lorry Workflow</h2>
-<p><img src="https://user-images.githubusercontent.com/8188/44745221-20cf1b80-aad5-11e8-8219-7fc9150f6ea1.png" alt="Lorry workflow">
+<p><img src="https://user-images.githubusercontent.com/8188/44745221-20cf1b80-aad5-11e8-8219-7fc9150f6ea1.png" alt="Lorry workflow" loading="lazy">
 <em>Lorry workflow</em></p>
 <h3 id="importing-a-yaml">Importing a YAML</h3>
 <p>If you are working on a &ldquo;Dockerized&rdquo; application, you probably already have a <code>docker-compose.yml</code> file that you use to run your app. In that case, you can use Lorry to import your YAML file either by pasting the contents of the file or uploading the file from your local machine.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/44745301-52e07d80-aad5-11e8-9675-d666dea24e2b.png" alt="Lorry import screen"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/44745301-52e07d80-aad5-11e8-9675-d666dea24e2b.png" alt="Lorry import screen" loading="lazy"></p>
 <p><em>Lorry import screen</em></p>
 <h3 id="validations">Validations</h3>
 <p>Once you import your YAML file, Lorry performs schema validations on it. The YAML file is then displayed with line numbers and visually broken up into service blocks corresponding to each service in your app. If Lorry finds any issues, it will highlight the appropriate lines with errors. If you get an error, check the info (i) icon to understand what&rsquo;s wrong. In cases where the file has warnings related to the format of the values entered by the user, a squiggly underline with a popup explaining the warning message is displayed.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/44745347-799eb400-aad5-11e8-97c1-1cf0fc93dc34.png" alt="Lorry code error"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/44745347-799eb400-aad5-11e8-97c1-1cf0fc93dc34.png" alt="Lorry code error" loading="lazy"></p>
 <p><em>Lorry code error</em></p>
 <h3 id="fixing-the-yaml">Fixing the YAML</h3>
 <p>After you have imported your YAML file and seen what Lorry has highlighted for you based on the validations, you can choose to edit the YAML file and fix the issues. You can edit one service block at a time by clicking the pencil icon from the action menu on the far right. You can also choose to delete the whole service block by clicking the delete (X) icon.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/44745398-a5219e80-aad5-11e8-8a81-6c7caed11e71.png" alt="Lorry Edit screen"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/44745398-a5219e80-aad5-11e8-8a81-6c7caed11e71.png" alt="Lorry Edit screen" loading="lazy"></p>
 <p><em>Lorry Edit screen</em></p>
 <p>Once you are in edit mode for a service block, you can see the errors with invalid keys highlighted in red. To fix the error, you can delete the key and its value by clicking the delete icon next to the item. You can add new key/value pairs by using the &lsquo;Add a key&rsquo; dropdown. You can also add a new sequence value to an existing key, by clicking the appropriate &lsquo;+ Add xxxxxx&rsquo; link underneath the sequence. After you have made all your edits, you can save your changes or cancel your changes if you change your mind.</p>
 <p>You can also look for help by hovering over the info icon for each key. In case of a service made from an image (as opposed to being built from source with the &lsquo;build&rsquo; key), Lorry provides a convenient feature to search for an image on the Docker Hub, and add it along with the appropriate tag.</p>
@@ -351,10 +351,10 @@ From that idea, we are happy to announce our latest project, Lorry.io, a docker-
 <p>To use the YAML file that was created, you can either export and download it locally, copy it to the clipboard or save it as a Github Gist. As part of saving the YAML as a Github Gist, Lorry also provides a link to the YAML file that you can share with your friends.</p>
 <h2 id="starting-from-scratch">Starting from scratch</h2>
 <p>If you are new to Docker or new to running apps with Docker Compose, it is likely that you don&rsquo;t have a <code>docker-compose.yml</code> file yet. No worries. Lorry lets you create a <code>docker-compose.yml</code> file from scratch. Just select that option form the homepage. You can add as many service blocks as you want and then go through the edit/validate workflow as usual.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/44745506-ea45d080-aad5-11e8-8651-e3c41bc94f86.png" alt="Creating a docker-compose.yml file from scratch"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/44745506-ea45d080-aad5-11e8-8651-e3c41bc94f86.png" alt="Creating a docker-compose.yml file from scratch" loading="lazy"></p>
 <p><em>Creating a docker-compose.yml file from scratch</em></p>
 <p>If you are still not comfortable to start on your own, we have included some samples on the home page, that will showcase some of the basic uses cases. Feel free to peruse those samples, modify them to your needs and get started.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/44745565-12cdca80-aad6-11e8-9512-8fc539ab5b18.png" alt="Selecting a sample template file"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/44745565-12cdca80-aad6-11e8-9512-8fc539ab5b18.png" alt="Selecting a sample template file" loading="lazy"></p>
 <p><em>Selecting a sample template file</em></p>
 <h2 id="bridging-the-gap-with-panamax">Bridging the gap with Panamax</h2>
 <p>If you have been using our flagship project <a href="http://panamax.io/">Panamax</a>, you will be delighted to hear that Lorry supports importing the Panamax templates that you have already created or the ones that are <a href="https://github.com/CenturyLinkLabs/panamax-public-templates">publicly</a> available. Just use the &lsquo;Import PMX Template&rsquo; tab in Lorry to import your PMX template file. Lorry will import the PMX template and convert it to a <code>docker-compose.yml</code> file, ready for use.</p>

@@ -72,7 +72,7 @@
 
 <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.825b250f5d580e2efd7c302fdaa35608b3e067320ed75549ab09fb9845a848e4.css">
+<link rel="stylesheet" href="/css/site.min.79b5e4fd86be3b12615e883a93cde9e116b6c39b3fb4b024959bfcb07df4f28e.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
 <link rel="stylesheet" href="/css/print.min.cb0ec49620ed31a5117026fb5b156c3567edc039503053fe3a7256c81e298fb5.css" media="print">
 
@@ -344,14 +344,14 @@ $ panamax init
 <p><strong>Fig 1</strong>: <em>Application details screen in Panamax showing WordPress app</em></p>
 <p>To be able to view our applications running inside the host VM, we need to forward the port(s) for our application. You can view instructions on <a href="https://github.com/CenturyLinkLabs/panamax-ui/wiki/How-To%3A-Port-Forwarding-on-VirtualBox#port-forwarding-via-the-terminal-window">port forwarding</a> on our wiki.</p>
 <p>Let&rsquo;s make sure the application is running and we can browse to the WordPress admin screen at <code>http://localhost:8997</code> (assumption being you forwarded port 8080 to 8997).</p>
-<p><img src="https://user-images.githubusercontent.com/8188/44743664-1b6fd200-aad1-11e8-8cc4-fdb1993c1227.png" alt="WordPress admin screen setup Here we can configure the required fields and get WordPress installed. We have a few themes and plugins installed by default, but we would like to add our own"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/44743664-1b6fd200-aad1-11e8-8cc4-fdb1993c1227.png" alt="WordPress admin screen setup Here we can configure the required fields and get WordPress installed. We have a few themes and plugins installed by default, but we would like to add our own" loading="lazy"></p>
 <p><strong>Fig 2</strong>: <em>WordPress admin screen setup Here we can configure the required fields and get WordPress installed. We have a few themes and plugins installed by default, but we would like to add our own</em></p>
-<p><img src="https://user-images.githubusercontent.com/8188/44743728-4c500700-aad1-11e8-8c28-c2d91598b9e2.png" alt="WordPress admin screen showing themes">
-<img src="https://user-images.githubusercontent.com/8188/44743757-5ffb6d80-aad1-11e8-8404-953de66847ec.png" alt="WordPress admin screen showing plugins"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/44743728-4c500700-aad1-11e8-8c28-c2d91598b9e2.png" alt="WordPress admin screen showing themes" loading="lazy">
+<img src="https://user-images.githubusercontent.com/8188/44743757-5ffb6d80-aad1-11e8-8404-953de66847ec.png" alt="WordPress admin screen showing plugins" loading="lazy"></p>
 <p><strong>Fig 3</strong>: <em>WordPress admin screen showing themes and plugins</em></p>
 <h3 id="the-lay-of-the-land">The lay of the land</h3>
 <p>To understand the different realms of our application and code, we need to understand how they are mapped across different layers.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/44743853-9c2ece00-aad1-11e8-93b0-86e85712e79e.png" alt="Mapping of folders in Mac/host VM/containers"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/44743853-9c2ece00-aad1-11e8-93b0-86e85712e79e.png" alt="Mapping of folders in Mac/host VM/containers" loading="lazy"></p>
 <p><strong>Fig 4</strong>: <em>Mapping of folders in Mac/host VM/containers</em></p>
 <p>As shown in the above illustration, the code folder from the physical machine (Mac) is mapped and synced to the host VM (CoreOS) by Vagrant (See Vagrantfile later). Then the code folder from the host VM (CoreOS) is mapped to the folder inside the WP container by the volume mount (See &lsquo;Configuring the Application&rsquo; later).</p>
 <p><strong>The Mac (physical machine)</strong> Code Path: <code>/my/local/path/wp-content</code></p>
@@ -384,7 +384,7 @@ $ rm wordpress-3.9.1.tar.gz
 <p>Note, that the default Wordpress container has all the code that is necessary to run WordPress, but we are selectively replacing the contents of the <code>wp-content</code> folder from our working folder, so that we can change the code, without getting inside the container.</p>
 <h3 id="configuring-the-application">Configuring the application</h3>
 <p>Let&rsquo;s get back in Panamax and create a volume mount from our working folder at <code>/home/core/src/wordpress/app/wp-content</code> to the <code>/app/wp-content</code> folder inside the Wordpress container. See the screenshot below to see how to do that in Panamax.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/44744135-663e1980-aad2-11e8-9e4c-acfc2930a18c.png" alt="WordPress container details page with volume mount"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/44744135-663e1980-aad2-11e8-9e4c-acfc2930a18c.png" alt="WordPress container details page with volume mount" loading="lazy"></p>
 <p><strong>Fig 5</strong>: <em>WordPress container details page with volume mount</em></p>
 <p>Click on &lsquo;Save all changes&rsquo; to commit the change. You will notice that Panamax automatically detects the change and restarts the application. Wait until both of the containers are started.</p>
 <p><strong>Note</strong>: Since volume mounting a path on a container will override the contents from the mapped folders, if you do not have the corresponding folders mapped properly, your WordPress application will either not work or the themes/plugins will not show up properly.</p>
@@ -407,7 +407,7 @@ $ rm -rf twentytwelve
 $ rm -rf twentythirteen
 </code></pre>
 <p>Now, let&rsquo;s look at our Wordpress admin screens:</p>
-<p><img src="https://user-images.githubusercontent.com/8188/44744282-caf97400-aad2-11e8-9ff3-395125613355.png" alt="Theme showing up on WordPress app as you can see we have our new theme installed"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/44744282-caf97400-aad2-11e8-9ff3-395125613355.png" alt="Theme showing up on WordPress app as you can see we have our new theme installed" loading="lazy"></p>
 <p><strong>Fig 6</strong>: <em>Theme showing up on WordPress app as you can see we have our new theme installed</em></p>
 <h3 id="installing-a-plugin">Installing a plugin</h3>
 <p>I picked the <a href="http://wordpress.org/plugins/wp-mobile-detector/">WP Mobile Detector Mobile</a> plugin to be installed. Let&rsquo;s download and copy the theme over to the <code>wp-content/plugins</code> folder by:</p>
@@ -420,7 +420,7 @@ $ rm wp-mobile-detector.1.8.zip
 <pre><code>$ cd /home/core/src/wordpress/app/wp-content/plugins
 $ rm -rf hello.php
 </code></pre>
-<p><img src="https://user-images.githubusercontent.com/8188/44744365-fed49980-aad2-11e8-944d-dbed1cc34f6e.png" alt="Plugin showing up on Wordpress app Viola! We have our theme and plugin i.e. our custom code deployed to the containerized WordPress application running under Panamax"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/44744365-fed49980-aad2-11e8-944d-dbed1cc34f6e.png" alt="Plugin showing up on Wordpress app Viola! We have our theme and plugin i.e. our custom code deployed to the containerized WordPress application running under Panamax" loading="lazy"></p>
 <p><strong>Fig 7</strong>: <em>Plugin showing up on Wordpress app</em></p>
 <p>Viola! We have our theme and plugin i.e. our custom code deployed to the containerized WordPress application running under Panamax.</p>
 <h2 id="word-of-caution">Word of caution</h2>

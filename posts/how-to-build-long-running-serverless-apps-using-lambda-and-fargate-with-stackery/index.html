@@ -75,7 +75,7 @@
 
 <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.825b250f5d580e2efd7c302fdaa35608b3e067320ed75549ab09fb9845a848e4.css">
+<link rel="stylesheet" href="/css/site.min.79b5e4fd86be3b12615e883a93cde9e116b6c39b3fb4b024959bfcb07df4f28e.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
 <link rel="stylesheet" href="/css/print.min.cb0ec49620ed31a5117026fb5b156c3567edc039503053fe3a7256c81e298fb5.css" media="print">
 
@@ -383,7 +383,7 @@
 <p><strong>Feature Request</strong>: It would be really useful if Stackery Dashboard would include an option of creating a stack using a &ldquo;Blank Stack Template&rdquo;.</p>
 <h3 id="create-a-new-stack">Create a new stack</h3>
 <p>Log into Stackery, and click on the <strong>Create New Stack</strong> button. Then using the blank stack template url, create a new stack named <code>sls-video-processing-with-fargate</code>, as shown below:</p>
-<p><img src="https://user-images.githubusercontent.com/8188/46175123-ee9e0e80-c278-11e8-8f6a-b704c66ceaa0.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/46175123-ee9e0e80-c278-11e8-8f6a-b704c66ceaa0.png" alt="image" loading="lazy"></p>
 <p>You should have a stack with an empty design surface, and a new Github repo named <code>sls-video-processing-with-fargate</code>. After Stackery creates the stack, it creates the repo with an initial commit.</p>
 <h3 id="design">Design</h3>
 <p>We will need some components (AWS resources) that will make up our application and they are as follows:</p>
@@ -396,7 +396,7 @@
 </ul>
 <p><strong>Let&rsquo;s visually design the application</strong> using the Stackery Dashboard. Yes, that is the coolest part!</p>
 <p>We drag the appropriate components from the Stackery Resource palette to the Stackery Dashboard, so it looks like the following:</p>
-<p><img src="https://user-images.githubusercontent.com/8188/46177635-9cadb680-c281-11e8-9acf-d0c5a4ae7a4d.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/46177635-9cadb680-c281-11e8-9acf-d0c5a4ae7a4d.png" alt="image" loading="lazy"></p>
 <p>The stack has two <strong>Object Storage</strong> components (S3 Buckets), named <code>rg-stackery-video-files</code> and <code>rg-stackery-thumbnails</code> respectively. Note Stackery does not allow you to configure specific folders under a bucket so we will use two separate buckets for input and output files.</p>
 <h4 id="upload-docker-image-to-aws-ecr">Upload Docker Image to AWS ECR</h4>
 <p><strong>This step is optional and can be skipped if you want to use my docker image from DockerHub</strong>. You need this step ONLY if you want the docker image to be uploaded to AWS ECR Registry and use it in your Docker ECS Task.</p>
@@ -414,10 +414,10 @@ docker push &lt;repository-uri&gt;/docker-ffmpeg-thumb:latest
 <p>Now, you should have the docker image uploaded to AWS ECR.</p>
 <h4 id="configure-the-aws-fargate-task">Configure the AWS Fargate Task</h4>
 <p>I have the docker image <a href="https://github.com/rupakg/docker-ffmpeg-thumb">rupakg/docker-ffmpeg-thumb</a> on DockerHub and we will be using it in the DockerTask. The stack has a DockerTask component (ECS Fargate Task), named <code>stackery-video-to-thumb-task-def</code> and is configured as follows:</p>
-<p><img src="https://user-images.githubusercontent.com/8188/46176805-9b2ebf00-c27e-11e8-9100-f2e9335ca3d1.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/46176805-9b2ebf00-c27e-11e8-9100-f2e9335ca3d1.png" alt="image" loading="lazy"></p>
 <p><strong>Note</strong>: Based on your processing requirements, the values for <strong>CPU Units</strong> and <strong>Memory</strong> will need to be adjusted, or your task will fail.</p>
 <p>And, then we also add some <strong>Environment Variables</strong>, that will be used to customize the ECS Task definition. The use of environment variables enables us to keep the ECS Task definition pretty generic and customizable.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/46176820-a97cdb00-c27e-11e8-89a3-1c29b3647345.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/46176820-a97cdb00-c27e-11e8-89a3-1c29b3647345.png" alt="image" loading="lazy"></p>
 <p>The environment variables we added with their initial values are as follows:</p>
 <pre><code>AWS_REGION - us-east-1
 INPUT_VIDEO_FILE_URL - https://s3.amazonaws.com/your-s3-bucket-name/test.mp4
@@ -428,7 +428,7 @@ POSITION_TIME_DURATION - 00:01
 <p>These environment variables are used in the docker image to keep the functionality very customizable.</p>
 <p>Now let&rsquo;s add two Function components (Lambda Function) named <code>triggerOnUploadVideoStackery</code> with a <strong>Source Path</strong> of <code>src/triggerOnUploadVideoStackery</code> and <code>triggerOnThumbnailCreationStackery</code> with a <strong>Source Path</strong> of <code>triggerOnThumbnailCreationStackery</code> respectively. Set the <strong>Memory</strong> to <code>512</code> and leave the <strong>Timeout</strong> to its default value of <code>30</code>.</p>
 <p>Before we do anything else, let&rsquo;s <strong>commit</strong> the design to our underlying Github repo. Keep the default commit message or add your own.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/46177738-062dc500-c282-11e8-913f-d9fe1e8aa825.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/46177738-062dc500-c282-11e8-913f-d9fe1e8aa825.png" alt="image" loading="lazy"></p>
 <p><strong>Feature Request</strong>: I wish Stackery did not rearrange my layout of components after the commit. I would love an option where I can turn it off. 🙏</p>
 <p>Let&rsquo;s review what Stackery did for us here. Going back to the repo, you will see a commit <a href="https://github.com/rupakg/sls-video-processing-with-fargate/commit/305743031d5bc54b1d133020417c4447d56b5f2e">3057430</a> that shows you a diff of the changes. The commit consists of:</p>
 <ul>
@@ -447,14 +447,14 @@ POSITION_TIME_DURATION - 00:01
 <script src="https://gist.github.com/rupakg/52f98fb95e3a8fe8e495dbff9c2fd14d.js"></script>
 <h4 id="subscribing-to-s3-events">Subscribing to S3 events</h4>
 <p>We will now connect the S3 components to the Lambda function components which will tell Stackery that we want to trigger the functions using S3 events. It&rsquo;s as easy as just connecting the &lsquo;connection points&rsquo; at the edges of the components as shown below:</p>
-<p><img src="https://user-images.githubusercontent.com/8188/46178834-750d1d00-c286-11e8-8cb7-69ae9b694966.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/46178834-750d1d00-c286-11e8-8cb7-69ae9b694966.png" alt="image" loading="lazy"></p>
 <p>Let&rsquo;s commit the changes and look at the diff to see what magic Stackery did!</p>
 <p>You will see a new commit <a href="https://github.com/rupakg/sls-video-processing-with-fargate/commit/f231d92f82fa3814abf4ef6f11d148945530bc2e">f231d92</a> with the changes that were made. You will notice that just by connecting the S3 objects to thier respective functions, an <strong>Events</strong> section was added to the function in the <code>template.yaml</code> file that hooked up the <code>s3:ObjectCreated:*</code> and <code>s3:ObjectRemoved:*</code> events for the corresponding S3 buckets.</p>
 <p>Note that you can commit your design changes anytime to keep a nice commit log of changes and compare the diffs done to the <code>template.yaml</code> file. <strong>Infrastructure as code FTW!!!</strong></p>
 <h4 id="updating-the-code-directly">Updating the code directly</h4>
 <p>Stackery allows you the freedom to update any code directly and have it synced on the Dashboard. For example, on line 28 of the <code>template.yaml</code> file, the auto-generated configuration for the DockerTask has the ContainerDefinition Name as &lsquo;0&rsquo;. It is not a descriptive name so let&rsquo;s change that to <code>Name: video-to-thumb-container</code>. We will reference and use this name when we run the ECS Task later.</p>
 <p>Commit and push your changes. Since we updated the <code>template.yaml</code>file, let&rsquo;s go back to the Stackery Dashboard and you will notice that it recognizes that the code has changed. You will see this message:</p>
-<p><img src="https://user-images.githubusercontent.com/8188/46769321-6b89a900-ccb9-11e8-8e7f-d92d6740ddc2.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/46769321-6b89a900-ccb9-11e8-8e7f-d92d6740ddc2.png" alt="image" loading="lazy"></p>
 <p>Click <strong>refresh</strong> to sync with the latest commit. Note that Stackery allows you to work on feature branches as part of your development team workflow, all from within the Dashboard.</p>
 <h4 id="iam-policies-and-service-discovery">IAM Policies and Service Discovery</h4>
 <p>We want to secure our AWS resources so that we can let the different components talk to each other, but are secured from public access. Here are the permissions that we need:</p>
@@ -476,7 +476,7 @@ POSITION_TIME_DURATION - 00:01
 <p>One of the toughtest thing to do, is figuring out the set of permissions for access control. Stackery solves it in a very elegant way. Stackery has a concept of connections: <strong>solid wire</strong> and <strong>dotted wire</strong>. We saw an example of solid wire connections earlier, when we connected the S3 buckets with the Lambda functions.</p>
 <p>Another cool feature of Stackery&rsquo;s integration with git, is that we can take advantage of the usual development workflow of making changes in a feature branch and doing a pull request. Let&rsquo;s see it action.</p>
 <p>Before making any changes, click on the dropdown under <strong>Branch</strong> and select <strong>Create Branch&hellip;</strong> and give the branch a name <code>c1</code>. Now, let&rsquo;s connect the Lambda function <code>triggerOnUploadVideoStackery</code> to the Docker ECSTask. On the Dashboard, let&rsquo;s drag the connection point from the right-hand side of the function to the left-hand side connection point of the Docker ECSTask. You will notice that the connection is a dotted wire. Commit the changes.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/46834955-d5b65280-cd7a-11e8-9e73-6f77377a45e6.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/46834955-d5b65280-cd7a-11e8-9e73-6f77377a45e6.png" alt="image" loading="lazy"></p>
 <p>Head over to the github project, and create a new Pull Request from the commit. And you can see the changes that Stackery made to the <code>template.yaml</code>file. You can create the PR, and follow your company&rsquo;s code review and merge workflow.</p>
 <p>On review, we see three <a href="https://github.com/rupakg/sls-video-processing-with-fargate/pull/1/commits/0212df39fb566fcab4af304d593421d63352c42e">distinct changes</a> made to the <code>template.yaml</code> file. The first change is the addition of two policy statements were added that gives the Lambda function permissions to run the Docker ECSTask. The second change is addition of some environment variables that exposes the details of the Docker ECSTask to the Lambda function. The third change is the addition of a reference to the <code>DefaultVPCSubnets</code> that is used by the Docker ECSTask. The latter two changes are necessary data that is required to run the Docker ECSTask from within the Lambda function. We will see how these are used later in the post.</p>
 <p><strong>Note</strong>: Apart from seeing the changes in code, you can click on the Lambda function node on the Dashboard and see the changes there as well.</p>
@@ -488,7 +488,7 @@ POSITION_TIME_DURATION - 00:01
 <p>Before we move on, make sure to merge your PR, and then on the Dashboard switch back to the <code>master</code> branch to be in sync with the lastest code. I love the simplicity of the workflow and the ease of codifying the feature.</p>
 <h4 id="connecting-the-fargate-task-to-the-output-s3-bucket">Connecting the Fargate Task to the output S3 bucket</h4>
 <p>We will do all our changes in a new branch <code>c2</code>. Once you connect the right-hand side of the Docker ECSTask to the left-hand side of the <code>rg-stackery-thumbnails</code> S3 bucket, we will have a dotted wire connection.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/46836148-5034a180-cd7e-11e8-956a-9203d29192da.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/46836148-5034a180-cd7e-11e8-956a-9203d29192da.png" alt="image" loading="lazy"></p>
 <p>On review, we can see two <a href="https://github.com/rupakg/sls-video-processing-with-fargate/pull/2/commits/f5a704028c9ddf4fcbb01f733004f6f583397540">distinct changes</a> made to the <code>template.yaml</code> file. Two new environment variables for the S3 bucket is added to the Docker ECSTask. And, a new IAM policy is added to the Docker ECSTask IAM role to allow read/write access to the S3 bucket.</p>
 <p>By doing the above connection, we have achieved the following from the list above:</p>
 <ul>
@@ -496,7 +496,7 @@ POSITION_TIME_DURATION - 00:01
 </ul>
 <h4 id="connecting-the-lambda-function-to-output-s3-bucket">Connecting the Lambda function to output S3 bucket</h4>
 <p>We will do all our changes in a new branch <code>c3</code>. Once you connect the right-hand side of the <code>triggerOnUploadVideoStackery</code> Lambda function to the left-hand side of the <code>rg-stackery-thumbnails</code> output S3 bucket, we will have a new dotted wire connection.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/46837487-7d378300-cd83-11e8-9b9e-242368056a09.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/46837487-7d378300-cd83-11e8-9b9e-242368056a09.png" alt="image" loading="lazy"></p>
 <p>On review, we can see two <a href="https://github.com/rupakg/sls-video-processing-with-fargate/pull/3/commits/72b2e9569305affdb71f49f46e07a9cc80021f8e">distinct changes</a> made to the <code>template.yaml</code> file. Under the Lambda function&rsquo;s Policies section, a new policy named <a href="https://docs.aws.amazon.com/serverlessrepo/latest/devguide/using-aws-sam.html">S3CrudPolicy</a> referencing the S3 output bucket is added, that gives the Lambda function read/write access to the bucket.</p>
 <p>By doing the above connection, we have achieved the following from the list above:</p>
 <ul>
@@ -505,7 +505,7 @@ POSITION_TIME_DURATION - 00:01
 </ul>
 <h4 id="connecting-the-lambda-function-to-input-s3-bucket">Connecting the Lambda function to input S3 bucket</h4>
 <p>We will do all our changes in a new branch <code>c4</code>. Once you connect the right-hand side of the <code>triggerOnUploadVideoStackery</code> Lambda function to the left-hand side of the <code>rg-stackery-video-files</code> input S3  bucket, we will have a new dotted wire connection.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/46838459-63983a80-cd87-11e8-9cb9-eb371586388a.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/46838459-63983a80-cd87-11e8-9cb9-eb371586388a.png" alt="image" loading="lazy"></p>
 <p>On review, we can see two <a href="https://github.com/rupakg/sls-video-processing-with-fargate/pull/4/commits/3dfb25f4a449a11c4022434ee697567274e7136b">distinct changes</a> made to the <code>template.yaml</code> file. Under the Lambda function&rsquo;s Policies section, a new policy named <a href="https://docs.aws.amazon.com/serverlessrepo/latest/devguide/using-aws-sam.html">S3CrudPolicy</a> referencing the S3 input bucket is added, that gives the Lambda function read/write access to the bucket. And, two new environment variables for the input S3 bucket is added to the function.</p>
 <p>By doing the above connection, we have achieved the following from the list above:</p>
 <ul>
@@ -525,12 +525,12 @@ POSITION_TIME_DURATION - 00:01
 <h4 id="prepare-the-app-for-deployment">Prepare the app for Deployment</h4>
 <p>We have been iterating over the design of our app and I think it is about time we should try deploying the solution. Although, we have not provided any custom logic to our Lambda functions yet, we would still benefit from trying to deploy the solution at its current form.</p>
 <p>To prepare our app for deployment, first switch to the <code>master</code> branch, then select an <strong>Environment</strong> (<code>development</code> in our case), and then hit the <strong>Prepare Deployment</strong> button on the Stackery Dashboard. Note that you can create and manage your own environments. Here is the current state of the application:</p>
-<p><img src="https://user-images.githubusercontent.com/8188/46882886-2fbc2400-ce1e-11e8-8c99-c218343a0771.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/46882886-2fbc2400-ce1e-11e8-8c99-c218343a0771.png" alt="image" loading="lazy"></p>
 <p>Let&rsquo;s prepare for deployment. So far so good, and our prepared deployment was successful.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/46882995-89245300-ce1e-11e8-8a39-0a0cf54ca4a5.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/46882995-89245300-ce1e-11e8-8a39-0a0cf54ca4a5.png" alt="image" loading="lazy"></p>
 <p>Time to deploy! Hit the <strong>Deploy</strong> button. This will take you to the AWS CloudFormation console and you have to login with the account that you want the application deployed to.</p>
 <p>But, alas - <strong>Houston we have a problem!</strong></p>
-<p><img src="https://user-images.githubusercontent.com/8188/46885423-ee2f7700-ce25-11e8-9890-ea92c9e2e980.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/46885423-ee2f7700-ce25-11e8-9890-ea92c9e2e980.png" alt="image" loading="lazy"></p>
 <p>The validation for the change set failed. Let&rsquo;s dig in and find out why.</p>
 <h4 id="circular-dependency-issue">Circular Dependency Issue</h4>
 <p>If you go down the page into the <strong>Template</strong> section and select the <strong>View processed template</strong> radio button, you will see the fully resolved CF template yaml file. Reviewing the file here are the circular dependencies that is the problem:</p>
@@ -563,7 +563,7 @@ POSITION_TIME_DURATION - 00:01
 <p>After <a href="https://github.com/rupakg/sls-video-processing-with-fargate/pull/5">committing and merging</a> the changes, switch back to the master branch on the Dashboard.</p>
 <p><em>Moment of truth</em> - let&rsquo;s try to deploy again&hellip;</p>
 <p>Click <strong>Prepare Deployment</strong> and then <strong>Deploy</strong>. And this time we look good. The AWS CloudFormation console shows us that the change set was created successfully. You can choose to review the changes under the <strong>Changes</strong> section.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/46891303-694d5900-ce37-11e8-8992-60078301c7ec.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/46891303-694d5900-ce37-11e8-8992-60078301c7ec.png" alt="image" loading="lazy"></p>
 <p>Once you are happy with the review, go can hit the <strong>Execute</strong> button to deploy the application.</p>
 <p>But, we are not done with our application yet so we will wait. I justed wanted to show you how the deployment process, the validation, and resolution works. Let&rsquo;s get to the meat of the application and implement the custom logic code for the Lambda functions.</p>
 <h2 id="implementing-logic-for-the-lambda-functions">Implementing logic for the Lambda functions</h2>
@@ -682,7 +682,7 @@ var runThumbnailGenerateTask = (s3_video_url, thumbnail_file, frame_pos) =&gt; {
 <p>Raise and merge the <a href="https://github.com/rupakg/sls-video-processing-with-fargate/pull/6">PR</a> for branch <code>c6</code>. Time to deploy and run our application.</p>
 <h2 id="running-the-application">Running the Application</h2>
 <p>The lastest version of the application looks like the following:</p>
-<p><img src="https://user-images.githubusercontent.com/8188/47038537-ba1ec380-d14f-11e8-97b3-eaa8b4238d02.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/47038537-ba1ec380-d14f-11e8-97b3-eaa8b4238d02.png" alt="image" loading="lazy"></p>
 <p><strong>Note</strong>: The <strong>Custom</strong> resource is the bucket policy we added in the end to the output S3 bucket/objects.</p>
 <p>Refresh the branch on the Dashboard to <code>master</code>, and click the <strong>Prepare Deployment</strong> button. When it succeeds, click on the <strong>Deploy</strong> button. You will be taken to the AWS CloudFormation console, and you can review the change set and then click on <strong>Execute</strong> button to execute the changes.</p>
 <p>Once we have the <strong>Status</strong> showing as <code>CREATE_COMPLETE</code>, you can go to the Stackery Dashboard and flip over to the <strong>Deployments</strong> tab and see the latest deployment displayed.</p>
@@ -690,9 +690,9 @@ var runThumbnailGenerateTask = (s3_video_url, thumbnail_file, frame_pos) =&gt; {
 <p>Head over to the AWS S3 console and locate the input S3 bucket with suffix <code>objectstore6a12d98c</code> and upload a <code>.mp4</code> video file with a format <code>file_xx-xx.mp4</code>, where xx-xx is the frame position for the frame that you want to extract as a thumbnail. Grant public read access to this object.</p>
 <p>Then head over to the AWS ECS console and click on <strong>Task Definition</strong> and locate the task definition with <code>dockerTask4259BAF6</code> string in it. You can clickk through the task revision and review the task we created via our custom logic.</p>
 <p>To see the task running, go to the <strong>Cluster</strong> menu, and click on the <code>default</code> cluster. You will see our ECS Task running.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/47040371-1552b500-d154-11e8-8b4f-24c046257451.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/47040371-1552b500-d154-11e8-8b4f-24c046257451.png" alt="image" loading="lazy"></p>
 <p>Click on the <strong>Task Id</strong>, and then flip to the <strong>Logs</strong> tab. Here you can see the logs generated by the ECS Task, and you can see the thumbnail being generated by the container. Click the refresh button to see updates.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/47040516-6b275d00-d154-11e8-9f72-2dd3cb3b0876.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/47040516-6b275d00-d154-11e8-9f72-2dd3cb3b0876.png" alt="image" loading="lazy"></p>
 <p>Head over to the AWS S3 console and look for the output S3 bucket with a suffix <code>objectstore3b0dc7b6</code>. And you will see the thumbnail created as per our expectations. Click on the file and then click on the Link at the bottom of the page. You should be able to view the thumbnail on your browser.</p>
 <p>If you are interested in the Lambda logs head over to the AWS Lambda console and locate your two functions. And you can see the logs generated as per our code.</p>
 <p>The logs for the <code>triggerOnUploadVideoStackery</code> function:</p>
@@ -710,14 +710,14 @@ END RequestId: a931c549-d175-11e8-8383-8731cad6c9dd
 REPORT RequestId: a931c549-d175-11e8-8383-8731cad6c9dd	Duration: 5.69 ms	Billed Duration: 100 ms Memory Size: 512 MB	Max Memory Used: 39 MB	
 </code></pre>
 <p>You can also view the traces in AWS X-Ray for the <code>triggerOnUploadVideoStackery</code> and <code>triggerOnThumbnailCreationStackery</code> functions respectively:</p>
-<p><img src="https://user-images.githubusercontent.com/8188/47041225-3b795480-d156-11e8-8401-93dc980cabbb.png" alt="image"></p>
-<p><img src="https://user-images.githubusercontent.com/8188/47041287-69f72f80-d156-11e8-887c-2b3c143027c5.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/47041225-3b795480-d156-11e8-8401-93dc980cabbb.png" alt="image" loading="lazy"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/47041287-69f72f80-d156-11e8-887c-2b3c143027c5.png" alt="image" loading="lazy"></p>
 <h2 id="error-handling">Error Handling</h2>
 <p>Stackery also provides an Errors resource that emits messages whenever an error occurs in a function in the stack. You can connect it to another Lambda function that can then process those errors. Stackery will capture uncaught exceptions and timeout errors as well. It can be used to send all the errors to an aggregating service of your choice.</p>
 <h2 id="health-operations">Health &amp; Operations</h2>
 <p>The Stack Observer view, i.e. the <strong>Deployments</strong> tab on the Stackery Dashboard will show the metrics from AWS for each resource in your application. Here is how the application metrics look like after a few runs:</p>
-<p><img src="https://user-images.githubusercontent.com/8188/47042284-dd01a580-d158-11e8-9004-6b68119b6580.png" alt="image"></p>
-<p><img src="https://user-images.githubusercontent.com/8188/47042301-e985fe00-d158-11e8-94b8-9cbc198f25eb.png" alt="image"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/47042284-dd01a580-d158-11e8-9004-6b68119b6580.png" alt="image" loading="lazy"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/47042301-e985fe00-d158-11e8-94b8-9cbc198f25eb.png" alt="image" loading="lazy"></p>
 <p>I had to spilt up the screen in the above screenshots.</p>
 <p><strong>Feature Request</strong>: I should be able to rearrange the boxes for a neater view.</p>
 <p>So there you have a serverless application using a long-running process via the AWS Fargate triggered by Lambda functions to process a video file and extract thumbnails from user specified frame position.</p>

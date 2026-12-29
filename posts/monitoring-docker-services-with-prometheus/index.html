@@ -75,7 +75,7 @@
 
 <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.825b250f5d580e2efd7c302fdaa35608b3e067320ed75549ab09fb9845a848e4.css">
+<link rel="stylesheet" href="/css/site.min.79b5e4fd86be3b12615e883a93cde9e116b6c39b3fb4b024959bfcb07df4f28e.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
 <link rel="stylesheet" href="/css/print.min.cb0ec49620ed31a5117026fb5b156c3567edc039503053fe3a7256c81e298fb5.css" media="print">
 
@@ -360,7 +360,7 @@
 <p>Here we look at <a href="http://prometheus.io">Prometheus</a>, and demonstrate its capabilities by using it to monitor <a href="http://panamax.io">Panamax</a> and its containerized services. Written in Go, Prometheus, is a open-source monitoring service and alerting toolkit build at SoundCloud. It boasts of a variety of <a href="http://prometheus.io/docs/introduction/overview/">features and components</a> that made it really interesting for me to evaluate it internally at CenturyLink Labs.</p>
 <h2 id="architecture">Architecture</h2>
 <p>Prometheus was written from the ground up, based on real use cases and experiences at SoundCloud, designed to tackle real problems faced in real production systems.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/44811108-c059e000-aba1-11e8-8c58-304125ebea14.png" alt="Prometheus Architecture"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/44811108-c059e000-aba1-11e8-8c58-304125ebea14.png" alt="Prometheus Architecture" loading="lazy"></p>
 <p><em>Prometheus Architecture (Pic Courtesy: prometheus.io)</em></p>
 <p>In the heart of the system is the <strong>Prometheus server</strong>, backed up by a local database server. Prometheus is based on a &lsquo;pull&rsquo; mechanism, that scrapes metrics from the configured targets. However, for short-lived jobs, it provides an intermediary <strong>push gateway</strong> for scraping metrics. It also provides <strong>PromDash</strong>, a visualization dashboard for the collected data, an <strong>Expression browser</strong> with a <strong>query language</strong> to ease filtering of data, and an <strong>AlertManager</strong> to send notifications based on triggered alerts based on an alert rules engine. You can find more resources on their <a href="http://prometheus.io/docs/introduction/media/">media</a> page.</p>
 <h2 id="monitoring-panamax">Monitoring Panamax</h2>
@@ -520,52 +520,52 @@ bd947de3d58c prom/alertmanager 22 hours ago    0.0.0.0:9093-&amp;gt;9093/tcp
 <p><strong>Note</strong>: There is a separate component <a href="http://prometheus.io/docs/visualization/promdash/">PromDash</a>, which is more elaborate Prometheus dashboard, that I talk about at the end of the article.</p>
 <h3 id="prometheus-ui">Prometheus UI</h3>
 <p>The Prometheus UI is available at your Docker Host address on port 9090. Click on the &lsquo;Graph&rsquo; menu item to open the Expression Browser.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/44811644-1da26100-aba3-11e8-8be7-897e41230620.png" alt="PromDash UI"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/44811644-1da26100-aba3-11e8-8be7-897e41230620.png" alt="PromDash UI" loading="lazy"></p>
 <p><em>PromDash UI</em></p>
 <p>The above screenshot shows you the metric counters that were picked up by Prometheus exposed by cAdvisor.</p>
 <h3 id="querying">Querying</h3>
 <p>In the query field, paste the following query, and hit &lsquo;Execute&rsquo;. Then click on the &lsquo;Graph&rsquo; tab, to see the visualization of metrics for <code>memory_usage_bytes</code> counter for the PMX_UI container.</p>
 <pre><code>container_memory_usage_bytes{instance=&quot;10.0.0.200:3002&quot;,job=&quot;panamax&quot;, name=&quot;PMX_UI&quot;}
 </code></pre>
-<p><img src="https://user-images.githubusercontent.com/8188/44811710-56423a80-aba3-11e8-8876-576749590216.png" alt="Graph for Panamax UI container usage by bytes"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/44811710-56423a80-aba3-11e8-8876-576749590216.png" alt="Graph for Panamax UI container usage by bytes" loading="lazy"></p>
 <p><em>Graph for Panamax UI container usage by bytes</em></p>
 <p>Next, click on the &lsquo;Add Graph&rsquo; button, and paste the following query, and hit &lsquo;Execute&rsquo;. Then click on the &lsquo;Graph&rsquo; tab, to see the visualization of metrics for <code>memory_usage_bytes</code> counter for the PMX_API container.</p>
 <pre><code>container_memory_usage_bytes{instance=&quot;10.0.0.200:3002&quot;,job=&quot;panamax&quot;, name=&quot;PMX_API&quot;}
 </code></pre>
-<p><img src="https://user-images.githubusercontent.com/8188/44811898-cb157480-aba3-11e8-982b-61a75d0aee4c.png" alt="Graph for Panamax API container usage by bytes"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/44811898-cb157480-aba3-11e8-982b-61a75d0aee4c.png" alt="Graph for Panamax API container usage by bytes" loading="lazy"></p>
 <p><em>Graph for Panamax API container usage by bytes</em></p>
 <p>Next, click on the &lsquo;Add Graph&rsquo; button, and paste the following query, and hit &lsquo;Execute&rsquo;. Then click on the &lsquo;Graph&rsquo; tab, to see the visualization of metrics for <code>memory_usage_bytes</code> counter for the WP container. The WP container was actually started by Panamax. Here you can see 5 instances of the WP container starting/stopping at different points in time.</p>
 <pre><code>container_memory_usage_bytes{instance=&quot;10.0.0.200:3002&quot;,job=&quot;panamax&quot;,name=&quot;WP&quot;}
 </code></pre>
-<p><img src="https://user-images.githubusercontent.com/8188/44811960-fbf5a980-aba3-11e8-95e1-c65a9238989b.png" alt="Graph for WP container instances usage by bytes"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/44811960-fbf5a980-aba3-11e8-95e1-c65a9238989b.png" alt="Graph for WP container instances usage by bytes" loading="lazy"></p>
 <p><em>Graph for WP container instances usage by bytes</em></p>
 <p><strong>Note</strong>: You can toggle the &lsquo;duration&rsquo; parameter to zoom in/out on the data points across time.</p>
 <h3 id="status">Status</h3>
 <p>Click on the &lsquo;Status&rsquo; menu item to see the runtime/build information, configuration, rules, targets and startup flags that are active for the Prometheus server.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/44812044-395a3700-aba4-11e8-931f-05e26c27adab.png" alt="Status"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/44812044-395a3700-aba4-11e8-931f-05e26c27adab.png" alt="Status" loading="lazy"></p>
 <p><em>Prometheus Status</em></p>
 <h3 id="alerts-and-notifications">Alerts and Notifications</h3>
 <p>We had setup an alert in Prometheus and configured notifications to be sent to Hipchat if Panamax was down. Let&rsquo;s test it out.</p>
 <h3 id="triggering-alerts">Triggering Alerts</h3>
 <p>On the Prometheus UI, go to the &lsquo;Alerts&rsquo; menu, and you will see the <code>pmx_down</code> alert inactive and green in color. If you click on it, you can see the actual alert condition that we had setup earlier.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/44812182-91913900-aba4-11e8-8de2-c6c22e762307.png" alt="Prometheus Alerts"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/44812182-91913900-aba4-11e8-8de2-c6c22e762307.png" alt="Prometheus Alerts" loading="lazy"></p>
 <p><em>Prometheus Alerts</em></p>
 <p>To trigger this alert we need to shutdown Panamax. So, lets do that now by doing <code>panamax pause</code>. If you click on the &lsquo;Alerts&rsquo; menu, you will see that the alert has now become active, is red in color and the <code>State</code> shows as <code>firing</code>.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/44812231-ad94da80-aba4-11e8-9466-7a4ff61c68c2.png" alt="Prometheus Alerts firing"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/44812231-ad94da80-aba4-11e8-9466-7a4ff61c68c2.png" alt="Prometheus Alerts firing" loading="lazy"></p>
 <p><em>Prometheus Alerts firing</em></p>
 <p>You can also open up the AlertManager at <code>http://192.168.59.103:9093</code>, to see the alerts that have been triggered.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/44812330-f77dc080-aba4-11e8-890e-aedbdf0571a5.png" alt="Alert Manager"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/44812330-f77dc080-aba4-11e8-890e-aedbdf0571a5.png" alt="Alert Manager" loading="lazy"></p>
 <p><em>Alert Manager</em></p>
 <p>And, view the API endpoint for the AlertManager at <code>http://192.168.59.103:9093/api/alerts</code>.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/44812609-b508b380-aba5-11e8-875d-13d899e1b771.png" alt="AlertManager API call"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/44812609-b508b380-aba5-11e8-875d-13d899e1b771.png" alt="AlertManager API call" loading="lazy"></p>
 <p><em>AlertManager API call</em></p>
 <p><strong>Note</strong>: The IP address <code>http://192.168.59.103</code> is my Docker Host address.</p>
 <h3 id="getting-notifications">Getting Notifications</h3>
 <p>The expectation is to receive a notification on Hipchat and we do so immediately as shown below. The notifications are repeated every 2 hours till Panamax comes back up.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/44812651-cfdb2800-aba5-11e8-8043-80295b1f3403.png" alt="Alert notifications on Hipchat"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/44812651-cfdb2800-aba5-11e8-8043-80295b1f3403.png" alt="Alert notifications on Hipchat" loading="lazy"></p>
 <p><em>Alert notifications on Hipchat</em></p>
 <p>When Panamax is back up, the alert is deemed resolved and a new notification to that effect is sent to Hipchat. The alert status is inactive and green in color again.</p>
-<p><img src="https://user-images.githubusercontent.com/8188/44812697-f6995e80-aba5-11e8-849e-95e6ffbab41d.png" alt="Alert notifications on Hipchat"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/44812697-f6995e80-aba5-11e8-849e-95e6ffbab41d.png" alt="Alert notifications on Hipchat" loading="lazy"></p>
 <p><em>Alert notifications on Hipchat</em></p>
 <p><strong>Update</strong>:
 Based on a few requests, I have created a <a href="https://lorry.io:443/#/?gist=https%3A%2F%2Fgist.githubusercontent.com%2Fanonymous%2Fa317f62c99a626124df0%2Fraw%2F61e789c639fa1a599ab374aa31775b43e7647759%2Fdocker-compose.yml">docker-compose.yml</a> file in <a href="http://Lorry.io">Lorry.io</a> for the deployment of the above setup. Note, that the PromDash setup is not included as it needs some manual setup steps.</p>
@@ -604,7 +604,7 @@ ee6275f1b625 prom/promdash     22 hours ago    3000/tcp, 0.0.0.0:3000-&amp;gt;40
 </code></pre>
 <p>We can now head over to <code>http://192.168.59.103:4000/</code> to use the PromDash UI.</p>
 <p><strong>Note</strong>: The IP address <code>http://192.168.59.103</code> is my Docker Host address. Without getting into details, here is what my PromDash UI looks like:</p>
-<p><img src="https://user-images.githubusercontent.com/8188/44812817-3eb88100-aba6-11e8-8068-4c4e0737f80c.png" alt="PromDash Dahboard"></p>
+<p><img src="https://user-images.githubusercontent.com/8188/44812817-3eb88100-aba6-11e8-8068-4c4e0737f80c.png" alt="PromDash Dahboard" loading="lazy"></p>
 <p><em>PromDash Dahboard</em></p>
 <h2 id="summary">Summary</h2>
 <p>In summary, we looked at running a Prometheus server, configured a metric scraping target, created alerts, enabled notifications to Hipchat, and ran an AlertManager. We then looked at the Prometheus UI and PromDash, to visualize the collected data and performed query operations on them. We triggered alerts and got notifications on Hipchat, by shutting down our monitored application. Prometheus is an excellent monitoring service and alerting toolkit, that could help you better monitor your applications and its containerized services. We have just scratched the surface in this article, but you should find Prometheus able to handle most monitoring scenarios.</p>

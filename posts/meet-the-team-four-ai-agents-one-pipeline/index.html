@@ -75,7 +75,7 @@
 
 <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.825b250f5d580e2efd7c302fdaa35608b3e067320ed75549ab09fb9845a848e4.css">
+<link rel="stylesheet" href="/css/site.min.79b5e4fd86be3b12615e883a93cde9e116b6c39b3fb4b024959bfcb07df4f28e.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
 <link rel="stylesheet" href="/css/print.min.cb0ec49620ed31a5117026fb5b156c3567edc039503053fe3a7256c81e298fb5.css" media="print">
 
@@ -342,7 +342,7 @@
 <p>Early versions of this pipeline used a single agent that researched, wrote, and published in one pass. The failure mode was slow and hard to diagnose. The research stage would pull in a headline from three weeks ago. That old headline would get formatted into the newsletter. The newsletter would go out. I&rsquo;d notice a week later.</p>
 <p>There&rsquo;s a compound accuracy problem here. If each stage of a five-step workflow has 90% reliability, the end-to-end success rate is around 59%. You can&rsquo;t feel that degradation as it happens. You see the output, assume it&rsquo;s correct, and move on.</p>
 <p>Specialist agents fix this by giving each step its own quality checklist, its own scope, and its own opportunity to fail loudly instead of silently passing bad data to the next stage.</p>
-<p><img src="/img/part3-agent-pipeline.svg" alt="The Agent Pipeline"></p>
+<p><img src="/img/part3-agent-pipeline.svg" alt="The Agent Pipeline" loading="lazy"></p>
 <p><em>[The Agent Pipeline]</em></p>
 <hr>
 <h2 id="agent-1-the-researcher">Agent 1: The Researcher</h2>
@@ -371,7 +371,7 @@
 <p>Output goes to <code>.tmp/newsletter-writer/newsletter-content-{date}.md</code> with the placeholders intact and the <code>[NEW ITEM]</code> and <code>[DO NOT PUBLISH]</code> markers visible. <strong>That file is what I review</strong>. Full editorial control.</p>
 <hr>
 <h2 id="the-human-review-step-in-the-middle-not-the-end">The Human Review Step (In the Middle, Not the End)</h2>
-<p><img src="/img/part3-human-review.svg" alt="The Human Review Step"></p>
+<p><img src="/img/part3-human-review.svg" alt="The Human Review Step" loading="lazy"></p>
 <p><em>[The Human Review Step]</em></p>
 <p>After the writer finishes, the pipeline stops.</p>
 <p>This is the design choice people find most surprising. Why not just let it run all the way through?</p>
