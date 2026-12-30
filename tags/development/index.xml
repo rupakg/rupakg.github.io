@@ -74,7 +74,7 @@
 				<link>https://rupakganguly.com/posts/managing-application-code-in-linux-containers/</link>
 				<pubDate>Fri, 10 Oct 2014 13:31:40 -0400</pubDate>
 				<guid>https://rupakganguly.com/posts/managing-application-code-in-linux-containers/</guid>
-				<description>&lt;p&gt;Many developers have heard of Linux containers and Docker. But how do you deploy your code to an application running in Linux containers?&lt;/p&gt;&#xA;&lt;p&gt;Let&amp;rsquo;s go over that in this article, using a very simple yet effective workflow. We&amp;rsquo;ll focus on WordPress, but these principles can be used with Ruby, Python, or even Go applications.&lt;/p&gt;&#xA;&lt;p&gt;I think most of the time, users need to manage Wordpress for adding/updating plugins, themes etc. Although, the same can be achieved via the WordPress UI, we will use it as a simple use case to demonstrate propogating code changes to the WordPress application.&lt;/p&gt;</description>
+				<description>&lt;p&gt;Many developers have heard of Linux containers and Docker. But how do you deploy your code to an application running in Linux containers?&lt;/p&gt;&#xA;&lt;p&gt;Let&amp;rsquo;s go over that in this article, using a very simple yet effective workflow. We&amp;rsquo;ll focus on WordPress, but these principles can be used with Ruby, Python, or even Go applications.&lt;/p&gt;&#xA;&lt;p&gt;I think most of the time, users need to manage Wordpress for adding/updating plugins, themes etc. Although, the same can be achieved via the WordPress UI, we will use it as a simple use case to demonstrate propagating code changes to the WordPress application.&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

@@ -636,7 +636,7 @@
 <p>We will add content for the homepage and bookshelves via the APIs that Strapi automatically created for us. See Strapi&rsquo;s <a href="https://docs.strapi.io/developer-docs/latest/developer-resources/database-apis-reference/rest-api.html#endpoints">REST API Endpoints</a> documentation for details.</p>
 <p>We will look at the authenticated APIs i.e. <code>create</code>, <code>update</code>, and <code>delete</code> APIs, and then the public API i.e. <code>get</code> API. See Strapi&rsquo;s <a href="https://docs.strapi.io/developer-docs/latest/plugins/users-permissions.html#manage-role-permissions">Manage Role Permissions</a> documentation to understand how to make authenticated API calls.</p>
 <h3 id="authentication">Authentication<a class="heading-anchor" href="#authentication" aria-label="Link to this section" aria-describedby="authentication"></a></h3>
-<p>Before we make any authenticated API calls, we need to <code>login</code> by passing the <code>identifier</code> (can be username or email) and the <code>password</code> of a registered user with Authenticated access. This operation has to be done once till the authentication session expires. The <code>login</code> call will return a JWT Token which we will be using in our subsequent autheticated calls.</p>
+<p>Before we make any authenticated API calls, we need to <code>login</code> by passing the <code>identifier</code> (can be username or email) and the <code>password</code> of a registered user with Authenticated access. This operation has to be done once till the authentication session expires. The <code>login</code> call will return a JWT Token which we will be using in our subsequent authenticated calls.</p>
 <p>Start the app in a terminal window by <code>npm run develop</code>. To login, we will make a <code>curl</code> call from a new terminal window.</p>
 <p>In our case, let&rsquo;s use user Alice to login since this user has an Authenticated role.</p>
 <div class="highlight"><pre class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">curl -X POST http://localhost:1337/api/auth/local <span class="se">\
@@ -730,7 +730,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="s1">	}
 </span></span></span><span class="line"><span class="cl"><span class="s1">}&#39;</span></span></span></code></pre></div><h3 id="consuming-content-for-bookshelf">Consuming content for &ldquo;Bookshelf&rdquo;<a class="heading-anchor" href="#consuming-content-for-bookshelf" aria-label="Link to this section" aria-describedby="consuming-content-for-bookshelf"></a></h3>
 <p>Let&rsquo;s make a <code>curl</code> call to see if we can retrieve the Bookshelf content that we just created. Since we allowed retrieval calls (find and findOne) to be publicly accessible, we should not require an authenticated call.</p>
-<pre><code>curl -X GET http://localhost:1337/api/bookshelves</code></pre><p>The successfull response for the above call:</p>
+<pre><code>curl -X GET http://localhost:1337/api/bookshelves</code></pre><p>The successful response for the above call:</p>
 <div class="highlight"><pre class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">	<span class="nt">&#34;data&#34;</span><span class="p">:</span> <span class="p">[{</span>
 </span></span><span class="line"><span class="cl">		<span class="nt">&#34;id&#34;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>

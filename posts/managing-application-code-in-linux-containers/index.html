@@ -195,7 +195,7 @@
   <div class="post">
     <p>Many developers have heard of Linux containers and Docker. But how do you deploy your code to an application running in Linux containers?</p>
 <p>Let&rsquo;s go over that in this article, using a very simple yet effective workflow. We&rsquo;ll focus on WordPress, but these principles can be used with Ruby, Python, or even Go applications.</p>
-<p>I think most of the time, users need to manage Wordpress for adding/updating plugins, themes etc. Although, the same can be achieved via the WordPress UI, we will use it as a simple use case to demonstrate propogating code changes to the WordPress application.</p>
+<p>I think most of the time, users need to manage Wordpress for adding/updating plugins, themes etc. Although, the same can be achieved via the WordPress UI, we will use it as a simple use case to demonstrate propagating code changes to the WordPress application.</p>
 <h2 id="get-panamax">Get Panamax<a class="heading-anchor" href="#get-panamax" aria-label="Link to this section" aria-describedby="get-panamax"></a></h2>
 <p>If you&rsquo;re on a Mac, installing <a href="http://panamax.io">Panamax</a> couldn&rsquo;t be easier:</p>
 <pre><code>$ brew install http://download.panamax.io/installer/brew/panamax.rb 
@@ -228,14 +228,14 @@ $ panamax init</code></pre><p>If you are on Linux, it is easy too. Just follow t
 <h3 id="accessing-the-code">Accessing the code<a class="heading-anchor" href="#accessing-the-code" aria-label="Link to this section" aria-describedby="accessing-the-code"></a></h3>
 <p>Just accessing the code from within the host VM or within the container, is not sufficient. We want to use our own machine, our own tools, our favorite editor, and manage our code. We need the code on our machine. Let&rsquo;s do that.</p>
 <p>We can modify the Vagrantfile that Panamax uses to build the host VM, to further share the <code>wp-content</code> folder from inside the host VM to the working folder outside on the physical machine i.e. the Mac in my case.</p>
-<p>Add the following lines into the Vagrantfile under <code>~/.panamax</code>, to create a NFS share mount:</p>
+<p>Add the following lines into the Vagrantfile under <code>~/.panamax</code>, to create an NFS share mount:</p>
 <pre><code>Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
   config.vm.network &amp;quot;private_network&amp;quot;, ip: &amp;quot;x.x.x.x&amp;quot;
   config.vm.synced_folder &amp;quot;/my/local/path/wp-content&amp;quot;,
     &amp;quot;/Users/username/src/wordpress/app/wp-content&amp;quot;,
     id: &amp;quot;core&amp;quot;, nfs: true, mount_options: [&#39;nolock,vers=3,udp&#39;]
 end</code></pre><p>For the change in the Vagrantfile to have effect, we need to restart Panamax by running <code>panamax restart</code>.</p>
-<p>Now, we can edit code in the working folder (<code>/my/local/path/wp-content</code> as configured in the Vagrantfile above) on the Mac, to propogate the changes to the shared folder (<code>/Users/username/src/wordpress/app/wp-content</code>) on the host VM.</p>
+<p>Now, we can edit code in the working folder (<code>/my/local/path/wp-content</code> as configured in the Vagrantfile above) on the Mac, to propagate the changes to the shared folder (<code>/Users/username/src/wordpress/app/wp-content</code>) on the host VM.</p>
 <h3 id="injecting-code-into-the-container">Injecting code into the container<a class="heading-anchor" href="#injecting-code-into-the-container" aria-label="Link to this section" aria-describedby="injecting-code-into-the-container"></a></h3>
 <p>Before, we can mount a volume to map the host VM path to a container path, we need to make sure we have content in it.</p>
 <p>Create a code folder in the Panamax VM host, and put the relevant Wordpress code i.e. the contents of the <code>wp-content</code> folder in there. Get into the Panamax host VM by <code>panamax ssh</code>, and then execute the command at the terminal:</p>
