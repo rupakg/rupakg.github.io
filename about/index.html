@@ -58,12 +58,13 @@ Over 30&#43; years of industry experience in architecture, design, development, 
     </script>
     <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.a9fc6a2ec2a5066fd71e1459b3184f3e353cbc1c71e4afd8c18196f6ffe1c906.css">
+<link rel="stylesheet" href="/css/site.min.730b6cc40f1f88d079c2aa0745c1b46ce1e9903cbd7b7b2a369e4935c8023731.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
-<link rel="stylesheet" href="/css/print.min.31ff7ceaac6f12b5059b26293251e4f9febf2e0c2c16e244a4ce4da967c96278.css" media="print">
+<link rel="stylesheet" href="/css/print.min.7f44475d673f1da4c8332378f76fa14c90d6d61d181f4999c0d46c049407b031.css" media="print">
 
     <script src="/js/links.min.99d882a733c468e372bf1047a6a0639c8e246ff46d423bae6ed417e0446ea093.js" defer></script>
     <script src="/js/theme.min.954bbcf4523c4ab9f784b3b6c3974aa17a384ba5b657b167149c5de8ea18f067.js" defer></script>
+    <script src="/js/topbar.min.f6a33dd68d288288f7baa2a17debe513208ef3fac36c24ca9eadbdb44e34a925.js" defer></script>
     <!-- Icons -->
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -77,31 +78,32 @@ Over 30&#43; years of industry experience in architecture, design, development, 
 </head>
 
 
-    <body class="theme-base-0d ">
+    <body class="theme-base-0d">
         <a class="skip-link" href="#main">Skip to main content</a>
-        
-<header class="sidebar">
-  <div class="container ">
+        <header class="topbar">
+  <div class="topbar__bar">
+    <a class="brand" href="https://rupakganguly.com/">
+      <img src="/img/rg_mug_conf.png" alt="" width="60" height="60">
+      Rupak Ganguly
+    </a>
     
-    <div class="sidebar-about">
-  <span class="site__title">
-    <a href="https://rupakganguly.com/">Rupak Ganguly</a>
-  </span>
+    <nav class="sitenav" id="sitemenu" popover aria-label="Primary">
+      <ul class="menu-list">
   
+  <li><a href="/posts/">Posts</a></li>
   
+  <li><a href="/glossary/">Glossaries</a></li>
   
-  <div class="author-image">
-    <img src="https://rupakganguly.com//img/rg_mug_conf.png" alt="Rupak Ganguly" class="img--circle img--headshot element--center">
-  </div>
+  <li><a href="/webinars/">Webinars</a></li>
   
-  <p class="site__description">
-     opinions, experiences &amp; writings... 
-  </p>
-</div>
+  <li><a href="/talks/">Talks</a></li>
+  
+  <li><a href="/about/" aria-current="page">About Me</a></li>
+</ul>
 
-    
-    <div class="mobile-bar">
-      <a class="mobile-bar__name" href="https://rupakganguly.com/">Rupak Ganguly</a>
+    </nav>
+    <div class="topbar__tools">
+      
       <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Dark mode" hidden>
         <span class="theme-switch__track">
           <span class="theme-switch__knob">
@@ -112,63 +114,61 @@ Over 30&#43; years of industry experience in architecture, design, development, 
           </span>
         </span>
       </button>
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar-menu">Menu</button>
+      <button class="tool menu-toggle" type="button" popovertarget="sitemenu" aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" width="1em" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+</button>
     </div>
     
-    <div id="sidebar-menu" class="menu-content">
-      <nav aria-label="Primary">
-	<ul class="sidebar-nav">
-		
-		
-			 
-			<li>
-				
-				<a href="/posts/">
-					<span>Posts</span>
-				</a>
-			</li>
-			
-		
-			 
-			<li>
-				
-				<a href="/glossary/">
-					<span>Glossaries</span>
-				</a>
-			</li>
-			
-		
-			 
-			<li>
-				
-				<a href="/webinars/">
-					<span>Webinars</span>
-				</a>
-			</li>
-			
-		
-			 
-			<li>
-				
-				<a href="/talks/">
-					<span>Talks</span>
-				</a>
-			</li>
-			
-		
-			 
-			<li>
-				
-				<a href="/about/" aria-current="page">
-					<span>About Me</span>
-				</a>
-			</li>
-			
-		
-	</ul>
-</nav>
+  </div>
+</header>
 
-      <section class="social">
+        <main id="main" class="content container" tabindex="-1">
+            
+    <div class="post about">
+        <h1>About Me</h1>
+        
+        <img class="about__photo img--circle" src="/img/rg_mug_conf.png" alt="Rupak Ganguly" width="160" height="160">
+        
+        <p><em>Rupak Ganguly (rupakg) is a thought leader, business savvy, technology advocate, enterprise architect, and problem solver.</em></p>
+<p>Over 30+ years of industry experience in architecture, design, development, and delivery of web and Windows applications on various platforms. Passionate about serverless architectures, cloud technologies, micro-services architectures, and open source; works collaboratively with team members to achieve goals; persistent &amp; creative problem solver, and familiar with leading-edge development paradigms. Communicates effectively with both technical &amp; business counterparts, understands business needs and creates tools to manage them.</p>
+<blockquote>
+<p>Believes that customer happiness &amp; success is the goal and technology is just a means to the end.</p>
+</blockquote>
+<p>Active open source contributor, Enterprise Architect, Serverless Advocate, hands-on technologist, API aficionado, hacker, speaker, author and a budding entrepreneur.</p>
+<p>A full profile is available on <a href="https://www.linkedin.com/in/rupakg/">LinkedIn</a>, and all open-source work is available on <a href="https://github.com/rupakg">Github</a>. I share views and opinions with my followers on <a href="https://rupakganguly.substack.com/">Substack</a> and <a href="https://twitter.com/rupakg">Twitter</a>.</p>
+
+    </div>
+    
+    <hr/>
+<h2 class="newsletter__title">Weekly Newsletter</h2>
+<div>
+  <p><strong><i>If you like the content I share, you can sign up below for the <a href="https://rupakganguly.substack.com">free weekly newsletter</a>.</i></strong></p>
+</div>  
+<div class="newsletter__box">
+  <iframe class="newsletter__frame" title="Subscribe to the weekly newsletter" src="https://rupakganguly.substack.com/embed" width="100%" height="320" style="border:1px solid #EEE; background:white;" frameborder="0"></iframe>
+</div>
+
+        </main>
+        <footer class="sitefoot">
+  <div class="sitefoot__cols">
+    <section><div class="site-about">
+  <span class="site__title">
+    <a href="https://rupakganguly.com/">Rupak Ganguly</a>
+  </span>
+  
+  <img class="site-about__photo img--circle" src="/img/rg_mug_conf.png" alt="Rupak Ganguly" width="80" height="80" loading="lazy">
+  
+  <p class="site__description">opinions, experiences &amp; writings...</p>
+</div>
+</section>
+    <div class="sitefoot__spacer"></div>
+    <section>
+      <h2>Latest in AI News Newsletter</h2>
+      <iframe class="sitefoot__newsletter" title="Subscribe to the weekly newsletter" src="https://rupakganguly.substack.com/embed" width="100%" height="150" loading="lazy" frameborder="0"></iframe>
+
+    </section>
+  </div>
+  <div class="sitefoot__base">
+    <section class="social">
 	<!-- Icons: Font Awesome Free, CC BY 4.0, https://fontawesome.com/license -->
 	
 	<a href="https://twitter.com/rupakg" rel="me" aria-label="Twitter"><svg class="icon icon--lg" width="1em" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M459.37 151.716c.325 4.548.325 9.097.325 13.645 0 138.72-105.583 298.558-298.558 298.558-59.452 0-114.68-17.219-161.137-47.106 8.447.974 16.568 1.299 25.34 1.299 49.055 0 94.213-16.568 130.274-44.832-46.132-.975-84.792-31.188-98.112-72.772 6.498.974 12.995 1.624 19.818 1.624 9.421 0 18.843-1.3 27.614-3.573-48.081-9.747-84.143-51.98-84.143-102.985v-1.299c13.969 7.797 30.214 12.67 47.431 13.319-28.264-18.843-46.781-51.005-46.781-87.391 0-19.492 5.197-37.36 14.294-52.954 51.655 63.675 129.3 105.258 216.365 109.807-1.624-7.797-2.599-15.918-2.599-24.04 0-57.828 46.782-104.934 104.934-104.934 30.213 0 57.502 12.67 76.67 33.137 23.715-4.548 46.456-13.32 66.599-25.34-7.798 24.366-24.366 44.833-46.132 57.827 21.117-2.273 41.584-8.122 60.426-16.243-14.292 20.791-32.161 39.308-52.628 54.253z"/></svg>
@@ -196,6 +196,10 @@ Over 30&#43; years of industry experience in architecture, design, development, 
 </a>
 	
 	
+	&nbsp;<a href="https://rupakganguly.substack.com/" rel="me" aria-label="Substack"><svg class="icon icon--lg" width="0.875em" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M16 32h416v60H16zM16 144h416v60H16zM16 256h416v224L224 368 16 480z"/></svg>
+</a>
+	
+	
 	
 	
 	
@@ -205,82 +209,16 @@ Over 30&#43; years of industry experience in architecture, design, development, 
 	
 </section>
 
-      
-      <div class="sidebar-newsletter">
-        <p>
-  <iframe title="Subscribe to the weekly newsletter" src="https://rupakganguly.substack.com/embed" width="100%" height="150" style="border:1px solid #47788d; background:#47788d;" frameborder="0"></iframe>
-</p>
-      </div>
-    </div>
-    
     <div class="copyright">
   &copy; 2026 Rupak Ganguly.
   <a href="https://creativecommons.org/licenses/by-sa/4.0">Some Rights Reserved</a>.
-  Built with <a href="https://gohugo.io">Hugo</a>.
+  <span class="copyright__built">Built with <a href="https://gohugo.io">Hugo</a>.</span>
   
 </div>
 
   </div>
-  <script>
-    
-    (function () {
-      var header = document.querySelector('.sidebar');
-      var button = header.querySelector('.menu-button');
-      function setOpen(open) {
-        button.setAttribute('aria-expanded', open);
-        header.classList.toggle('menu-open', open);
-      }
-      header.classList.add('has-menu-button');
-      button.addEventListener('click', function () {
-        setOpen(button.getAttribute('aria-expanded') !== 'true');
-      });
-      header.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && header.classList.contains('menu-open')) {
-          setOpen(false);
-          button.focus();
-        }
-      });
-    })();
-  </script>
-</header>
+</footer>
 
-        <main id="main" class="content container" tabindex="-1">
-            
-    <div class="post about">
-        <h1>About Me</h1>
-        
-        
-        <img class="about__photo img--circle" src="/img/rg_mug_conf.png" alt="Rupak Ganguly" width="160" height="160">
-        
-        <p><em>Rupak Ganguly (rupakg) is a thought leader, business savvy, technology advocate, enterprise architect, and problem solver.</em></p>
-<p>Over 30+ years of industry experience in architecture, design, development, and delivery of web and Windows applications on various platforms. Passionate about serverless architectures, cloud technologies, micro-services architectures, and open source; works collaboratively with team members to achieve goals; persistent &amp; creative problem solver, and familiar with leading-edge development paradigms. Communicates effectively with both technical &amp; business counterparts, understands business needs and creates tools to manage them.</p>
-<blockquote>
-<p>Believes that customer happiness &amp; success is the goal and technology is just a means to the end.</p>
-</blockquote>
-<p>Active open source contributor, Enterprise Architect, Serverless Advocate, hands-on technologist, API aficionado, hacker, speaker, author and a budding entrepreneur.</p>
-<p>A full profile is available on <a href="https://www.linkedin.com/in/rupakg/">LinkedIn</a>, and all open-source work is available on <a href="https://github.com/rupakg">Github</a>. I share views and opinions with my followers on <a href="https://twitter.com/rupakg">Twitter</a>.</p>
-
-    </div>
-    
-    <hr/>
-<h2 class="newsletter__title">Weekly Newsletter</h2>
-<div>
-  <p><strong><i>If you like the content I share, you can sign up below for the <a href="https://rupakganguly.substack.com">free weekly newsletter</a>.</i></strong></p>
-</div>  
-<div class="newsletter__box">
-  <iframe class="newsletter__frame" title="Subscribe to the weekly newsletter" src="https://rupakganguly.substack.com/embed" width="100%" height="320" style="border:1px solid #EEE; background:white;" frameborder="0"></iframe>
-</div>
-
-        </main>
-        <footer class="page-footer">
-            <div class="copyright">
-  &copy; 2026 Rupak Ganguly.
-  <a href="https://creativecommons.org/licenses/by-sa/4.0">Some Rights Reserved</a>.
-  Built with <a href="https://gohugo.io">Hugo</a>.
-  
-</div>
-
-        </footer>
         
     
   

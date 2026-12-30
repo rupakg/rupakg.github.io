@@ -1,0 +1,1 @@
+(function(){["(min-width: 62em)","(min-width: 72em)"].forEach(function(e){var t=window.matchMedia(e),n=function(){document.querySelectorAll(".topbar [popover]").forEach(function(e){e.hidePopover&&e.hidePopover()})};t.addEventListener&&t.addEventListener("change",n)})})()
