@@ -14,6 +14,13 @@
 		
 			<atom:link href="https://rupakganguly.com/categories/index.xml" rel="self" type="application/rss+xml" />
 			<item>
+				<title>Books</title>
+				<link>https://rupakganguly.com/categories/books/</link>
+				<pubDate>Mon, 28 Dec 2026 18:48:33 +0000</pubDate>
+				<guid>https://rupakganguly.com/categories/books/</guid>
+				<description></description>
+			</item>
+			<item>
 				<title>AgenticAI</title>
 				<link>https://rupakganguly.com/categories/agenticai/</link>
 				<pubDate>Thu, 24 Dec 2026 17:44:08 +0000</pubDate>
@@ -46,13 +53,6 @@
 				<link>https://rupakganguly.com/categories/development/</link>
 				<pubDate>Thu, 24 Dec 2026 17:44:08 +0000</pubDate>
 				<guid>https://rupakganguly.com/categories/development/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Books</title>
-				<link>https://rupakganguly.com/categories/books/</link>
-				<pubDate>Tue, 30 Dec 2025 17:56:37 -0500</pubDate>
-				<guid>https://rupakganguly.com/categories/books/</guid>
 				<description></description>
 			</item>
 			<item>

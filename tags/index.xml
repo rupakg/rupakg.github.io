@@ -14,6 +14,20 @@
 		
 			<atom:link href="https://rupakganguly.com/tags/index.xml" rel="self" type="application/rss+xml" />
 			<item>
+				<title>Books</title>
+				<link>https://rupakganguly.com/tags/books/</link>
+				<pubDate>Mon, 28 Dec 2026 18:48:33 +0000</pubDate>
+				<guid>https://rupakganguly.com/tags/books/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Reading</title>
+				<link>https://rupakganguly.com/tags/reading/</link>
+				<pubDate>Mon, 28 Dec 2026 18:48:33 +0000</pubDate>
+				<guid>https://rupakganguly.com/tags/reading/</guid>
+				<description></description>
+			</item>
+			<item>
 				<title>AI</title>
 				<link>https://rupakganguly.com/tags/ai/</link>
 				<pubDate>Thu, 24 Dec 2026 17:44:08 +0000</pubDate>
@@ -130,20 +144,6 @@
 				<link>https://rupakganguly.com/tags/mcp-servers/</link>
 				<pubDate>Thu, 21 May 2026 00:14:36 +0000</pubDate>
 				<guid>https://rupakganguly.com/tags/mcp-servers/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Books</title>
-				<link>https://rupakganguly.com/tags/books/</link>
-				<pubDate>Tue, 30 Dec 2025 17:56:37 -0500</pubDate>
-				<guid>https://rupakganguly.com/tags/books/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Reading</title>
-				<link>https://rupakganguly.com/tags/reading/</link>
-				<pubDate>Tue, 30 Dec 2025 17:56:37 -0500</pubDate>
-				<guid>https://rupakganguly.com/tags/reading/</guid>
 				<description></description>
 			</item>
 			<item>
