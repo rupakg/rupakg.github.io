@@ -66,16 +66,9 @@
             if (theme === 'light' || theme === 'dark') document.documentElement.setAttribute('data-theme', theme);
         } catch (e) {}
     </script>
-    
-
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/github.min.css">
-
-
-
-<link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.e942a6c2820239af6ac2b9f7fda309c5aa7b9abfc7eced35d9afdce991b5c8fe.css">
+<link rel="stylesheet" href="/css/site.min.c0f1d979179f7ff29889f885a438d89f6c9b092387329acac12dfbc42384f573.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
 <link rel="stylesheet" href="/css/print.min.31ff7ceaac6f12b5059b26293251e4f9febf2e0c2c16e244a4ce4da967c96278.css" media="print">
 
@@ -374,33 +367,29 @@
 <p>You have two options to configure the Agent.ai MCP Server in Claude Desktop:</p>
 <p><strong>NPX Config option</strong>: (I used this option and it works great.)</p>
 <pre><code>{
-  &quot;mcpServers&quot;: {
-    &quot;agentai&quot;: {
-      &quot;command&quot;: &quot;npx&quot;,
-      &quot;args&quot;: [&quot;-y&quot;,&quot;@agentai/mcp-server&quot;
+  &#34;mcpServers&#34;: {
+    &#34;agentai&#34;: {
+      &#34;command&#34;: &#34;npx&#34;,
+      &#34;args&#34;: [&#34;-y&#34;,&#34;@agentai/mcp-server&#34;
       ],
-      &quot;env&quot;: {
-        &quot;API_TOKEN&quot;: &quot;YOUR_API_TOKEN_HERE&quot;
+      &#34;env&#34;: {
+        &#34;API_TOKEN&#34;: &#34;YOUR_API_TOKEN_HERE&#34;
       }
     }
   }
-}
-</code></pre>
-<p><strong>Docker Config option</strong>:</p>
+}</code></pre><p><strong>Docker Config option</strong>:</p>
 <pre><code>{
-  &quot;mcpServers&quot;: {
-    &quot;agentai&quot;: {
-      &quot;command&quot;: &quot;docker&quot;,
-      &quot;args&quot;: [&quot;run&quot;, &quot;-i&quot;, &quot;--rm&quot;, &quot;-e&quot;, &quot;API_TOKEN&quot;, &quot;mcp/agentai&quot;
+  &#34;mcpServers&#34;: {
+    &#34;agentai&#34;: {
+      &#34;command&#34;: &#34;docker&#34;,
+      &#34;args&#34;: [&#34;run&#34;, &#34;-i&#34;, &#34;--rm&#34;, &#34;-e&#34;, &#34;API_TOKEN&#34;, &#34;mcp/agentai&#34;
       ],
-      &quot;env&quot;: {
-        &quot;API_TOKEN&quot;: &quot;YOUR_API_TOKEN_HERE&quot;
+      &#34;env&#34;: {
+        &#34;API_TOKEN&#34;: &#34;YOUR_API_TOKEN_HERE&#34;
       }
     }
   }
-}
-</code></pre>
-<blockquote>
+}</code></pre><blockquote>
 <p><strong>Note</strong>: You can read more about the Agent.ai MCP Server npm package at <a href="https://www.npmjs.com/package/@agentai/mcp-server">https://www.npmjs.com/package/@agentai/mcp-server</a></p>
 </blockquote>
 <h2 id="using-mcp-tools-with-claude-desktop">Using MCP Tools with Claude Desktop<a class="heading-anchor" href="#using-mcp-tools-with-claude-desktop" aria-label="Link to this section" aria-describedby="using-mcp-tools-with-claude-desktop"></a></h2>
@@ -440,33 +429,31 @@
 </ul>
 <h3 id="quota-capped-by-claude">Quota Capped by Claude<a class="heading-anchor" href="#quota-capped-by-claude" aria-label="Link to this section" aria-describedby="quota-capped-by-claude"></a></h3>
 <p>Looking at the logs, I figured that the above query was working correctly, as I could see the response from the Agent.ai MCP server as shown below:</p>
-<pre><code>{&quot;company&quot;:&quot;HUBS&quot;}},&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:12}
+<pre><code>{&#34;company&#34;:&#34;HUBS&#34;}},&#34;jsonrpc&#34;:&#34;2.0&#34;,&#34;id&#34;:12}
 2025-03-13T20:16:14.117Z [info] [agentai] Message from server: 
-{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:12,&quot;result&quot;:{&quot;content&quot;:
-[{&quot;type&quot;:&quot;text&quot;,&quot;text&quot;:&quot;{\n  \&quot;response\&quot;: 
-{\n    \&quot;income_statement\&quot;: [\n      {\n        
-\&quot;acceptedDate\&quot;: \&quot;2025-02-12 16:25:29\&quot;,\n        
-\&quot;calendarYear\&quot;: \&quot;2024\&quot;,\n        
-\&quot;cik\&quot;: \&quot;0001404655\&quot;,\n        
-\&quot;costAndExpenses\&quot;: 2695145000,\n 
+{&#34;jsonrpc&#34;:&#34;2.0&#34;,&#34;id&#34;:12,&#34;result&#34;:{&#34;content&#34;:
+[{&#34;type&#34;:&#34;text&#34;,&#34;text&#34;:&#34;{\n  \&#34;response\&#34;: 
+{\n    \&#34;income_statement\&#34;: [\n      {\n        
+\&#34;acceptedDate\&#34;: \&#34;2025-02-12 16:25:29\&#34;,\n        
+\&#34;calendarYear\&#34;: \&#34;2024\&#34;,\n        
+\&#34;cik\&#34;: \&#34;0001404655\&#34;,\n        
+\&#34;costAndExpenses\&#34;: 2695145000,\n 
 
 ...
 
-\&quot;fullTimeEmployees\&quot;: \&quot;8246\&quot;,\n        
-\&quot;image\&quot;: \&quot;https://images.financialmodelingprep.com/symbol/HUBS.png\&quot;,\n       
-\&quot;industry\&quot;: \&quot;Software - Application\&quot;,\n        
-\&quot;ipoDate\&quot;: \&quot;2014-10-09\&quot;,\n        
-\&quot;isActivelyTrading\&quot;: true,\n        \&quot;isAdr\&quot;: false,\n        
-\&quot;isEtf\&quot;: false,\n        \&quot;isFund\&quot;: false,\n        
-\&quot;isin\&quot;: \&quot;US4435731009\&quot;,\n        \&quot;lastDiv\&quot;: 0,\n        
-\&quot;mktCap\&quot;: 31204242792,\n        \&quot;phone\&quot;: \&quot;888 482 7768\&quot;,\n        
-\&quot;price\&quot;: 598.32,\n        \&quot;range\&quot;: \&quot;434.84-881.13\&quot;,\n        
-\&quot;sector\&quot;: \&quot;Technology\&quot;,\n        \&quot;state\&quot;: \&quot;MA\&quot;,\n        
-\&quot;symbol\&quot;: \&quot;HUBS\&quot;,\n        \&quot;volAvg\&quot;: 527475,\n        
-\&quot;website\&quot;: \&quot;https://www.hubspot.com\&quot;,\n        \&quot;zip\&quot;: \&quot;02141\&quot;\n      
-}\n    ]\n  },\n  \&quot;status\&quot;: 200\n}&quot;}],&quot;isError&quot;:false}}
-</code></pre>
-<p>I am guessing since I have Claude’s Free Plan, the amount of data it can send back is limited, and I was being capped for content that was too large to be displayed.</p>
+\&#34;fullTimeEmployees\&#34;: \&#34;8246\&#34;,\n        
+\&#34;image\&#34;: \&#34;https://images.financialmodelingprep.com/symbol/HUBS.png\&#34;,\n       
+\&#34;industry\&#34;: \&#34;Software - Application\&#34;,\n        
+\&#34;ipoDate\&#34;: \&#34;2014-10-09\&#34;,\n        
+\&#34;isActivelyTrading\&#34;: true,\n        \&#34;isAdr\&#34;: false,\n        
+\&#34;isEtf\&#34;: false,\n        \&#34;isFund\&#34;: false,\n        
+\&#34;isin\&#34;: \&#34;US4435731009\&#34;,\n        \&#34;lastDiv\&#34;: 0,\n        
+\&#34;mktCap\&#34;: 31204242792,\n        \&#34;phone\&#34;: \&#34;888 482 7768\&#34;,\n        
+\&#34;price\&#34;: 598.32,\n        \&#34;range\&#34;: \&#34;434.84-881.13\&#34;,\n        
+\&#34;sector\&#34;: \&#34;Technology\&#34;,\n        \&#34;state\&#34;: \&#34;MA\&#34;,\n        
+\&#34;symbol\&#34;: \&#34;HUBS\&#34;,\n        \&#34;volAvg\&#34;: 527475,\n        
+\&#34;website\&#34;: \&#34;https://www.hubspot.com\&#34;,\n        \&#34;zip\&#34;: \&#34;02141\&#34;\n      
+}\n    ]\n  },\n  \&#34;status\&#34;: 200\n}&#34;}],&#34;isError&#34;:false}}</code></pre><p>I am guessing since I have Claude’s Free Plan, the amount of data it can send back is limited, and I was being capped for content that was too large to be displayed.</p>
 <p>To confirm my suspicion, I asked a very specific question about HubSpot that does not involve a lot of data.</p>
 <p>💬 <strong>Prompt</strong>: Give the number of full-time employees in HubSpot</p>
 <p>🗣️ <strong>Claude Response</strong>:</p>
@@ -709,20 +696,6 @@ The domain has multiple protection statuses applied (clientUpdateProhibited, cli
 
   gtag('config', 'G-JS2QC0T2RX');
 </script>
-
-
-    
-        
-        
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/highlight.min.js"></script>
-        
-        <script type="text/javascript">
-            hljs.configure({languages: []});
-            hljs.initHighlightingOnLoad();
-        </script>
-        
-        
-
 
 
     

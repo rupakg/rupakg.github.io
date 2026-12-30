@@ -66,16 +66,9 @@
             if (theme === 'light' || theme === 'dark') document.documentElement.setAttribute('data-theme', theme);
         } catch (e) {}
     </script>
-    
-
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/github.min.css">
-
-
-
-<link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.e942a6c2820239af6ac2b9f7fda309c5aa7b9abfc7eced35d9afdce991b5c8fe.css">
+<link rel="stylesheet" href="/css/site.min.c0f1d979179f7ff29889f885a438d89f6c9b092387329acac12dfbc42384f573.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
 <link rel="stylesheet" href="/css/print.min.31ff7ceaac6f12b5059b26293251e4f9febf2e0c2c16e244a4ce4da967c96278.css" media="print">
 
@@ -335,21 +328,19 @@
 <p>Human developers learn this from README files, Stack Overflow threads, internal wikis, and the painful experience of discovering a <code>POST /send-invoice</code> endpoint fires an actual email to an actual customer when you test it in staging. They build up a mental model of the side effect topology over time. It&rsquo;s implicit knowledge, shared verbally, never formally captured.</p>
 <p>Agents don&rsquo;t accumulate implicit knowledge. They work from what you give them. If your OpenAPI spec says a <code>POST /orders</code> endpoint takes a <code>product_id</code> and returns an <code>order_id</code>, that&rsquo;s what the agent knows. It doesn&rsquo;t know the request also sends a confirmation email, reserves inventory, and triggers a fulfillment workflow. So it&rsquo;ll call that endpoint in a test context and wonder why a customer just got an order confirmation for a QA transaction.</p>
 <p>The fix isn&rsquo;t complicated, but it requires a mindset shift: treat side-effect documentation as a first-class element of your API contract, not a nice-to-have in the README. In practice this looks like adding an <code>x-side-effects</code> extension to your OpenAPI spec:</p>
-<pre><code class="language-yaml">paths:
-  /orders:
-    post:
-      summary: Create a new order
-      x-side-effects:
-        - type: email
-          description: Sends order confirmation to customer email on file
-        - type: inventory
-          description: Reserves inventory for all line items; non-reversible without explicit cancel
-        - type: async
-          description: Triggers fulfillment workflow; poll /orders/{id}/status for completion
-      x-idempotent: false
-      x-idempotency-key-required: true
-</code></pre>
-<blockquote>
+<div class="highlight"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">paths</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">/orders</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">post</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">summary</span><span class="p">:</span><span class="w"> </span><span class="l">Create a new order</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">x-side-effects</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span>- <span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l">email</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l">Sends order confirmation to customer email on file</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span>- <span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l">inventory</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l">Reserves inventory for all line items; non-reversible without explicit cancel</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span>- <span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l">async</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l">Triggers fulfillment workflow; poll /orders/{id}/status for completion</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">x-idempotent</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">x-idempotency-key-required</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span></span></span></code></pre></div><blockquote>
 <p>Note: The <code>x-side-effects</code> is an unofficial, vendor-specific OpenAPI extension commonly used in agentic and programmatic API frameworks such as <a href="https://agenticapi.com/docs/openapi-extensions/">AgenticAPI</a> to annotate endpoints with out-of-band impacts (e.g., database changes, sent emails, or payment charges)</p>
 </blockquote>
 <p>This is not in the OpenAPI 3.x standard. It&rsquo;s a convention you establish. But when you pass this spec to an agent via Anthropic&rsquo;s MCP or Google&rsquo;s Agent Development Kit (ADK), the agent now knows to require an idempotency key before calling this endpoint, to not call it in read-only planning passes, and to check fulfillment status asynchronously rather than expecting a synchronous result. That&rsquo;s a completely different quality of agent behavior, and it costs you a few extra lines in the spec.</p>
@@ -569,20 +560,6 @@
 
   gtag('config', 'G-JS2QC0T2RX');
 </script>
-
-
-    
-        
-        
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/highlight.min.js"></script>
-        
-        <script type="text/javascript">
-            hljs.configure({languages: []});
-            hljs.initHighlightingOnLoad();
-        </script>
-        
-        
-
 
 
     

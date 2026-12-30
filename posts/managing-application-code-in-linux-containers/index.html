@@ -63,16 +63,9 @@
             if (theme === 'light' || theme === 'dark') document.documentElement.setAttribute('data-theme', theme);
         } catch (e) {}
     </script>
-    
-
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/github.min.css">
-
-
-
-<link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.e942a6c2820239af6ac2b9f7fda309c5aa7b9abfc7eced35d9afdce991b5c8fe.css">
+<link rel="stylesheet" href="/css/site.min.c0f1d979179f7ff29889f885a438d89f6c9b092387329acac12dfbc42384f573.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
 <link rel="stylesheet" href="/css/print.min.31ff7ceaac6f12b5059b26293251e4f9febf2e0c2c16e244a4ce4da967c96278.css" media="print">
 
@@ -329,9 +322,7 @@
 <h2 id="get-panamax">Get Panamax<a class="heading-anchor" href="#get-panamax" aria-label="Link to this section" aria-describedby="get-panamax"></a></h2>
 <p>If you&rsquo;re on a Mac, installing <a href="http://panamax.io">Panamax</a> couldn&rsquo;t be easier:</p>
 <pre><code>$ brew install http://download.panamax.io/installer/brew/panamax.rb 
-$ panamax init
-</code></pre>
-<p>If you are on Linux, it is easy too. Just follow the <a href="https://github.com/CenturyLinkLabs/panamax-ui/wiki/Installing-Panamax">instructions</a></a> on the wiki. It might also be helpful to peruse the <a href="http://panamax.io/documentation/">documentation</a></a> for Panamax.</p>
+$ panamax init</code></pre><p>If you are on Linux, it is easy too. Just follow the <a href="https://github.com/CenturyLinkLabs/panamax-ui/wiki/Installing-Panamax">instructions</a></a> on the wiki. It might also be helpful to peruse the <a href="http://panamax.io/documentation/">documentation</a></a> for Panamax.</p>
 <h2 id="the-workflow">The Workflow<a class="heading-anchor" href="#the-workflow" aria-label="Link to this section" aria-describedby="the-workflow"></a></h2>
 <p>We will create an application via Panamax, that will have two containers: one for MySQL, and the other for WordPress. WordPress will be linked to the MySQL container. All that part is done for you if you use the <a href="https://github.com/CenturyLinkLabs/panamax-public-templates/blob/master/wordpress.pmx">Wordpress template</a> we have.</p>
 <p>We will start with an example of how we can update themes and plugins, from our machine without using the WordPress web UI or without getting into the WordPress container.</p>
@@ -365,10 +356,8 @@ $ panamax init
   config.vm.network &amp;quot;private_network&amp;quot;, ip: &amp;quot;x.x.x.x&amp;quot;
   config.vm.synced_folder &amp;quot;/my/local/path/wp-content&amp;quot;,
     &amp;quot;/Users/username/src/wordpress/app/wp-content&amp;quot;,
-    id: &amp;quot;core&amp;quot;, nfs: true, mount_options: ['nolock,vers=3,udp']
-end
-</code></pre>
-<p>For the change in the Vagrantfile to have effect, we need to restart Panamax by running <code>panamax restart</code>.</p>
+    id: &amp;quot;core&amp;quot;, nfs: true, mount_options: [&#39;nolock,vers=3,udp&#39;]
+end</code></pre><p>For the change in the Vagrantfile to have effect, we need to restart Panamax by running <code>panamax restart</code>.</p>
 <p>Now, we can edit code in the working folder (<code>/my/local/path/wp-content</code> as configured in the Vagrantfile above) on the Mac, to propogate the changes to the shared folder (<code>/Users/username/src/wordpress/app/wp-content</code>) on the host VM.</p>
 <h3 id="injecting-code-into-the-container">Injecting code into the container<a class="heading-anchor" href="#injecting-code-into-the-container" aria-label="Link to this section" aria-describedby="injecting-code-into-the-container"></a></h3>
 <p>Before, we can mount a volume to map the host VM path to a container path, we need to make sure we have content in it.</p>
@@ -377,9 +366,7 @@ end
 $ cd /home/core/src/wordpress/app
 $ curl -O http://wordpress.org/wordpress-3.9.1.tar.gz
 $ tar -xzvf wordpress-3.9.1.tar.gz wordpress/wp-content -C --strip-components=1
-$ rm wordpress-3.9.1.tar.gz
-</code></pre>
-<p>After that, we can <code>exit</code> out of the Panamax shell.</p>
+$ rm wordpress-3.9.1.tar.gz</code></pre><p>After that, we can <code>exit</code> out of the Panamax shell.</p>
 <p>That will get the contents of the <code>wp-content</code> folder into the <code>/home/core/src/wordpress/app/wp-content</code> folder, and we will later volume mount that folder into the Wordpress container.</p>
 <p>Note, that the default Wordpress container has all the code that is necessary to run WordPress, but we are selectively replacing the contents of the <code>wp-content</code> folder from our working folder, so that we can change the code, without getting inside the container.</p>
 <h3 id="configuring-the-application">Configuring the application<a class="heading-anchor" href="#configuring-the-application" aria-label="Link to this section" aria-describedby="configuring-the-application"></a></h3>
@@ -399,14 +386,10 @@ $ rm wordpress-3.9.1.tar.gz
 <pre><code>$ cd /home/core/src/wordpress/app/wp-content/themes
 $ curl -O https://wordpress.org/themes/download/vantage.1.2.zip
 $ unzip vantage.1.2.zip
-$ rm vantage.1.2.zip
-</code></pre>
-<p>Also, we wanted to cleanup the other two themes we don&rsquo;t need, so we will delete the <code>twentytwelve</code> and the <code>twentythirteen</code> themes by:</p>
+$ rm vantage.1.2.zip</code></pre><p>Also, we wanted to cleanup the other two themes we don&rsquo;t need, so we will delete the <code>twentytwelve</code> and the <code>twentythirteen</code> themes by:</p>
 <pre><code>$ cd /home/core/src/wordpress/app/wp-content/themes
 $ rm -rf twentytwelve
-$ rm -rf twentythirteen
-</code></pre>
-<p>Now, let&rsquo;s look at our Wordpress admin screens:</p>
+$ rm -rf twentythirteen</code></pre><p>Now, let&rsquo;s look at our Wordpress admin screens:</p>
 <p><img src="https://user-images.githubusercontent.com/8188/44744282-caf97400-aad2-11e8-9ff3-395125613355.png" alt="Theme showing up on WordPress app as you can see we have our new theme installed" loading="lazy"></p>
 <p><strong>Fig 6</strong>: <em>Theme showing up on WordPress app as you can see we have our new theme installed</em></p>
 <h3 id="installing-a-plugin">Installing a plugin<a class="heading-anchor" href="#installing-a-plugin" aria-label="Link to this section" aria-describedby="installing-a-plugin"></a></h3>
@@ -414,13 +397,9 @@ $ rm -rf twentythirteen
 <pre><code>$ cd /home/core/src/wordpress/app/wp-content/plugins
 $ curl -O http://downloads.wordpress.org/plugin/wp-mobile-detector.1.8.zip
 $ unzip wp-mobile-detector.1.8.zip
-$ rm wp-mobile-detector.1.8.zip
-</code></pre>
-<p>Also, we wanted to cleanup the other plugin we don&rsquo;t need, so we will delete the <code>Hello Dolly</code> themes by:</p>
+$ rm wp-mobile-detector.1.8.zip</code></pre><p>Also, we wanted to cleanup the other plugin we don&rsquo;t need, so we will delete the <code>Hello Dolly</code> themes by:</p>
 <pre><code>$ cd /home/core/src/wordpress/app/wp-content/plugins
-$ rm -rf hello.php
-</code></pre>
-<p><img src="https://user-images.githubusercontent.com/8188/44744365-fed49980-aad2-11e8-944d-dbed1cc34f6e.png" alt="Plugin showing up on Wordpress app Viola! We have our theme and plugin i.e. our custom code deployed to the containerized WordPress application running under Panamax" loading="lazy"></p>
+$ rm -rf hello.php</code></pre><p><img src="https://user-images.githubusercontent.com/8188/44744365-fed49980-aad2-11e8-944d-dbed1cc34f6e.png" alt="Plugin showing up on Wordpress app Viola! We have our theme and plugin i.e. our custom code deployed to the containerized WordPress application running under Panamax" loading="lazy"></p>
 <p><strong>Fig 7</strong>: <em>Plugin showing up on Wordpress app</em></p>
 <p>Viola! We have our theme and plugin i.e. our custom code deployed to the containerized WordPress application running under Panamax.</p>
 <h2 id="word-of-caution">Word of caution<a class="heading-anchor" href="#word-of-caution" aria-label="Link to this section" aria-describedby="word-of-caution"></a></h2>
@@ -530,20 +509,6 @@ $ rm -rf hello.php
 
   gtag('config', 'G-JS2QC0T2RX');
 </script>
-
-
-    
-        
-        
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/highlight.min.js"></script>
-        
-        <script type="text/javascript">
-            hljs.configure({languages: []});
-            hljs.initHighlightingOnLoad();
-        </script>
-        
-        
-
 
 
     

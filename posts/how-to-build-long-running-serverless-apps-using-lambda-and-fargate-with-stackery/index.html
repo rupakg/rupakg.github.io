@@ -66,16 +66,9 @@
             if (theme === 'light' || theme === 'dark') document.documentElement.setAttribute('data-theme', theme);
         } catch (e) {}
     </script>
-    
-
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/github.min.css">
-
-
-
-<link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.e942a6c2820239af6ac2b9f7fda309c5aa7b9abfc7eced35d9afdce991b5c8fe.css">
+<link rel="stylesheet" href="/css/site.min.c0f1d979179f7ff29889f885a438d89f6c9b092387329acac12dfbc42384f573.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
 <link rel="stylesheet" href="/css/print.min.31ff7ceaac6f12b5059b26293251e4f9febf2e0c2c16e244a4ce4da967c96278.css" media="print">
 
@@ -409,9 +402,7 @@
 <pre><code>$(aws ecr get-login --no-include-email --region us-east-1)
 docker pull rupakg/docker-ffmpeg-thumb
 docker tag rupakg/docker-ffmpeg-thumb:latest &lt;repository-uri&gt;
-docker push &lt;repository-uri&gt;/docker-ffmpeg-thumb:latest
-</code></pre>
-<p>Now, you should have the docker image uploaded to AWS ECR.</p>
+docker push &lt;repository-uri&gt;/docker-ffmpeg-thumb:latest</code></pre><p>Now, you should have the docker image uploaded to AWS ECR.</p>
 <h4 id="configure-the-aws-fargate-task">Configure the AWS Fargate Task<a class="heading-anchor" href="#configure-the-aws-fargate-task" aria-label="Link to this section" aria-describedby="configure-the-aws-fargate-task"></a></h4>
 <p>I have the docker image <a href="https://github.com/rupakg/docker-ffmpeg-thumb">rupakg/docker-ffmpeg-thumb</a> on DockerHub and we will be using it in the DockerTask. The stack has a DockerTask component (ECS Fargate Task), named <code>stackery-video-to-thumb-task-def</code> and is configured as follows:</p>
 <p><img src="https://user-images.githubusercontent.com/8188/46176805-9b2ebf00-c27e-11e8-9100-f2e9335ca3d1.png" alt="image" loading="lazy"></p>
@@ -423,9 +414,7 @@ docker push &lt;repository-uri&gt;/docker-ffmpeg-thumb:latest
 INPUT_VIDEO_FILE_URL - https://s3.amazonaws.com/your-s3-bucket-name/test.mp4
 OUTPUT_S3_PATH - your-s3-bucket-name/your-thumbnail-folder-name
 OUTPUT_THUMBS_FILE_NAME  - test.png
-POSITION_TIME_DURATION - 00:01
-</code></pre>
-<p>These environment variables are used in the docker image to keep the functionality very customizable.</p>
+POSITION_TIME_DURATION - 00:01</code></pre><p>These environment variables are used in the docker image to keep the functionality very customizable.</p>
 <p>Now let&rsquo;s add two Function components (Lambda Function) named <code>triggerOnUploadVideoStackery</code> with a <strong>Source Path</strong> of <code>src/triggerOnUploadVideoStackery</code> and <code>triggerOnThumbnailCreationStackery</code> with a <strong>Source Path</strong> of <code>triggerOnThumbnailCreationStackery</code> respectively. Set the <strong>Memory</strong> to <code>512</code> and leave the <strong>Timeout</strong> to its default value of <code>30</code>.</p>
 <p>Before we do anything else, let&rsquo;s <strong>commit</strong> the design to our underlying Github repo. Keep the default commit message or add your own.</p>
 <p><img src="https://user-images.githubusercontent.com/8188/46177738-062dc500-c282-11e8-913f-d9fe1e8aa825.png" alt="image" loading="lazy"></p>
@@ -539,22 +528,18 @@ POSITION_TIME_DURATION - 00:01
 <p>The bucket needs the permission to build and the permission references the buclet that it is providing permissions for. This is a classic circular dependency case. AWS has a documented the <a href="https://aws.amazon.com/premiumsupport/knowledge-center/unable-validate-circular-dependency-cloudformation/">issue regarding circular dependency involving Lambda, S3 buckets and CloudFormation</a>, that explain the above issue in further detail.</p>
 <h4 id="issue-resolution">Issue Resolution<a class="heading-anchor" href="#issue-resolution" aria-label="Link to this section" aria-describedby="issue-resolution"></a></h4>
 <p>The problem areas described above correlates to the following block of SAM template code:</p>
-<pre><code class="language-yaml">  function17279F64:
-    Type: AWS::Serverless::Function
-    ...
-        - S3CrudPolicy:
-        BucketName: !Ref objectStore6A12D98C
-    ...
-</code></pre>
-<pre><code class="language-yaml">  Environment:
-    Variables:
-        ...
-        BUCKET_NAME: !Ref objectStore3B0DC7B6
-        BUCKET_ARN: !GetAtt objectStore3B0DC7B6.Arn		  
-        BUCKET_NAME_2: !Ref objectStore6A12D98C
-        BUCKET_ARN_2: !GetAtt objectStore6A12D98C.Arn
-</code></pre>
-<p>Based on the <a href="https://aws.amazon.com/premiumsupport/knowledge-center/unable-validate-circular-dependency-cloudformation/">AWS workaround to the problem</a>, the solution is to replace the S3 bucket reference from <code>!Ref objectStore6A12D98C</code> to <code>!Sub ${AWS::StackName}-objectstore6a12d98c</code>. <strong>Big note of caution is that the <code>objectstore6a12d98c</code> part of the text needs to be all lowercase</strong>. Also, since we don&rsquo;t really need the Bucket ARN values, we can remove them as well.</p>
+<div class="highlight"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="w">  </span><span class="nt">function17279F64</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">Type</span><span class="p">:</span><span class="w"> </span><span class="l">AWS::Serverless::Function</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="l">...</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span>- <span class="nt">S3CrudPolicy</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">BucketName</span><span class="p">:</span><span class="w"> </span>!<span class="l">Ref objectStore6A12D98C</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="l">...</span></span></span></code></pre></div><div class="highlight"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="w">  </span><span class="nt">Environment</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">Variables</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="l">...</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">BUCKET_NAME</span><span class="p">:</span><span class="w"> </span>!<span class="l">Ref objectStore3B0DC7B6</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">BUCKET_ARN</span><span class="p">:</span><span class="w"> </span>!<span class="l">GetAtt objectStore3B0DC7B6.Arn		  </span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">BUCKET_NAME_2</span><span class="p">:</span><span class="w"> </span>!<span class="l">Ref objectStore6A12D98C</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">BUCKET_ARN_2</span><span class="p">:</span><span class="w"> </span>!<span class="l">GetAtt objectStore6A12D98C.Arn</span></span></span></code></pre></div><p>Based on the <a href="https://aws.amazon.com/premiumsupport/knowledge-center/unable-validate-circular-dependency-cloudformation/">AWS workaround to the problem</a>, the solution is to replace the S3 bucket reference from <code>!Ref objectStore6A12D98C</code> to <code>!Sub ${AWS::StackName}-objectstore6a12d98c</code>. <strong>Big note of caution is that the <code>objectstore6a12d98c</code> part of the text needs to be all lowercase</strong>. Also, since we don&rsquo;t really need the Bucket ARN values, we can remove them as well.</p>
 <p>Before we make a change let&rsquo;s start a new branch <code>c5</code>. We can make the fix in either of the following two ways:</p>
 <ul>
 <li>On the Dashboard, select the <code>triggerOnUploadVideoStackery</code> Lambda function node. A dialog box will appear. Scroll down to the <strong>Permissions</strong> section. Update the <strong>S3CrudPolicy</strong> -&gt; <strong>BucketName</strong> values with <code>!Sub ${AWS::StackName}-objectstore3b0dc7b6</code> and <code>!Sub ${AWS::StackName}-objectstore6a12d98c</code> respectively. And, in the <strong>Environment Variables</strong> section, we make the same changes to the <code>BUCKET_NAME</code> and <code>BUCKET_NAME_2</code> variables as well. We can also delete the <code>BUCKET_ARN</code> and <code>BUCKET_ARN_2</code> key/value pairs. Click <strong>Save</strong> to save the changes.</li>
@@ -571,66 +556,64 @@ POSITION_TIME_DURATION - 00:01
 <p>Reviewing the <a href="https://github.com/rupakg/sls-video-processing-with-fargate">source code repo</a> for the project, we see that we have a <code>src</code>folder with two sub-folders for each of our Lambda functions. Keeping the functions in separate folders not only keeps the code isolated but also let&rsquo;s us include any dependencies.</p>
 <h3 id="processing-video-files-and-extracting-thumbnails">Processing video files and extracting thumbnails<a class="heading-anchor" href="#processing-video-files-and-extracting-thumbnails" aria-label="Link to this section" aria-describedby="processing-video-files-and-extracting-thumbnails"></a></h3>
 <p>Checkout a new branch <code>c6</code> and create <code>src/triggerOnUploadVideoStackery/index.js</code> file. The following is an excerpt of the code but you find the <a href="https://github.com/rupakg/sls-video-processing-with-fargate/blob/master/src/triggerOnUploadVideoStackery/index.js">full code here</a>.</p>
-<pre><code class="language-js">// src/triggerOnUploadVideoStackery/index.js
-...
-const DOCKER_TASK_ARN = process.env.DOCKER_TASK_ARN;
-const DOCKER_TASK_SUBNETS = process.env.DOCKER_TASK_SUBNETS;
-const INPUT_BUCKET_NAME = process.env.BUCKET_NAME_2;
-const OUTPUT_BUCKET_NAME = process.env.BUCKET_NAME;
-...
-const temp = DOCKER_TASK_ARN.split(':');
-const ECS_TASK_DEFINITION = `${temp[5].split('/')[1]}:${temp[6]}`;
-...
-
-module.exports.handler = function handler (event, context, callback) {
-  
-  const bucket = event.Records[0].s3.bucket.name;
-  const key = event.Records[0].s3.object.key;
-  ...
-  const s3_video_url = `https://s3.amazonaws.com/${bucket}/${key}`;
-  const thumbnail_file = key.substring(0, key.indexOf('_')) + '.png';
-  const frame_pos = key.substring(key.indexOf('_')+1, key.indexOf('.')).replace('-',':');
-  ...
-  runThumbnailGenerateTask(s3_video_url, thumbnail_file, frame_pos);
-  callback(null, {});
-}
-
-var runThumbnailGenerateTask = (s3_video_url, thumbnail_file, frame_pos) =&gt; {
-
-  const docker_subnet_items = DOCKER_TASK_SUBNETS.split(',');
-
-  // run an ECS Fargate task
-  var params = {
-    cluster: `${ECS_CLUSTER_NAME}`,
-    launchType: 'FARGATE',
-    taskDefinition: `${ECS_TASK_DEFINITION}`,
-    count: 1,
-    platformVersion:'LATEST',
-    networkConfiguration: {
-      awsvpcConfiguration: {
-          subnets: [],
-          assignPublicIp: 'ENABLED'
-      }
-    },
-    overrides: {
-      containerOverrides: [
-        {
-          name: '0',
-          environment: [
-            {
-              name: 'INPUT_VIDEO_FILE_URL',
-              value: `${s3_video_url}`
-            },
-			...
-  };
-  // assign the subnets
-  params.networkConfiguration.awsvpcConfiguration.subnets = docker_subnet_items;
-
-  // run the ecs task passing in the configuration
-  ecsApi.runECSTask(params);
-}
-</code></pre>
-<p>Line 8-9: Takes the Docker Task ARN and extracts the ECS Task Definition name from it. It will be used to run the ECS Task later.</p>
+<div class="highlight"><pre class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="c1">// src/triggerOnUploadVideoStackery/index.js
+</span></span></span><span class="line"><span class="cl"><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">DOCKER_TASK_ARN</span> <span class="o">=</span> <span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">DOCKER_TASK_ARN</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">DOCKER_TASK_SUBNETS</span> <span class="o">=</span> <span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">DOCKER_TASK_SUBNETS</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">INPUT_BUCKET_NAME</span> <span class="o">=</span> <span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">BUCKET_NAME_2</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">OUTPUT_BUCKET_NAME</span> <span class="o">=</span> <span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">BUCKET_NAME</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">temp</span> <span class="o">=</span> <span class="nx">DOCKER_TASK_ARN</span><span class="p">.</span><span class="nx">split</span><span class="p">(</span><span class="s1">&#39;:&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">ECS_TASK_DEFINITION</span> <span class="o">=</span> <span class="sb">`</span><span class="si">${</span><span class="nx">temp</span><span class="p">[</span><span class="mi">5</span><span class="p">].</span><span class="nx">split</span><span class="p">(</span><span class="s1">&#39;/&#39;</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="sb">:</span><span class="si">${</span><span class="nx">temp</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span><span class="si">}</span><span class="sb">`</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">...</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">module</span><span class="p">.</span><span class="nx">exports</span><span class="p">.</span><span class="nx">handler</span> <span class="o">=</span> <span class="kd">function</span> <span class="nx">handler</span> <span class="p">(</span><span class="nx">event</span><span class="p">,</span> <span class="nx">context</span><span class="p">,</span> <span class="nx">callback</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  
+</span></span><span class="line"><span class="cl">  <span class="kr">const</span> <span class="nx">bucket</span> <span class="o">=</span> <span class="nx">event</span><span class="p">.</span><span class="nx">Records</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="nx">s3</span><span class="p">.</span><span class="nx">bucket</span><span class="p">.</span><span class="nx">name</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="kr">const</span> <span class="nx">key</span> <span class="o">=</span> <span class="nx">event</span><span class="p">.</span><span class="nx">Records</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="nx">s3</span><span class="p">.</span><span class="nx">object</span><span class="p">.</span><span class="nx">key</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">...</span>
+</span></span><span class="line"><span class="cl">  <span class="kr">const</span> <span class="nx">s3_video_url</span> <span class="o">=</span> <span class="sb">`https://s3.amazonaws.com/</span><span class="si">${</span><span class="nx">bucket</span><span class="si">}</span><span class="sb">/</span><span class="si">${</span><span class="nx">key</span><span class="si">}</span><span class="sb">`</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="kr">const</span> <span class="nx">thumbnail_file</span> <span class="o">=</span> <span class="nx">key</span><span class="p">.</span><span class="nx">substring</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nx">key</span><span class="p">.</span><span class="nx">indexOf</span><span class="p">(</span><span class="s1">&#39;_&#39;</span><span class="p">))</span> <span class="o">+</span> <span class="s1">&#39;.png&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="kr">const</span> <span class="nx">frame_pos</span> <span class="o">=</span> <span class="nx">key</span><span class="p">.</span><span class="nx">substring</span><span class="p">(</span><span class="nx">key</span><span class="p">.</span><span class="nx">indexOf</span><span class="p">(</span><span class="s1">&#39;_&#39;</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="nx">key</span><span class="p">.</span><span class="nx">indexOf</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">)).</span><span class="nx">replace</span><span class="p">(</span><span class="s1">&#39;-&#39;</span><span class="p">,</span><span class="s1">&#39;:&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="p">...</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">runThumbnailGenerateTask</span><span class="p">(</span><span class="nx">s3_video_url</span><span class="p">,</span> <span class="nx">thumbnail_file</span><span class="p">,</span> <span class="nx">frame_pos</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">callback</span><span class="p">(</span><span class="kc">null</span><span class="p">,</span> <span class="p">{});</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">var</span> <span class="nx">runThumbnailGenerateTask</span> <span class="o">=</span> <span class="p">(</span><span class="nx">s3_video_url</span><span class="p">,</span> <span class="nx">thumbnail_file</span><span class="p">,</span> <span class="nx">frame_pos</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="kr">const</span> <span class="nx">docker_subnet_items</span> <span class="o">=</span> <span class="nx">DOCKER_TASK_SUBNETS</span><span class="p">.</span><span class="nx">split</span><span class="p">(</span><span class="s1">&#39;,&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="c1">// run an ECS Fargate task
+</span></span></span><span class="line"><span class="cl">  <span class="kd">var</span> <span class="nx">params</span> <span class="o">=</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">cluster</span><span class="o">:</span> <span class="sb">`</span><span class="si">${</span><span class="nx">ECS_CLUSTER_NAME</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">launchType</span><span class="o">:</span> <span class="s1">&#39;FARGATE&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">taskDefinition</span><span class="o">:</span> <span class="sb">`</span><span class="si">${</span><span class="nx">ECS_TASK_DEFINITION</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">count</span><span class="o">:</span> <span class="mi">1</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">platformVersion</span><span class="o">:</span><span class="s1">&#39;LATEST&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">networkConfiguration</span><span class="o">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nx">awsvpcConfiguration</span><span class="o">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">          <span class="nx">subnets</span><span class="o">:</span> <span class="p">[],</span>
+</span></span><span class="line"><span class="cl">          <span class="nx">assignPublicIp</span><span class="o">:</span> <span class="s1">&#39;ENABLED&#39;</span>
+</span></span><span class="line"><span class="cl">      <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">overrides</span><span class="o">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nx">containerOverrides</span><span class="o">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">        <span class="p">{</span>
+</span></span><span class="line"><span class="cl">          <span class="nx">name</span><span class="o">:</span> <span class="s1">&#39;0&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">          <span class="nx">environment</span><span class="o">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">            <span class="p">{</span>
+</span></span><span class="line"><span class="cl">              <span class="nx">name</span><span class="o">:</span> <span class="s1">&#39;INPUT_VIDEO_FILE_URL&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">              <span class="nx">value</span><span class="o">:</span> <span class="sb">`</span><span class="si">${</span><span class="nx">s3_video_url</span><span class="si">}</span><span class="sb">`</span>
+</span></span><span class="line"><span class="cl">            <span class="p">},</span>
+</span></span><span class="line"><span class="cl">			<span class="p">...</span>
+</span></span><span class="line"><span class="cl">  <span class="p">};</span>
+</span></span><span class="line"><span class="cl">  <span class="c1">// assign the subnets
+</span></span></span><span class="line"><span class="cl">  <span class="nx">params</span><span class="p">.</span><span class="nx">networkConfiguration</span><span class="p">.</span><span class="nx">awsvpcConfiguration</span><span class="p">.</span><span class="nx">subnets</span> <span class="o">=</span> <span class="nx">docker_subnet_items</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="c1">// run the ecs task passing in the configuration
+</span></span></span><span class="line"><span class="cl">  <span class="nx">ecsApi</span><span class="p">.</span><span class="nx">runECSTask</span><span class="p">(</span><span class="nx">params</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div><p>Line 8-9: Takes the Docker Task ARN and extracts the ECS Task Definition name from it. It will be used to run the ECS Task later.</p>
 <p>Line 17-19: Builds up the necessary parameters required by the Docker ECS Task to generate a thumbnail. It parses the video file name to extract the <code>frame_pos</code> of the frame that needs to be extracted as a thumbnail. Then, calls the helper method <code>runThumbnailGenerateTask</code> with the appropriate parameters.</p>
 <p>Line 25-58: Creates the <code>params</code> object that is expected by the <code>runECSTask</code> method. On line 27 and line 54, we use the <code>DOCKER_TASK_SUBNETS</code> values to assign the AWS VPC subnets required by the ECS Task. Finally on line 99, we call the <code>runECSTask</code> defined in the <code>ecs.js</code> helper file.</p>
 <p>Now let&rsquo;s add the code for handling the S3 event when a thumbnail is created and dropped into the output S3 bucket.</p>
@@ -644,41 +627,37 @@ var runThumbnailGenerateTask = (s3_video_url, thumbnail_file, frame_pos) =&gt; {
 <li>Both S3 buckets need public read access</li>
 </ul>
 <p>Let&rsquo;s update the <code>template.yaml</code> with these following sections:</p>
-<pre><code class="language-yaml">  ...
-  thumbOutputBucketPolicy: 
-    Type: AWS::S3::BucketPolicy
-    Properties: 
-      Bucket: !Ref objectStore16B4761A
-      PolicyDocument: 
-        Statement: 
-          - 
-            Action: 
-              - &quot;s3:GetObject&quot;
-            Effect: &quot;Allow&quot;
-            Resource: 
-              Fn::Join: 
-                - &quot;&quot;
-                - 
-                  - &quot;arn:aws:s3:::&quot;
-                  - 
-                    Ref: &quot;objectStore16B4761A&quot;
-                  - &quot;/*&quot;
-            Principal: &quot;*&quot;      
-  ...
-</code></pre>
-<p>Add <code>AccessControl: PublicRead</code> to both the S3 objects as follows:</p>
-<pre><code class="language-yaml">...
-  objectStore6A12D98C:
-	...
-      BucketName: !Sub ${AWS::StackName}-objectstore6a12d98c
-      AccessControl: PublicRead
-  objectStore3B0DC7B6:
-    ...
-      BucketName: !Sub ${AWS::StackName}-objectstore3b0dc7b6
-      AccessControl: PublicRead
-...
-</code></pre>
-<p>Last but not least, let&rsquo;s remove the event <code>s3:ObjectRemoved:*</code> from both Lambda functions, so that we don&rsquo;t get our fucntions called when we remove items from the S3 buckets.</p>
+<div class="highlight"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="w">  </span><span class="l">...</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">thumbOutputBucketPolicy</span><span class="p">:</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">Type</span><span class="p">:</span><span class="w"> </span><span class="l">AWS::S3::BucketPolicy</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">Properties</span><span class="p">:</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">Bucket</span><span class="p">:</span><span class="w"> </span>!<span class="l">Ref objectStore16B4761A</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">PolicyDocument</span><span class="p">:</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">Statement</span><span class="p">:</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span>- <span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">Action</span><span class="p">:</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="w">              </span>- <span class="s2">&#34;s3:GetObject&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">Effect</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;Allow&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">Resource</span><span class="p">:</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="w">              </span><span class="nt">Fn::Join</span><span class="p">:</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="w">                </span>- <span class="s2">&#34;&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                </span>- <span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                  </span>- <span class="s2">&#34;arn:aws:s3:::&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                  </span>- <span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                    </span><span class="nt">Ref</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;objectStore16B4761A&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                  </span>- <span class="s2">&#34;/*&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">Principal</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;*&#34;</span><span class="w">      
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="l">...</span></span></span></code></pre></div><p>Add <code>AccessControl: PublicRead</code> to both the S3 objects as follows:</p>
+<div class="highlight"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nn">...</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">objectStore6A12D98C</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="l">...</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">BucketName</span><span class="p">:</span><span class="w"> </span>!<span class="l">Sub ${AWS::StackName}-objectstore6a12d98c</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">AccessControl</span><span class="p">:</span><span class="w"> </span><span class="l">PublicRead</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">objectStore3B0DC7B6</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="l">...</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">BucketName</span><span class="p">:</span><span class="w"> </span>!<span class="l">Sub ${AWS::StackName}-objectstore3b0dc7b6</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">AccessControl</span><span class="p">:</span><span class="w"> </span><span class="l">PublicRead</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nn">...</span></span></span></code></pre></div><p>Last but not least, let&rsquo;s remove the event <code>s3:ObjectRemoved:*</code> from both Lambda functions, so that we don&rsquo;t get our fucntions called when we remove items from the S3 buckets.</p>
 <p>Raise and merge the <a href="https://github.com/rupakg/sls-video-processing-with-fargate/pull/6">PR</a> for branch <code>c6</code>. Time to deploy and run our application.</p>
 <h2 id="running-the-application">Running the Application<a class="heading-anchor" href="#running-the-application" aria-label="Link to this section" aria-describedby="running-the-application"></a></h2>
 <p>The lastest version of the application looks like the following:</p>
@@ -697,19 +676,15 @@ var runThumbnailGenerateTask = (s3_video_url, thumbnail_file, frame_pos) =&gt; {
 <p>If you are interested in the Lambda logs head over to the AWS Lambda console and locate your two functions. And you can see the logs generated as per our code.</p>
 <p>The logs for the <code>triggerOnUploadVideoStackery</code> function:</p>
 <pre><code>...
-2018-10-16T18:58:47.329Z	828abf9a-d175-11e8-8f31-a3496c7e476b	A new video file 'bunny_00-03.mp4' was uploaded to 'stackery-249834123825422-objectstore6a12d98c' for processing.
-2018-10-16T18:58:47.329Z	828abf9a-d175-11e8-8f31-a3496c7e476b	Processing file 'https://s3.amazonaws.com/stackery-249834123825422-objectstore6a12d98c/bunny_00-03.mp4' to extract frame from position '00:03' to generate thumbnail 'bunny.png'.
+2018-10-16T18:58:47.329Z	828abf9a-d175-11e8-8f31-a3496c7e476b	A new video file &#39;bunny_00-03.mp4&#39; was uploaded to &#39;stackery-249834123825422-objectstore6a12d98c&#39; for processing.
+2018-10-16T18:58:47.329Z	828abf9a-d175-11e8-8f31-a3496c7e476b	Processing file &#39;https://s3.amazonaws.com/stackery-249834123825422-objectstore6a12d98c/bunny_00-03.mp4&#39; to extract frame from position &#39;00:03&#39; to generate thumbnail &#39;bunny.png&#39;.
 ...
 END RequestId: 828abf9a-d175-11e8-8f31-a3496c7e476b
-REPORT RequestId: 828abf9a-d175-11e8-8f31-a3496c7e476b	Duration: 1439.70 ms	Billed Duration: 1500 ms Memory Size: 512 MB	Max Memory Used: 49 MB	
-</code></pre>
-<p>The logs for the <code>triggerOnThumbnailCreationStackery</code> function:</p>
+REPORT RequestId: 828abf9a-d175-11e8-8f31-a3496c7e476b	Duration: 1439.70 ms	Billed Duration: 1500 ms Memory Size: 512 MB	Max Memory Used: 49 MB	</code></pre><p>The logs for the <code>triggerOnThumbnailCreationStackery</code> function:</p>
 <pre><code>...
-2018-10-16T18:59:52.206Z	a931c549-d175-11e8-8383-8731cad6c9dd	A new thumbnail file was generated at 'https://s3.amazonaws.com/stackery-249834123825422-objectstore3b0dc7b6/bunny.png'.
+2018-10-16T18:59:52.206Z	a931c549-d175-11e8-8383-8731cad6c9dd	A new thumbnail file was generated at &#39;https://s3.amazonaws.com/stackery-249834123825422-objectstore3b0dc7b6/bunny.png&#39;.
 END RequestId: a931c549-d175-11e8-8383-8731cad6c9dd
-REPORT RequestId: a931c549-d175-11e8-8383-8731cad6c9dd	Duration: 5.69 ms	Billed Duration: 100 ms Memory Size: 512 MB	Max Memory Used: 39 MB	
-</code></pre>
-<p>You can also view the traces in AWS X-Ray for the <code>triggerOnUploadVideoStackery</code> and <code>triggerOnThumbnailCreationStackery</code> functions respectively:</p>
+REPORT RequestId: a931c549-d175-11e8-8383-8731cad6c9dd	Duration: 5.69 ms	Billed Duration: 100 ms Memory Size: 512 MB	Max Memory Used: 39 MB	</code></pre><p>You can also view the traces in AWS X-Ray for the <code>triggerOnUploadVideoStackery</code> and <code>triggerOnThumbnailCreationStackery</code> functions respectively:</p>
 <p><img src="https://user-images.githubusercontent.com/8188/47041225-3b795480-d156-11e8-8401-93dc980cabbb.png" alt="image" loading="lazy"></p>
 <p><img src="https://user-images.githubusercontent.com/8188/47041287-69f72f80-d156-11e8-887c-2b3c143027c5.png" alt="image" loading="lazy"></p>
 <h2 id="error-handling">Error Handling<a class="heading-anchor" href="#error-handling" aria-label="Link to this section" aria-describedby="error-handling"></a></h2>
@@ -868,20 +843,6 @@ REPORT RequestId: a931c549-d175-11e8-8383-8731cad6c9dd	Duration: 5.69 ms	Billed 
 
   gtag('config', 'G-JS2QC0T2RX');
 </script>
-
-
-    
-        
-        
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/highlight.min.js"></script>
-        
-        <script type="text/javascript">
-            hljs.configure({languages: []});
-            hljs.initHighlightingOnLoad();
-        </script>
-        
-        
-
 
 
     

@@ -66,16 +66,9 @@
             if (theme === 'light' || theme === 'dark') document.documentElement.setAttribute('data-theme', theme);
         } catch (e) {}
     </script>
-    
-
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/github.min.css">
-
-
-
-<link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.e942a6c2820239af6ac2b9f7fda309c5aa7b9abfc7eced35d9afdce991b5c8fe.css">
+<link rel="stylesheet" href="/css/site.min.c0f1d979179f7ff29889f885a438d89f6c9b092387329acac12dfbc42384f573.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
 <link rel="stylesheet" href="/css/print.min.31ff7ceaac6f12b5059b26293251e4f9febf2e0c2c16e244a4ce4da967c96278.css" media="print">
 
@@ -357,22 +350,16 @@
 <p>💬 <strong>Prompt</strong>: <em>Add a feature to assign categories like Personal, Work etc. to a todo item. Create a separate screen to add, edit and delete categories.</em></p>
 <p>❌ First attempt, had some errors, which Bolt analyzed and proposed to fix.</p>
 <p>❌ Even with multiple attempts, Bolt could not fix the following error. It went into a loop showing the same errors and not able to fix the errors.</p>
-<pre><code>Error: A &lt;Select.Item /&gt; must have a value prop that is not an empty string. This is because the Select value can be set to an empty string to clear the selection and show the placeholder.
-</code></pre>
-<p>👨🏼‍💻Intervention from an engineer who knew the code was required in this case. The fix was pretty simple, and I manually fixed the code.</p>
+<pre><code>Error: A &lt;Select.Item /&gt; must have a value prop that is not an empty string. This is because the Select value can be set to an empty string to clear the selection and show the placeholder.</code></pre><p>👨🏼‍💻Intervention from an engineer who knew the code was required in this case. The fix was pretty simple, and I manually fixed the code.</p>
 <p>Updated the following lines from:</p>
-<pre><code>&lt;Select value={value || ''} onValueChange={(val) =&gt; onChange(val || null)}&gt;
+<pre><code>&lt;Select value={value || &#39;&#39;} onValueChange={(val) =&gt; onChange(val || null)}&gt;
 ...
 ...
-&lt;SelectItem value=&quot;&quot;&gt;No category&lt;/SelectItem&gt;
-</code></pre>
-<p>to</p>
-<pre><code>&lt;Select value={value || ''} onValueChange={(val) =&gt; onChange(val === &quot;unassigned&quot; ? null : val)}&gt;
+&lt;SelectItem value=&#34;&#34;&gt;No category&lt;/SelectItem&gt;</code></pre><p>to</p>
+<pre><code>&lt;Select value={value || &#39;&#39;} onValueChange={(val) =&gt; onChange(val === &#34;unassigned&#34; ? null : val)}&gt;
 ...
 ...
-&lt;SelectItem value=&quot;unassigned&quot;&gt;No category&lt;/SelectItem&gt;
-</code></pre>
-<p>The above changes fixed the code and we have a working app again. 🎇</p>
+&lt;SelectItem value=&#34;unassigned&#34;&gt;No category&lt;/SelectItem&gt;</code></pre><p>The above changes fixed the code and we have a working app again. 🎇</p>
 <p><img src="https://github.com/user-attachments/assets/4688a4fc-6cdc-47ff-b1d3-55a2fa0e0c09" alt="Todo List app created using Bolt.new" loading="lazy"></p>
 <p>😢 Unfortunately, at this point I had used all my remaining tokens so I could not proceed further.</p>
 <p>🎉 But, overall, I had a blast building with Bolt.new. As you can see that in about 5 mins, I had a fully functioning app ready to go, built by just supplying some simple prompts. That is really cool and very powerful.</p>
@@ -540,20 +527,6 @@
 
   gtag('config', 'G-JS2QC0T2RX');
 </script>
-
-
-    
-        
-        
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/highlight.min.js"></script>
-        
-        <script type="text/javascript">
-            hljs.configure({languages: []});
-            hljs.initHighlightingOnLoad();
-        </script>
-        
-        
-
 
 
     

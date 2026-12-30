@@ -63,16 +63,9 @@
             if (theme === 'light' || theme === 'dark') document.documentElement.setAttribute('data-theme', theme);
         } catch (e) {}
     </script>
-    
-
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/github.min.css">
-
-
-
-<link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.e942a6c2820239af6ac2b9f7fda309c5aa7b9abfc7eced35d9afdce991b5c8fe.css">
+<link rel="stylesheet" href="/css/site.min.c0f1d979179f7ff29889f885a438d89f6c9b092387329acac12dfbc42384f573.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
 <link rel="stylesheet" href="/css/print.min.31ff7ceaac6f12b5059b26293251e4f9febf2e0c2c16e244a4ce4da967c96278.css" media="print">
 
@@ -371,9 +364,7 @@
 <h2 id="creating-the-strapi-app">Creating the Strapi app<a class="heading-anchor" href="#creating-the-strapi-app" aria-label="Link to this section" aria-describedby="creating-the-strapi-app"></a></h2>
 <p>Let&rsquo;s create the Strapi app named <code>strapi-books-api</code> that will manage the content for a list of books with their authors, and then expose the data via APIs.</p>
 <p>I. To create the Strapi project, let&rsquo;s run the following command in a terminal window:</p>
-<pre><code class="language-bash">npx create-strapi-app@4.5.6 strapi-books-api
-</code></pre>
-<p>where,</p>
+<div class="highlight"><pre class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">npx create-strapi-app@4.5.6 strapi-books-api</span></span></code></pre></div><p>where,</p>
 <ul>
 <li><code>create-strapi-app</code> is the Strapi package</li>
 <li><code>@4.5.6</code> indicates the version of the Strapi package being used</li>
@@ -382,68 +373,64 @@
 <p>The above command will ask to install the <code>create-strapi-app@4.5.6</code> package. It will also create a folder under the current folder by the project name <code>strapi-books-api</code>.</p>
 <p>II. Choose the installation type as: <code>Quickstart (recommended)</code>. This will allow Strapi to use SQLite as the default database. You can choose to use the <code>Custom (manual settings)</code> option if you want to use any of the other supported databases.</p>
 <p>III. Here is what the output will look like:</p>
-<pre><code class="language-bash">Need to install the following packages:
-  create-strapi-app@4.5.6
-Ok to proceed? (y) y
-? Choose your installation type Quickstart (recommended)
-Creating a quickstart project.
-Creating a new Strapi application at /&lt;your project path&gt;/strapi-books-api.
-Creating files.
-⠇ Installing dependencies: ...
-Dependencies installed successfully.
-
-Your application was created at /&lt;your project path&gt;/strapi-books-api.
-</code></pre>
-<p>IV. At the end of the Strapi app creation process, a set of documentation pointers are generated and displayed on the terminal:</p>
-<pre><code class="language-bash">Available commands in your project:
-
-  npm run develop
-  Start Strapi in watch mode. (Changes in Strapi project files will trigger a server restart)
-
-  npm run start
-  Start Strapi without watch mode.
-
-  npm run build
-  Build Strapi admin panel.
-
-  npm run strapi
-  Display all available commands.
-
-You can start by doing:
-
-  cd /&lt;your project path&gt;/strapi-books-api
-  npm run develop
-
-Running your Strapi application.
-
-&gt; strapi-books-api@0.1.0 develop
-&gt; strapi develop
-
-Building your admin UI with development configuration...
-Admin UI built successfully
-[2023-01-25 08:17:45.397] info: The Users &amp; Permissions plugin automatically generated a jwt secret and stored it in .env under the name JWT_SECRET.
-
- Project information
-
-┌────────────────────┬──────────────────────────────────────────────────┐
-│ Time               │ Wed Jan 25 2023 08:17:46 GMT-0500 (Eastern Stan… │
-│ Launched in        │ 3911 ms                                          │
-│ Environment        │ development                                      │
-│ Process PID        │ 24703                                            │
-│ Version            │ 4.5.6 (node v18.13.0)                            │
-│ Edition            │ Community                                        │
-└────────────────────┴──────────────────────────────────────────────────┘
-
- Actions available
-
-One more thing...
-Create your first administrator 💻 by going to the administration panel at:
-
-┌─────────────────────────────┐
-│ http://localhost:1337/admin │
-└─────────────────────────────┘
-</code></pre>
-<p><strong>Note</strong>: For the curious reader, please note the fact that a <code>jwt</code> secret was automatically created. <code>The Users &amp; Permissions plugin automatically generated a jwt secret and stored it in .env under the name JWT_SECRET.</code></p>
+<div class="highlight"><pre class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">Need to install the following packages:
+</span></span><span class="line"><span class="cl">  create-strapi-app@4.5.6
+</span></span><span class="line"><span class="cl">Ok to proceed? <span class="o">(</span>y<span class="o">)</span> y
+</span></span><span class="line"><span class="cl">? Choose your installation <span class="nb">type</span> Quickstart <span class="o">(</span>recommended<span class="o">)</span>
+</span></span><span class="line"><span class="cl">Creating a quickstart project.
+</span></span><span class="line"><span class="cl">Creating a new Strapi application at /&lt;your project path&gt;/strapi-books-api.
+</span></span><span class="line"><span class="cl">Creating files.
+</span></span><span class="line"><span class="cl">⠇ Installing dependencies: ...
+</span></span><span class="line"><span class="cl">Dependencies installed successfully.
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Your application was created at /&lt;your project path&gt;/strapi-books-api.</span></span></code></pre></div><p>IV. At the end of the Strapi app creation process, a set of documentation pointers are generated and displayed on the terminal:</p>
+<div class="highlight"><pre class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">Available commands in your project:
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  npm run develop
+</span></span><span class="line"><span class="cl">  Start Strapi in watch mode. <span class="o">(</span>Changes in Strapi project files will trigger a server restart<span class="o">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  npm run start
+</span></span><span class="line"><span class="cl">  Start Strapi without watch mode.
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  npm run build
+</span></span><span class="line"><span class="cl">  Build Strapi admin panel.
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  npm run strapi
+</span></span><span class="line"><span class="cl">  Display all available commands.
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">You can start by doing:
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nb">cd</span> /&lt;your project path&gt;/strapi-books-api
+</span></span><span class="line"><span class="cl">  npm run develop
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Running your Strapi application.
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">&gt; strapi-books-api@0.1.0 develop
+</span></span><span class="line"><span class="cl">&gt; strapi develop
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Building your admin UI with development configuration...
+</span></span><span class="line"><span class="cl">Admin UI built successfully
+</span></span><span class="line"><span class="cl"><span class="o">[</span>2023-01-25 08:17:45.397<span class="o">]</span> info: The Users <span class="p">&amp;</span> Permissions plugin automatically generated a jwt secret and stored it in .env under the name JWT_SECRET.
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"> Project information
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">┌────────────────────┬──────────────────────────────────────────────────┐
+</span></span><span class="line"><span class="cl">│ Time               │ Wed Jan <span class="m">25</span> <span class="m">2023</span> 08:17:46 GMT-0500 <span class="o">(</span>Eastern Stan… │
+</span></span><span class="line"><span class="cl">│ Launched in        │ <span class="m">3911</span> ms                                          │
+</span></span><span class="line"><span class="cl">│ Environment        │ development                                      │
+</span></span><span class="line"><span class="cl">│ Process PID        │ <span class="m">24703</span>                                            │
+</span></span><span class="line"><span class="cl">│ Version            │ 4.5.6 <span class="o">(</span>node v18.13.0<span class="o">)</span>                            │
+</span></span><span class="line"><span class="cl">│ Edition            │ Community                                        │
+</span></span><span class="line"><span class="cl">└────────────────────┴──────────────────────────────────────────────────┘
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"> Actions available
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">One more thing...
+</span></span><span class="line"><span class="cl">Create your first administrator 💻 by going to the administration panel at:
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">┌─────────────────────────────┐
+</span></span><span class="line"><span class="cl">│ http://localhost:1337/admin │
+</span></span><span class="line"><span class="cl">└─────────────────────────────┘</span></span></code></pre></div><p><strong>Note</strong>: For the curious reader, please note the fact that a <code>jwt</code> secret was automatically created. <code>The Users &amp; Permissions plugin automatically generated a jwt secret and stored it in .env under the name JWT_SECRET.</code></p>
 <p>V. The above creation process automatically triggers running the app, and opens a browser window to <code>http://localhost:1337/admin/auth/register-admin</code> for creating a new admin user. Fill in the info. on the screen to create an admin user.
 <strong>Note:</strong> This is a local user and is <strong>required</strong> to manage content in the Strapi Dashboard UI.</p>
 <p><img src="https://user-images.githubusercontent.com/8188/214574738-362f66e0-209c-418a-810b-cc2573e8ab87.png" alt="The Welcome to Strapi screen for creating a new admin user" loading="lazy">
@@ -583,113 +570,105 @@ Create your first administrator 💻 by going to the administration panel at:
 <h2 id="accessing-the-content">Accessing the content<a class="heading-anchor" href="#accessing-the-content" aria-label="Link to this section" aria-describedby="accessing-the-content"></a></h2>
 <p>Strapi automatically creates API routes and exposes the content via APIs. Let&rsquo;s look at retrieving the content using the APIs that Strapi created for us.</p>
 <p>The general format of the API url is as follows:</p>
-<pre><code>http://localhost:1337/api/{content_type_plural}
-</code></pre>
-<h3 id="get-books">Get Books<a class="heading-anchor" href="#get-books" aria-label="Link to this section" aria-describedby="get-books"></a></h3>
+<pre><code>http://localhost:1337/api/{content_type_plural}</code></pre><h3 id="get-books">Get Books<a class="heading-anchor" href="#get-books" aria-label="Link to this section" aria-describedby="get-books"></a></h3>
 <p>Point your browser to this url: <code>http://localhost:1337/api/books</code> and you will see the books you have added as shown below:</p>
-<pre><code class="language-json">{&quot;data&quot;: 
-   [{
-	   &quot;id&quot;: 1,
-	   &quot;attributes&quot;: {
-	     &quot;name&quot;: &quot;Will&quot;,
-	     &quot;description&quot;: &quot;Will Smith’s transformation from a West Philadelphia kid to one of the biggest rap stars of his era, and then one of the biggest...&quot;,
-	     &quot;format&quot;: &quot;Hardcover&quot;,
-	     &quot;isbn&quot;: &quot;0593152301&quot;,
-	     &quot;published_year&quot;: &quot;2022-01-11&quot;,
-	     &quot;buy_url&quot;: &quot;[https://amzn.to/3XeaTzt](https://amzn.to/3XeaTzt)&quot;,
-	     &quot;createdAt&quot;: &quot;2023-02-10T14:19:36.054Z&quot;,
-	     &quot;updatedAt&quot;: &quot;2023-02-10T14:28:12.687Z&quot;,
-	     &quot;publishedAt&quot;: &quot;2023-02-10T14:28:12.675Z&quot;
-	   }
-    }],
-	&quot;meta&quot;: {
-	  &quot;pagination&quot;: {&quot;page&quot;: 1,&quot;pageSize&quot;: 25,&quot;pageCount&quot;: 1,&quot;total&quot;: 1}
-	}
-}
-</code></pre>
-<p><strong>Note</strong>: I have chopped the <code>description</code> field for brevity.</p>
+<div class="highlight"><pre class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span><span class="nt">&#34;data&#34;</span><span class="p">:</span> 
+</span></span><span class="line"><span class="cl">   <span class="p">[{</span>
+</span></span><span class="line"><span class="cl">	   <span class="nt">&#34;id&#34;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">	   <span class="nt">&#34;attributes&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">	     <span class="nt">&#34;name&#34;</span><span class="p">:</span> <span class="s2">&#34;Will&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">	     <span class="nt">&#34;description&#34;</span><span class="p">:</span> <span class="s2">&#34;Will Smith’s transformation from a West Philadelphia kid to one of the biggest rap stars of his era, and then one of the biggest...&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">	     <span class="nt">&#34;format&#34;</span><span class="p">:</span> <span class="s2">&#34;Hardcover&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">	     <span class="nt">&#34;isbn&#34;</span><span class="p">:</span> <span class="s2">&#34;0593152301&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">	     <span class="nt">&#34;published_year&#34;</span><span class="p">:</span> <span class="s2">&#34;2022-01-11&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">	     <span class="nt">&#34;buy_url&#34;</span><span class="p">:</span> <span class="s2">&#34;[https://amzn.to/3XeaTzt](https://amzn.to/3XeaTzt)&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">	     <span class="nt">&#34;createdAt&#34;</span><span class="p">:</span> <span class="s2">&#34;2023-02-10T14:19:36.054Z&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">	     <span class="nt">&#34;updatedAt&#34;</span><span class="p">:</span> <span class="s2">&#34;2023-02-10T14:28:12.687Z&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">	     <span class="nt">&#34;publishedAt&#34;</span><span class="p">:</span> <span class="s2">&#34;2023-02-10T14:28:12.675Z&#34;</span>
+</span></span><span class="line"><span class="cl">	   <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}],</span>
+</span></span><span class="line"><span class="cl">	<span class="nt">&#34;meta&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">	  <span class="nt">&#34;pagination&#34;</span><span class="p">:</span> <span class="p">{</span><span class="nt">&#34;page&#34;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span><span class="nt">&#34;pageSize&#34;</span><span class="p">:</span> <span class="mi">25</span><span class="p">,</span><span class="nt">&#34;pageCount&#34;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span><span class="nt">&#34;total&#34;</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span>
+</span></span><span class="line"><span class="cl">	<span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div><p><strong>Note</strong>: I have chopped the <code>description</code> field for brevity.</p>
 <h3 id="get-authors">Get Authors<a class="heading-anchor" href="#get-authors" aria-label="Link to this section" aria-describedby="get-authors"></a></h3>
 <p>Point your browser to this url: <code>http://localhost:1337/api/authors</code> and you will see the authors you have added as shown below:</p>
-<pre><code class="language-json">{&quot;data&quot;: 
-   [{
-	   &quot;id&quot;: 1,
-	   &quot;attributes&quot;: {
-	     &quot;name&quot;: &quot;Will Smith&quot;,
-	     &quot;bio&quot;: null,
-	     &quot;createdAt&quot;: &quot;2023-02-10T14:20:12.583Z&quot;,
-	     &quot;updatedAt&quot;: &quot;2023-02-10T14:28:30.556Z&quot;,
-	     &quot;publishedAt&quot;: &quot;2023-02-10T14:28:30.551Z&quot;
-	   }
-   },
-   {
-	   &quot;id&quot;: 2,
-	   &quot;attributes&quot;: {
-	     &quot;name&quot;: &quot;Mark Manson&quot;,
-	     &quot;bio&quot;: null,
-	     &quot;createdAt&quot;: &quot;2023-02-10T14:20:43.131Z&quot;,
-	     &quot;updatedAt&quot;: &quot;2023-02-10T14:28:19.116Z&quot;,
-	     &quot;publishedAt&quot;: &quot;2023-02-10T14:28:19.109Z&quot;
-	   }
-   }],
-   &quot;meta&quot;: {
-	   &quot;pagination&quot;: {&quot;page&quot;: 1,&quot;pageSize&quot;: 25,&quot;pageCount&quot;: 1,&quot;total&quot;: 2}
-   }
-}
-</code></pre>
-<h3 id="get-books-with-authors">Get Books with Authors<a class="heading-anchor" href="#get-books-with-authors" aria-label="Link to this section" aria-describedby="get-books-with-authors"></a></h3>
+<div class="highlight"><pre class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span><span class="nt">&#34;data&#34;</span><span class="p">:</span> 
+</span></span><span class="line"><span class="cl">   <span class="p">[{</span>
+</span></span><span class="line"><span class="cl">	   <span class="nt">&#34;id&#34;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">	   <span class="nt">&#34;attributes&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">	     <span class="nt">&#34;name&#34;</span><span class="p">:</span> <span class="s2">&#34;Will Smith&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">	     <span class="nt">&#34;bio&#34;</span><span class="p">:</span> <span class="kc">null</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">	     <span class="nt">&#34;createdAt&#34;</span><span class="p">:</span> <span class="s2">&#34;2023-02-10T14:20:12.583Z&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">	     <span class="nt">&#34;updatedAt&#34;</span><span class="p">:</span> <span class="s2">&#34;2023-02-10T14:28:30.556Z&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">	     <span class="nt">&#34;publishedAt&#34;</span><span class="p">:</span> <span class="s2">&#34;2023-02-10T14:28:30.551Z&#34;</span>
+</span></span><span class="line"><span class="cl">	   <span class="p">}</span>
+</span></span><span class="line"><span class="cl">   <span class="p">},</span>
+</span></span><span class="line"><span class="cl">   <span class="p">{</span>
+</span></span><span class="line"><span class="cl">	   <span class="nt">&#34;id&#34;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">	   <span class="nt">&#34;attributes&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">	     <span class="nt">&#34;name&#34;</span><span class="p">:</span> <span class="s2">&#34;Mark Manson&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">	     <span class="nt">&#34;bio&#34;</span><span class="p">:</span> <span class="kc">null</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">	     <span class="nt">&#34;createdAt&#34;</span><span class="p">:</span> <span class="s2">&#34;2023-02-10T14:20:43.131Z&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">	     <span class="nt">&#34;updatedAt&#34;</span><span class="p">:</span> <span class="s2">&#34;2023-02-10T14:28:19.116Z&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">	     <span class="nt">&#34;publishedAt&#34;</span><span class="p">:</span> <span class="s2">&#34;2023-02-10T14:28:19.109Z&#34;</span>
+</span></span><span class="line"><span class="cl">	   <span class="p">}</span>
+</span></span><span class="line"><span class="cl">   <span class="p">}],</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;meta&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">	   <span class="nt">&#34;pagination&#34;</span><span class="p">:</span> <span class="p">{</span><span class="nt">&#34;page&#34;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span><span class="nt">&#34;pageSize&#34;</span><span class="p">:</span> <span class="mi">25</span><span class="p">,</span><span class="nt">&#34;pageCount&#34;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span><span class="nt">&#34;total&#34;</span><span class="p">:</span> <span class="mi">2</span><span class="p">}</span>
+</span></span><span class="line"><span class="cl">   <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div><h3 id="get-books-with-authors">Get Books with Authors<a class="heading-anchor" href="#get-books-with-authors" aria-label="Link to this section" aria-describedby="get-books-with-authors"></a></h3>
 <p>Point your browser to this url: <code>http://localhost:1337/api/books?populate=*</code> and you will see the books along with the author data you have added as shown below:</p>
-<pre><code class="language-json">{
-  &quot;data&quot;: [{
-    &quot;id&quot;: 1,
-    &quot;attributes&quot;: {
-      &quot;name&quot;: &quot;Will&quot;,
-      &quot;description&quot;: &quot;Will Smith’s transformation from a West Philadelphia kid to one of the biggest rap stars of his era...&quot;,
-      &quot;format&quot;: &quot;Hardcover&quot;,
-      &quot;isbn&quot;: &quot;0593152301&quot;,
-      &quot;published_year&quot;: &quot;2022-01-11&quot;,
-      &quot;buy_url&quot;: &quot;https://amzn.to/3XeaTzt&quot;,
-      // ... clipped for brevity
-      &quot;cover_pic&quot;: {
-        &quot;data&quot;: {
-          &quot;id&quot;: 1,
-          &quot;attributes&quot;: {
-            &quot;name&quot;: &quot;will_cover.jpeg&quot;,
-            // ... clipped for brevity
-          }
-        }
-      },
-      &quot;authors&quot;: {
-        &quot;data&quot;: [{
-            &quot;id&quot;: 1,
-            &quot;attributes&quot;: {
-              &quot;name&quot;: &quot;Will Smith&quot;,
-              &quot;bio&quot;: null,
-              // ... clipped for brevity
-            }
-          },
-          {
-            &quot;id&quot;: 2,
-            &quot;attributes&quot;: {
-              &quot;name&quot;: &quot;Mark Manson&quot;,
-              &quot;bio&quot;: null,
-			        // ... clipped for brevity
-            }
-          }
-        ]
-      }
-    }
-  }],
-  &quot;meta&quot;: {
-    &quot;pagination&quot;: {
-      &quot;page&quot;: 1,
-      &quot;pageSize&quot;: 25,
-      &quot;pageCount&quot;: 1,
-      &quot;total&quot;: 1
-    }
-  }
-}
-</code></pre>
-<p>That concludes the article looking at Strapi CMS for managing content and accessing the content via the APIs. You can follow along with the article and review the <a href="https://github.com/rupakg/strapi-books-api">source code repository</a> for the <code>strapi-books-api</code> app project we created in this article.</p>
+<div class="highlight"><pre class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;data&#34;</span><span class="p">:</span> <span class="p">[{</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;id&#34;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;attributes&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;name&#34;</span><span class="p">:</span> <span class="s2">&#34;Will&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;description&#34;</span><span class="p">:</span> <span class="s2">&#34;Will Smith’s transformation from a West Philadelphia kid to one of the biggest rap stars of his era...&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;format&#34;</span><span class="p">:</span> <span class="s2">&#34;Hardcover&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;isbn&#34;</span><span class="p">:</span> <span class="s2">&#34;0593152301&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;published_year&#34;</span><span class="p">:</span> <span class="s2">&#34;2022-01-11&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;buy_url&#34;</span><span class="p">:</span> <span class="s2">&#34;https://amzn.to/3XeaTzt&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="c1">// ... clipped for brevity
+</span></span></span><span class="line"><span class="cl">      <span class="nt">&#34;cover_pic&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&#34;data&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">          <span class="nt">&#34;id&#34;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">          <span class="nt">&#34;attributes&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;name&#34;</span><span class="p">:</span> <span class="s2">&#34;will_cover.jpeg&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="c1">// ... clipped for brevity
+</span></span></span><span class="line"><span class="cl">          <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">      <span class="p">},</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;authors&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&#34;data&#34;</span><span class="p">:</span> <span class="p">[{</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;id&#34;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;attributes&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">              <span class="nt">&#34;name&#34;</span><span class="p">:</span> <span class="s2">&#34;Will Smith&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">              <span class="nt">&#34;bio&#34;</span><span class="p">:</span> <span class="kc">null</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">              <span class="c1">// ... clipped for brevity
+</span></span></span><span class="line"><span class="cl">            <span class="p">}</span>
+</span></span><span class="line"><span class="cl">          <span class="p">},</span>
+</span></span><span class="line"><span class="cl">          <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;id&#34;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;attributes&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">              <span class="nt">&#34;name&#34;</span><span class="p">:</span> <span class="s2">&#34;Mark Manson&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">              <span class="nt">&#34;bio&#34;</span><span class="p">:</span> <span class="kc">null</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">			        <span class="c1">// ... clipped for brevity
+</span></span></span><span class="line"><span class="cl">            <span class="p">}</span>
+</span></span><span class="line"><span class="cl">          <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="p">]</span>
+</span></span><span class="line"><span class="cl">      <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}],</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;meta&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;pagination&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;page&#34;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;pageSize&#34;</span><span class="p">:</span> <span class="mi">25</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;pageCount&#34;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;total&#34;</span><span class="p">:</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div><p>That concludes the article looking at Strapi CMS for managing content and accessing the content via the APIs. You can follow along with the article and review the <a href="https://github.com/rupakg/strapi-books-api">source code repository</a> for the <code>strapi-books-api</code> app project we created in this article.</p>
 <blockquote>
 <p>Check out the part 2 article on <a href="/posts/how-to-programmatically-manage-website-content-using-strapi-cms/">How to Programmatically Manage Website Content Using Strapi CMS</a>.</p>
 </blockquote>
@@ -849,20 +828,6 @@ Create your first administrator 💻 by going to the administration panel at:
 
   gtag('config', 'G-JS2QC0T2RX');
 </script>
-
-
-    
-        
-        
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/highlight.min.js"></script>
-        
-        <script type="text/javascript">
-            hljs.configure({languages: []});
-            hljs.initHighlightingOnLoad();
-        </script>
-        
-        
-
 
 
     

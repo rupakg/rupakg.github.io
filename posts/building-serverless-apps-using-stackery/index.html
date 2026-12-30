@@ -64,16 +64,9 @@
             if (theme === 'light' || theme === 'dark') document.documentElement.setAttribute('data-theme', theme);
         } catch (e) {}
     </script>
-    
-
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/github.min.css">
-
-
-
-<link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.e942a6c2820239af6ac2b9f7fda309c5aa7b9abfc7eced35d9afdce991b5c8fe.css">
+<link rel="stylesheet" href="/css/site.min.c0f1d979179f7ff29889f885a438d89f6c9b092387329acac12dfbc42384f573.css">
 <link rel="stylesheet" href="/css/links.min.9731682b7aff7a464fb881c54918248409f9c4a594c66d9d6059635fcfe6946e.css">
 <link rel="stylesheet" href="/css/print.min.31ff7ceaac6f12b5059b26293251e4f9febf2e0c2c16e244a4ce4da967c96278.css" media="print">
 
@@ -354,29 +347,27 @@
 <p><img src="https://user-images.githubusercontent.com/8188/45848098-3b269e80-bcfb-11e8-9653-57f31d22e425.png" alt="image" loading="lazy"></p>
 <p>And, so that you don&rsquo;t have to waste 30 mins of your life doing this, here is the <a href="https://gist.github.com/rupakg/8c14080d20381cf4de51e7b2a0d886e7">JSON for the above policy</a>. Enjoy!</p>
 <p>To link AWS and Stackery run <code>stackery aws setup</code> on your terminal.</p>
-<pre><code class="language-bash">~ ⚡ stackery aws setup
-...
-Detected AWS profiles in /Users/rupakg/.aws/credentials
-? Which AWS profile should be used: stackery
-Fetching AWS account details... Success.
-
-AWS account details:
-+ Account ID: XXXXXXXXXXX
-+ Default Region: us-east-1 (modify with --region flag)
-+ Account Alias Name: xxxxxxxx
-
-Setup Stackery Agent to enable Serverless Operations Console?
-Stackery Agent consists of a limited permission IAM role used to propose change
-sets and minimal AWS resources used to provide dashboard visibility.  You can
-remove these resources via the AWS CloudFormation console at any time.
-? Confirm Yes
-
-Initiating Setup...  Done
-Stackery Agent setup takes about 1 minute.
-Setting up Stackery Agent....................... Success
-Stackery Agent setup was successful.
-</code></pre>
-<p>Stackery CLI will look for existing AWS credentials in environment variables, <code>~/.aws/config</code>, and <code>~/.aws/credentials</code>. If it does not find any AWS credentials, then it will prompt you to enter the credentials. Since this is a new user, enter the credentials at the prompt. You can use multiple AWS profiles as needed. You can pick your AWS profile while setting up Stackery as well.</p>
+<div class="highlight"><pre class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">~ ⚡ stackery aws setup
+</span></span><span class="line"><span class="cl">...
+</span></span><span class="line"><span class="cl">Detected AWS profiles in /Users/rupakg/.aws/credentials
+</span></span><span class="line"><span class="cl">? Which AWS profile should be used: stackery
+</span></span><span class="line"><span class="cl">Fetching AWS account details... Success.
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">AWS account details:
+</span></span><span class="line"><span class="cl">+ Account ID: XXXXXXXXXXX
+</span></span><span class="line"><span class="cl">+ Default Region: us-east-1 <span class="o">(</span>modify with --region flag<span class="o">)</span>
+</span></span><span class="line"><span class="cl">+ Account Alias Name: xxxxxxxx
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Setup Stackery Agent to <span class="nb">enable</span> Serverless Operations Console?
+</span></span><span class="line"><span class="cl">Stackery Agent consists of a limited permission IAM role used to propose change
+</span></span><span class="line"><span class="cl">sets and minimal AWS resources used to provide dashboard visibility.  You can
+</span></span><span class="line"><span class="cl">remove these resources via the AWS CloudFormation console at any time.
+</span></span><span class="line"><span class="cl">? Confirm Yes
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Initiating Setup...  Done
+</span></span><span class="line"><span class="cl">Stackery Agent setup takes about <span class="m">1</span> minute.
+</span></span><span class="line"><span class="cl">Setting up Stackery Agent....................... Success
+</span></span><span class="line"><span class="cl">Stackery Agent setup was successful.</span></span></code></pre></div><p>Stackery CLI will look for existing AWS credentials in environment variables, <code>~/.aws/config</code>, and <code>~/.aws/credentials</code>. If it does not find any AWS credentials, then it will prompt you to enter the credentials. Since this is a new user, enter the credentials at the prompt. You can use multiple AWS profiles as needed. You can pick your AWS profile while setting up Stackery as well.</p>
 <p>That should take care of setting up Stackery, and we are on our way to building serverless applications.</p>
 <h2 id="creating-our-first-app-in-stackery">Creating our first app in Stackery<a class="heading-anchor" href="#creating-our-first-app-in-stackery" aria-label="Link to this section" aria-describedby="creating-our-first-app-in-stackery"></a></h2>
 <p>Once you have linked your AWS account with Stackery, we can now create our first serverless application.</p>
@@ -593,20 +584,6 @@ Stackery Agent setup was successful.
 
   gtag('config', 'G-JS2QC0T2RX');
 </script>
-
-
-    
-        
-        
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/highlight.min.js"></script>
-        
-        <script type="text/javascript">
-            hljs.configure({languages: []});
-            hljs.initHighlightingOnLoad();
-        </script>
-        
-        
-
 
 
     
