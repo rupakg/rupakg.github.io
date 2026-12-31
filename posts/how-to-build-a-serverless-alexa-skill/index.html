@@ -241,9 +241,10 @@
 <h2 id="add-the-alexa-skills-plugin">Add the Alexa skills plugin<a class="heading-anchor" href="#add-the-alexa-skills-plugin" aria-label="Link to this section" aria-describedby="add-the-alexa-skills-plugin"></a></h2>
 <p>Next, we will use the <a href="https://github.com/marcy-terui/serverless-alexa-skills">serverless-alexa-skills</a> plugin by Masashi Terui. It enables us to manage Alexa skills via the Serverless Framework. That is big deal. Without the plugin, you would have to set up the Alexa skill manually using the Amazon Alexa Skill Developer console.</p>
 <p>Let&rsquo;s install the <code>serverless-alexa-skills</code> plugin by running:</p>
-<pre><code>$ sls plugin install -n serverless-alexa-skills</code></pre><p>This will add the plugin to the plugins section of the <code>serverless.yml</code> file:</p>
-<pre><code>plugins:
-  - serverless-alexa-skills</code></pre><p>Under the hood, the <code>serverless-alexa-skills</code> plugin uses the <a href="https://developer.amazon.com/docs/smapi/ask-cli-intro.html#smapi-intro">Alexa Skill Management API</a>. To be able to use the API, we will need to set up credentials with Amazon and authenticate with Amazon.</p>
+<div class="highlight"><pre class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> sls plugin install -n serverless-alexa-skills
+</span></span></code></pre></div><p>This will add the plugin to the plugins section of the <code>serverless.yml</code> file:</p>
+<div class="highlight"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">plugins</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="l">serverless-alexa-skills</span></span></span></code></pre></div><p>Under the hood, the <code>serverless-alexa-skills</code> plugin uses the <a href="https://developer.amazon.com/docs/smapi/ask-cli-intro.html#smapi-intro">Alexa Skill Management API</a>. To be able to use the API, we will need to set up credentials with Amazon and authenticate with Amazon.</p>
 <h3 id="set-up-credentials">Set up credentials<a class="heading-anchor" href="#set-up-credentials" aria-label="Link to this section" aria-describedby="set-up-credentials"></a></h3>
 <p><strong>Login with Amazon</strong> is an OAuth2.0 single sign-on (SSO) system using your Amazon.com account.</p>
 <p>Get your credentials, by logging into the <a href="https://developer.amazon.com/">Amazon Developer Console</a>. Then, go to <strong>Login with Amazon</strong> from <strong>APPS &amp; SERVICES</strong> menu, and then click on <strong>Create a New Security Profile</strong>. Then, go to <strong>Web Settings</strong> menu item to create a new security profile.</p>
@@ -256,215 +257,225 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">clientSecret</span><span class="p">:</span><span class="w"> </span><span class="l">${env:AMAZON_CLIENT_SECRET}</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">localServerPort</span><span class="p">:</span><span class="w"> </span><span class="m">9000</span></span></span></code></pre></div><p><strong>Note</strong>: If you change the port number from the default <code>3000</code>, then make sure to add an attribute of <code>localServerPort</code> to the <code>custom</code> block in the <code>serverless.yml</code> file, as shown above.</p>
 <h3 id="authenticating-with-amazon">Authenticating with Amazon<a class="heading-anchor" href="#authenticating-with-amazon" aria-label="Link to this section" aria-describedby="authenticating-with-amazon"></a></h3>
-<pre><code>$ sls alexa auth</code></pre><p>This will open the Amazon.com login page in your browser and redirect you to <code>localhost:9000</code> after authenticating. If the authentication is successful, you&rsquo;ll see the message: &ldquo;Thank you for using Serverless Alexa Skills Plugin!!&rdquo;. The authentication call returns a security token that is used in subsequent calls made by the plugin.</p>
+<div class="highlight"><pre class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> sls alexa auth
+</span></span></code></pre></div><p>This will open the Amazon.com login page in your browser and redirect you to <code>localhost:9000</code> after authenticating. If the authentication is successful, you&rsquo;ll see the message: &ldquo;Thank you for using Serverless Alexa Skills Plugin!!&rdquo;. The authentication call returns a security token that is used in subsequent calls made by the plugin.</p>
 <p><strong>Note</strong>: If you get an error in any of the commands, please execute the <code>sls alexa auth</code> command again. This is because the security token expires in 1 hour.</p>
 <h2 id="create-an-alexa-skill">Create an Alexa Skill<a class="heading-anchor" href="#create-an-alexa-skill" aria-label="Link to this section" aria-describedby="create-an-alexa-skill"></a></h2>
 <p>With the setup done, we can now go ahead and create an Alexa skill.</p>
-<pre><code>$ sls alexa create --name $YOUR_SKILL_NAME --locale $YOUR_SKILL_LOCALE --type $YOUR_SKILL_TYPE</code></pre><p>where:</p>
+<div class="highlight"><pre class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> sls alexa create --name <span class="nv">$YOUR_SKILL_NAME</span> --locale <span class="nv">$YOUR_SKILL_LOCALE</span> --type <span class="nv">$YOUR_SKILL_TYPE</span>
+</span></span></code></pre></div><p>where:</p>
 <ul>
 <li><strong>name</strong>: Name of the skill</li>
 <li><strong>locale</strong>: Locale of the skill (<code>en-US</code> for English)</li>
 <li><strong>type</strong>: Type of the skill (<code>custom</code> or <code>smartHome</code> or <code>video</code>)</li>
 </ul>
 <p>In our case, to create a new Alexa skill, run:</p>
-<pre><code>$ sls alexa create --name MeetupEvents --locale en-US --type custom
-
-Serverless: [Skill ID] amzn1.ask.skill.xxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxxx</code></pre><p><strong>Note</strong>: The <code>Skill ID</code> for the newly created skill is printed out.</p>
+<div class="highlight"><pre class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> sls alexa create --name MeetupEvents --locale en-US --type custom
+</span></span><span class="line"><span class="cl"><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="go">Serverless: [Skill ID] amzn1.ask.skill.xxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxxx
+</span></span></span></code></pre></div><p><strong>Note</strong>: The <code>Skill ID</code> for the newly created skill is printed out.</p>
 <h3 id="skill-manifest">Skill Manifest<a class="heading-anchor" href="#skill-manifest" aria-label="Link to this section" aria-describedby="skill-manifest"></a></h3>
 <p>Under the hood, the plugin uses the <a href="https://developer.amazon.com/docs/smapi/skill-operations.html#create-a-skill">Create Skill API</a> to create a skill, which in turn returns a <code>manifest</code>.</p>
 <p>The <code>manifest</code> can be viewed by running:</p>
-<pre><code>$ sls alexa manifests
-
-Serverless:
-----------------
-[Skill ID] amzn1.ask.skill.xxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxx
-[Stage] development
-[Skill Manifest]
-manifest:
-  publishingInformation:
-    locales:
-      en-US:
-        name: MeetupEvents
-  apis:
-    custom: {}
-  manifestVersion: &#39;1.0&#39;</code></pre><p><strong>Note</strong>: If you have other skills present, the information about those skills will be shown as well.</p>
+<div class="highlight"><pre class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> sls alexa manifests
+</span></span><span class="line"><span class="cl"><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="go">Serverless:
+</span></span></span><span class="line"><span class="cl"><span class="go">----------------
+</span></span></span><span class="line"><span class="cl"><span class="go">[Skill ID] amzn1.ask.skill.xxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxx
+</span></span></span><span class="line"><span class="cl"><span class="go">[Stage] development
+</span></span></span><span class="line"><span class="cl"><span class="go">[Skill Manifest]
+</span></span></span><span class="line"><span class="cl"><span class="go">manifest:
+</span></span></span><span class="line"><span class="cl"><span class="go">  publishingInformation:
+</span></span></span><span class="line"><span class="cl"><span class="go">    locales:
+</span></span></span><span class="line"><span class="cl"><span class="go">      en-US:
+</span></span></span><span class="line"><span class="cl"><span class="go">        name: MeetupEvents
+</span></span></span><span class="line"><span class="cl"><span class="go">  apis:
+</span></span></span><span class="line"><span class="cl"><span class="go">    custom: {}
+</span></span></span><span class="line"><span class="cl"><span class="go">  manifestVersion: &#39;1.0&#39;
+</span></span></span></code></pre></div><p><strong>Note</strong>: If you have other skills present, the information about those skills will be shown as well.</p>
 <h3 id="add-skill-configuration">Add Skill Configuration<a class="heading-anchor" href="#add-skill-configuration" aria-label="Link to this section" aria-describedby="add-skill-configuration"></a></h3>
 <p>In your <code>serverless.yml</code> file, add a new <code>skills</code> block and paste the <code>Skill ID</code> and the <code>manifest</code> section into it, as shown below:</p>
-<pre><code>custom:
-  alexa:
-    vendorId: ${env:AMAZON_VENDOR_ID}
-    clientId: ${env:AMAZON_CLIENT_ID}
-    clientSecret: ${env:AMAZON_CLIENT_SECRET}
-    localServerPort: 9000
-    skills:
-      - id: amzn1.ask.skill.xxxxxx-xxxx-xxxx-xxxx-xxxxxxxxx
-        manifest:
-          publishingInformation:
-            locales:
-              en-US:
-                name: MeetupEvents
-          apis:
-            custom: {}              
-          manifestVersion: &#39;1.0&#39;</code></pre><p>For details, check out the <a href="https://developer.amazon.com/docs/smapi/skill-manifest.html#sample-skill-manifests">full specs</a> for the manifest specs.</p>
+<div class="highlight"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">custom</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">alexa</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">vendorId</span><span class="p">:</span><span class="w"> </span><span class="l">${env:AMAZON_VENDOR_ID}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">clientId</span><span class="p">:</span><span class="w"> </span><span class="l">${env:AMAZON_CLIENT_ID}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">clientSecret</span><span class="p">:</span><span class="w"> </span><span class="l">${env:AMAZON_CLIENT_SECRET}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">localServerPort</span><span class="p">:</span><span class="w"> </span><span class="m">9000</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">skills</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l">amzn1.ask.skill.xxxxxx-xxxx-xxxx-xxxx-xxxxxxxxx</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">manifest</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">publishingInformation</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">locales</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">              </span><span class="nt">en-US</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">MeetupEvents</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">apis</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">custom</span><span class="p">:</span><span class="w"> </span>{}<span class="w">              
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">manifestVersion</span><span class="p">:</span><span class="w"> </span><span class="s1">&#39;1.0&#39;</span></span></span></code></pre></div><p>For details, check out the <a href="https://developer.amazon.com/docs/smapi/skill-manifest.html#sample-skill-manifests">full specs</a> for the manifest specs.</p>
 <p>With the new information added, let&rsquo;s update the skill by running:</p>
-<pre><code>$ sls alexa update</code></pre><p><strong>Note</strong>: You can use the option <code>--dryRun</code> to simulate what the command will do instead of actually doing anything.</p>
+<div class="highlight"><pre class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> sls alexa update
+</span></span></code></pre></div><p><strong>Note</strong>: You can use the option <code>--dryRun</code> to simulate what the command will do instead of actually doing anything.</p>
 <h2 id="build-the-interaction-model">Build the Interaction Model<a class="heading-anchor" href="#build-the-interaction-model" aria-label="Link to this section" aria-describedby="build-the-interaction-model"></a></h2>
 <p>Next up, let&rsquo;s look at building the Interaction model for our skill. Our skill has a custom intent with a few samples as described by the <code>intents</code> section. We will also include a few standard Amazon intents namely, Help, Cancel and Stop.</p>
 <p>Let&rsquo;s add the interaction model for our skill in the <code>serverless.yml</code> file, as shown below:</p>
-<pre><code>        ...
-        models:
-          en-US:
-            interactionModel:
-              languageModel:
-                invocationName: meetup events
-                intents:
-                  - name: MeetupIntent
-                    samples:
-                    - &#39;my events&#39;
-                    - &#39;my meetup events&#39;
-                    - &#39;anything interesting in my meetup&#39;
-                    - &#39;give me all my meetup events&#39;
-                  - name: AMAZON.HelpIntent
-                    samples: []
-                  - name: AMAZON.CancelIntent
-                    samples: []
-                  - name: AMAZON.StopIntent
-                    samples: []</code></pre><p><strong>Note:</strong> For details, check out the <a href="https://developer.amazon.com/docs/smapi/interaction-model-schema.html">Interaction Model Operations API</a> and the <a href="https://developer.amazon.com/docs/smapi/interaction-model-schema.html">interaction model schema</a>.</p>
+<div class="highlight"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="w">        </span><span class="l">...</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">models</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">en-US</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">interactionModel</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">              </span><span class="nt">languageModel</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="nt">invocationName</span><span class="p">:</span><span class="w"> </span><span class="l">meetup events</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="nt">intents</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                  </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">MeetupIntent</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                    </span><span class="nt">samples</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                    </span>- <span class="s1">&#39;my events&#39;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                    </span>- <span class="s1">&#39;my meetup events&#39;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                    </span>- <span class="s1">&#39;anything interesting in my meetup&#39;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                    </span>- <span class="s1">&#39;give me all my meetup events&#39;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                  </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">AMAZON.HelpIntent</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                    </span><span class="nt">samples</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                  </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">AMAZON.CancelIntent</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                    </span><span class="nt">samples</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                  </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">AMAZON.StopIntent</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                    </span><span class="nt">samples</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span></span></span></code></pre></div><p><strong>Note:</strong> For details, check out the <a href="https://developer.amazon.com/docs/smapi/interaction-model-schema.html">Interaction Model Operations API</a> and the <a href="https://developer.amazon.com/docs/smapi/interaction-model-schema.html">interaction model schema</a>.</p>
 <p>Let&rsquo;s update the skill again by running:</p>
-<pre><code>$ sls alexa update</code></pre><p>So now we have the configuration and the interaction model for the skill updated and ready to go.</p>
+<div class="highlight"><pre class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> sls alexa update
+</span></span></code></pre></div><p>So now we have the configuration and the interaction model for the skill updated and ready to go.</p>
 <p>But, wait, we don&rsquo;t have any code backing up our skill. Let&rsquo;s do that next.</p>
 <h2 id="lambda-functions-for-the-intents">Lambda functions for the intents<a class="heading-anchor" href="#lambda-functions-for-the-intents" aria-label="Link to this section" aria-describedby="lambda-functions-for-the-intents"></a></h2>
 <p>Before we go any further, we need to write our Lambda function handlers for our skill intents in the <code>index.js</code> file.</p>
 <p>You can find the code for the lambda function <code>meetupHandler</code> <a href="https://github.com/rupakg/sls-meetup-alexa-skill/blob/master/index.js">here</a>.</p>
 <p>Once we are done with that we need to reference those Lambda functions in the <code>serverless.yml</code> file as shown below:</p>
-<pre><code>functions:
-  meetupHandler:
-    handler: index.meetupHandler
-    events:
-      - alexaSkill: amzn1.ask.skill.xxxxxx-xxxx-xxxx-xxxx-xxxxxxxxx</code></pre><p><strong>Note</strong>: In this case, the Lambda functions are in the <code>index.js</code> file and the exported function is called <code>meetupHandler</code>.</p>
+<div class="highlight"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">functions</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">meetupHandler</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">handler</span><span class="p">:</span><span class="w"> </span><span class="l">index.meetupHandler</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">events</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="nt">alexaSkill</span><span class="p">:</span><span class="w"> </span><span class="l">amzn1.ask.skill.xxxxxx-xxxx-xxxx-xxxx-xxxxxxxxx</span></span></span></code></pre></div><p><strong>Note</strong>: In this case, the Lambda functions are in the <code>index.js</code> file and the exported function is called <code>meetupHandler</code>.</p>
 <p>Now, let&rsquo;s deploy our Alexa Meetup skill app.</p>
 <h3 id="deploy-the-lambda-functions">Deploy the Lambda functions<a class="heading-anchor" href="#deploy-the-lambda-functions" aria-label="Link to this section" aria-describedby="deploy-the-lambda-functions"></a></h3>
 <p>The deploy command will zip up the code, and upload it to AWS. Then, it will map the function handler and give us an endpoint (ARN).</p>
-<pre><code>$ cd sls-meetup-alexa-skill 
-$ sls deploy
-
-Serverless: Packaging service...
-Serverless: Excluding development dependencies...
-Serverless: Creating Stack...
-Serverless: Checking Stack create progress...
-.....
-Serverless: Stack create finished...
-Serverless: Uploading CloudFormation file to S3...
-Serverless: Uploading artifacts...
-Serverless: Uploading service .zip file to S3 (1.7 MB)...
-Serverless: Validating template...
-Serverless: Updating Stack...
-Serverless: Checking Stack update progress...
-..................
-Serverless: Stack update finished...
-Service Information
-service: sls-meetup-alexa-skill
-stage: dev
-region: us-east-1
-stack: sls-meetup-alexa-skill-dev
-api keys:
-  None
-endpoints:
-  None
-functions:
-  meetupHandler: sls-meetup-alexa-skill-dev-meetupHandler</code></pre><p>That was easy!!! No clicking through AWS console screens to deploy your Lambda functions.</p>
+<div class="highlight"><pre class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> <span class="nb">cd</span> sls-meetup-alexa-skill 
+</span></span><span class="line"><span class="cl"><span class="gp">$</span> sls deploy
+</span></span><span class="line"><span class="cl"><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="go">Serverless: Packaging service...
+</span></span></span><span class="line"><span class="cl"><span class="go">Serverless: Excluding development dependencies...
+</span></span></span><span class="line"><span class="cl"><span class="go">Serverless: Creating Stack...
+</span></span></span><span class="line"><span class="cl"><span class="go">Serverless: Checking Stack create progress...
+</span></span></span><span class="line"><span class="cl"><span class="go">.....
+</span></span></span><span class="line"><span class="cl"><span class="go">Serverless: Stack create finished...
+</span></span></span><span class="line"><span class="cl"><span class="go">Serverless: Uploading CloudFormation file to S3...
+</span></span></span><span class="line"><span class="cl"><span class="go">Serverless: Uploading artifacts...
+</span></span></span><span class="line"><span class="cl"><span class="go">Serverless: Uploading service .zip file to S3 (1.7 MB)...
+</span></span></span><span class="line"><span class="cl"><span class="go">Serverless: Validating template...
+</span></span></span><span class="line"><span class="cl"><span class="go">Serverless: Updating Stack...
+</span></span></span><span class="line"><span class="cl"><span class="go">Serverless: Checking Stack update progress...
+</span></span></span><span class="line"><span class="cl"><span class="go">..................
+</span></span></span><span class="line"><span class="cl"><span class="go">Serverless: Stack update finished...
+</span></span></span><span class="line"><span class="cl"><span class="go">Service Information
+</span></span></span><span class="line"><span class="cl"><span class="go">service: sls-meetup-alexa-skill
+</span></span></span><span class="line"><span class="cl"><span class="go">stage: dev
+</span></span></span><span class="line"><span class="cl"><span class="go">region: us-east-1
+</span></span></span><span class="line"><span class="cl"><span class="go">stack: sls-meetup-alexa-skill-dev
+</span></span></span><span class="line"><span class="cl"><span class="go">api keys:
+</span></span></span><span class="line"><span class="cl"><span class="go">  None
+</span></span></span><span class="line"><span class="cl"><span class="go">endpoints:
+</span></span></span><span class="line"><span class="cl"><span class="go">  None
+</span></span></span><span class="line"><span class="cl"><span class="go">functions:
+</span></span></span><span class="line"><span class="cl"><span class="go">  meetupHandler: sls-meetup-alexa-skill-dev-meetupHandler
+</span></span></span></code></pre></div><p>That was easy!!! No clicking through AWS console screens to deploy your Lambda functions.</p>
 <p>Now, we need to get ARN for the Lambda function we just deployed. Go to the <a href="https://console.aws.amazon.com/lambda/">AWS Lambda service</a> and search for the Lambda function <code>sls-meetup-alexa-skill-dev-meetupHandler</code>. On the top-right corner of the screen, you will see the ARN.</p>
 <p>Grab the ARN and add it to the <code>manifest</code> section of the <code>serverless.yml</code> file, as shown below:</p>
-<pre><code>...
-          apis:
-            custom:
-              endpoint:
-                uri: arn:aws:lambda:&lt;AWS Region&gt;:&lt;AWS Account ID&gt;:function:sls-meetup-alexa-skill-dev-meetupHandler
-...</code></pre><p><strong>Note:</strong> Replace the <code>&lt;AWS Region&gt;</code> and <code>&lt;AWS Account ID&gt;</code> with real values for your AWS account.</p>
+<div class="highlight"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nn">...</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">apis</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">custom</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">              </span><span class="nt">endpoint</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="nt">uri</span><span class="p">:</span><span class="w"> </span><span class="l">arn:aws:lambda:&lt;AWS Region&gt;:&lt;AWS Account ID&gt;:function:sls-meetup-alexa-skill-dev-meetupHandler</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nn">...</span></span></span></code></pre></div><p><strong>Note:</strong> Replace the <code>&lt;AWS Region&gt;</code> and <code>&lt;AWS Account ID&gt;</code> with real values for your AWS account.</p>
 <p>We made a lot updates to the <code>serverless.yml</code> file. Here is how it looks at the end:</p>
-<pre><code>service: sls-meetup-alexa-skill
-
-plugins:
-  - serverless-alexa-skills
-
-provider:
-  name: aws
-  runtime: nodejs8.10
-  stage: dev
-  region: us-east-1
-  environment:
-    MEETUP_API_KEY: ${env:MEETUP_API_KEY}
-
-custom:
-  alexa:
-    vendorId: ${env:AMAZON_VENDOR_ID}
-    clientId: ${env:AMAZON_CLIENT_ID}
-    clientSecret: ${env:AMAZON_CLIENT_SECRET}
-    localServerPort: 9000
-    skills:
-      - id: &lt;YOUR_SKILL_ID_HERE&gt;
-        manifest:
-          publishingInformation:
-            locales:
-              en-US:
-                name: MeetupEvents
-          apis:
-            custom:
-              endpoint:
-                uri: &lt;YOUR_LAMBDA_FUNCTION_ARN_HERE&gt;
-          manifestVersion: &#39;1.0&#39;
-        models:
-          en-US:
-            interactionModel:
-              languageModel:
-                invocationName: meetup events
-                intents:
-                  - name: MeetupIntent
-                    samples:
-                    - &#39;my events&#39;
-                    - &#39;my meetup events&#39;
-                    - &#39;anything interesting in my meetup&#39;
-                    - &#39;give me all my meetup events&#39;
-                  - name: AMAZON.HelpIntent
-                    samples: []
-                  - name: AMAZON.CancelIntent
-                    samples: []
-                  - name: AMAZON.StopIntent
-                    samples: []
-
-functions:
-  meetupHandler:
-    handler: index.meetupHandler
-    events:
-      - alexaSkill: &lt;YOUR_SKILL_ID_HERE&gt;</code></pre><h2 id="build-the-skill">Build the Skill<a class="heading-anchor" href="#build-the-skill" aria-label="Link to this section" aria-describedby="build-the-skill"></a></h2>
+<div class="highlight"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">service</span><span class="p">:</span><span class="w"> </span><span class="l">sls-meetup-alexa-skill</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">plugins</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="l">serverless-alexa-skills</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">provider</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">aws</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">runtime</span><span class="p">:</span><span class="w"> </span><span class="l">nodejs8.10</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">stage</span><span class="p">:</span><span class="w"> </span><span class="l">dev</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="l">us-east-1</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">environment</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">MEETUP_API_KEY</span><span class="p">:</span><span class="w"> </span><span class="l">${env:MEETUP_API_KEY}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">custom</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">alexa</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">vendorId</span><span class="p">:</span><span class="w"> </span><span class="l">${env:AMAZON_VENDOR_ID}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">clientId</span><span class="p">:</span><span class="w"> </span><span class="l">${env:AMAZON_CLIENT_ID}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">clientSecret</span><span class="p">:</span><span class="w"> </span><span class="l">${env:AMAZON_CLIENT_SECRET}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">localServerPort</span><span class="p">:</span><span class="w"> </span><span class="m">9000</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">skills</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l">&lt;YOUR_SKILL_ID_HERE&gt;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">manifest</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">publishingInformation</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">locales</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">              </span><span class="nt">en-US</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">MeetupEvents</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">apis</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">custom</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">              </span><span class="nt">endpoint</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="nt">uri</span><span class="p">:</span><span class="w"> </span><span class="l">&lt;YOUR_LAMBDA_FUNCTION_ARN_HERE&gt;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">manifestVersion</span><span class="p">:</span><span class="w"> </span><span class="s1">&#39;1.0&#39;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">models</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">en-US</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">interactionModel</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">              </span><span class="nt">languageModel</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="nt">invocationName</span><span class="p">:</span><span class="w"> </span><span class="l">meetup events</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="nt">intents</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                  </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">MeetupIntent</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                    </span><span class="nt">samples</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                    </span>- <span class="s1">&#39;my events&#39;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                    </span>- <span class="s1">&#39;my meetup events&#39;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                    </span>- <span class="s1">&#39;anything interesting in my meetup&#39;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                    </span>- <span class="s1">&#39;give me all my meetup events&#39;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                  </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">AMAZON.HelpIntent</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                    </span><span class="nt">samples</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                  </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">AMAZON.CancelIntent</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                    </span><span class="nt">samples</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                  </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">AMAZON.StopIntent</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                    </span><span class="nt">samples</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">functions</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">meetupHandler</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">handler</span><span class="p">:</span><span class="w"> </span><span class="l">index.meetupHandler</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">events</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="nt">alexaSkill</span><span class="p">:</span><span class="w"> </span><span class="l">&lt;YOUR_SKILL_ID_HERE&gt;</span></span></span></code></pre></div><h2 id="build-the-skill">Build the Skill<a class="heading-anchor" href="#build-the-skill" aria-label="Link to this section" aria-describedby="build-the-skill"></a></h2>
 <p>We will update the skill again by running:</p>
-<pre><code>$ sls alexa update</code></pre><p>And, , we will build the Alexa skill.</p>
-<pre><code>$ sls alexa build</code></pre><p><strong>Note</strong>: You can use the option <code>--dryRun</code> to simulate what the command will do instead of actually doing it.</p>
+<div class="highlight"><pre class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> sls alexa update
+</span></span></code></pre></div><p>And, , we will build the Alexa skill.</p>
+<div class="highlight"><pre class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> sls alexa build
+</span></span></code></pre></div><p><strong>Note</strong>: You can use the option <code>--dryRun</code> to simulate what the command will do instead of actually doing it.</p>
 <h3 id="view-the-interaction-model">View the Interaction Model<a class="heading-anchor" href="#view-the-interaction-model" aria-label="Link to this section" aria-describedby="view-the-interaction-model"></a></h3>
 <p>Now that the skill has been built, we can see the interaction model, as follows:</p>
-<pre><code>$ sls alexa models
-
-Serverless:
--------------------
-[Skill ID] amzn1.ask.skill.xxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxxxxxx
-[Locale] en-US
-[Interaction Model]
-interactionModel:
-  languageModel:
-    invocationName: meetup events
-    intents:
-      - name: MeetupIntent
-        samples:
-          - my events
-          - tmy meetup events
-          - anything interesting in my meetup
-          - give me all my meetup events
-      - name: AMAZON.HelpIntent
-        samples: []
-      - name: AMAZON.CancelIntent
-        samples: []
-      - name: AMAZON.StopIntent
-        samples: []</code></pre><h2 id="preview-the-skill">Preview the Skill<a class="heading-anchor" href="#preview-the-skill" aria-label="Link to this section" aria-describedby="preview-the-skill"></a></h2>
+<div class="highlight"><pre class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> sls alexa models
+</span></span><span class="line"><span class="cl"><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="go">Serverless:
+</span></span></span><span class="line"><span class="cl"><span class="go">-------------------
+</span></span></span><span class="line"><span class="cl"><span class="go">[Skill ID] amzn1.ask.skill.xxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxxxxxx
+</span></span></span><span class="line"><span class="cl"><span class="go">[Locale] en-US
+</span></span></span><span class="line"><span class="cl"><span class="go">[Interaction Model]
+</span></span></span><span class="line"><span class="cl"><span class="go">interactionModel:
+</span></span></span><span class="line"><span class="cl"><span class="go">  languageModel:
+</span></span></span><span class="line"><span class="cl"><span class="go">    invocationName: meetup events
+</span></span></span><span class="line"><span class="cl"><span class="go">    intents:
+</span></span></span><span class="line"><span class="cl"><span class="go">      - name: MeetupIntent
+</span></span></span><span class="line"><span class="cl"><span class="go">        samples:
+</span></span></span><span class="line"><span class="cl"><span class="go">          - my events
+</span></span></span><span class="line"><span class="cl"><span class="go">          - tmy meetup events
+</span></span></span><span class="line"><span class="cl"><span class="go">          - anything interesting in my meetup
+</span></span></span><span class="line"><span class="cl"><span class="go">          - give me all my meetup events
+</span></span></span><span class="line"><span class="cl"><span class="go">      - name: AMAZON.HelpIntent
+</span></span></span><span class="line"><span class="cl"><span class="go">        samples: []
+</span></span></span><span class="line"><span class="cl"><span class="go">      - name: AMAZON.CancelIntent
+</span></span></span><span class="line"><span class="cl"><span class="go">        samples: []
+</span></span></span><span class="line"><span class="cl"><span class="go">      - name: AMAZON.StopIntent
+</span></span></span><span class="line"><span class="cl"><span class="go">        samples: []
+</span></span></span></code></pre></div><h2 id="preview-the-skill">Preview the Skill<a class="heading-anchor" href="#preview-the-skill" aria-label="Link to this section" aria-describedby="preview-the-skill"></a></h2>
 <p>Let&rsquo;s see what we have achieved so far. We have created an Alexa skill named MeetupEvents. Let&rsquo;s preview the skill we created on the Alexa Developer Console.</p>
 <p><img src="https://user-images.githubusercontent.com/8188/44305288-fa291c00-a341-11e8-9dfa-cecaa83579e1.png" alt="image" loading="lazy"></p>
 <p>After the skill is built, we can see the Intents populated:</p>
@@ -481,10 +492,13 @@ interactionModel:
 <p>If can debug your skill Lambda functions by looking at the logs right from the terminal. And, then you can also cleanup everything after you are done.</p>
 <h3 id="logs">Logs<a class="heading-anchor" href="#logs" aria-label="Link to this section" aria-describedby="logs"></a></h3>
 <p>You can view the AWS CloudWatch logs from the terminal by running:</p>
-<pre><code>$ sls logs -f meetupHandler</code></pre><h3 id="cleanup">Cleanup<a class="heading-anchor" href="#cleanup" aria-label="Link to this section" aria-describedby="cleanup"></a></h3>
+<div class="highlight"><pre class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> sls logs -f meetupHandler
+</span></span></code></pre></div><h3 id="cleanup">Cleanup<a class="heading-anchor" href="#cleanup" aria-label="Link to this section" aria-describedby="cleanup"></a></h3>
 <p>You can delete the Alexa skill, by:</p>
-<pre><code>$ sls alexa delete --id &lt;skill_id&gt;</code></pre><p>and, you can also cleanup the Lambda functions deploys to AWS, by:</p>
-<pre><code>$ sls remove</code></pre><h2 id="summary">Summary<a class="heading-anchor" href="#summary" aria-label="Link to this section" aria-describedby="summary"></a></h2>
+<div class="highlight"><pre class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> sls alexa delete --id &lt;skill_id&gt;
+</span></span></code></pre></div><p>and, you can also cleanup the Lambda functions deploys to AWS, by:</p>
+<div class="highlight"><pre class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> sls remove
+</span></span></code></pre></div><h2 id="summary">Summary<a class="heading-anchor" href="#summary" aria-label="Link to this section" aria-describedby="summary"></a></h2>
 <p>We started out to build an Alexa skill using serverless. We looked at creating a serverless project for the skill, created the Alexa skill, added an interaction model with intents, and added a lambda function to implement our skill for retrieving meetup events. Then we built and deployed the skill. Last but not least, we previewed and tested the skill using the Alexa Developer Console.</p>
 <p>You can access to the <a href="https://github.com/rupakg/sls-meetup-alexa-skill">full code</a> on my Github repo.</p>
 <p>To learn more about building Alexa Skills visit the <a href="https://developer.amazon.com/alexa-skills-kit/learn">learn</a> section on the Amazon Alexa site.</p>

@@ -233,25 +233,25 @@ Credit: swagger.io</p>
 <p>To test our API locally, SwaggerHub can generate server stub code in many languages. In our case, let&rsquo;s generate a server stub for NodeJS, as shown below:</p>
 <p><img src="https://user-images.githubusercontent.com/8188/46375646-f9361a80-c661-11e8-8777-bb838c06f5aa.png" alt="image" loading="lazy"></p>
 <p>A file named <code>nodejs-server-server-generated.zip</code> will be downloaded to your local machine. Let&rsquo;s unzip the zip file and review the contents. Here are all the files that came with it:</p>
-<pre><code>├── nodejs-server-server-generated
-│   ├── README.md
-│   ├── api
-│   │   └── swagger.yaml
-│   ├── controllers
-│   │   ├── Pet.js
-│   │   ├── Store.js
-│   │   └── User.js
-│   ├── index.js
-│   ├── package.json
-│   ├── service
-│   │   ├── PetService.js
-│   │   ├── StoreService.js
-│   │   └── UserService.js
-│   └── utils
-│       └── writer.js</code></pre><p>Based on the README file, let&rsquo;s try the following:</p>
+<div class="highlight"><pre class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">├── nodejs-server-server-generated
+</span></span><span class="line"><span class="cl">│   ├── README.md
+</span></span><span class="line"><span class="cl">│   ├── api
+</span></span><span class="line"><span class="cl">│   │   └── swagger.yaml
+</span></span><span class="line"><span class="cl">│   ├── controllers
+</span></span><span class="line"><span class="cl">│   │   ├── Pet.js
+</span></span><span class="line"><span class="cl">│   │   ├── Store.js
+</span></span><span class="line"><span class="cl">│   │   └── User.js
+</span></span><span class="line"><span class="cl">│   ├── index.js
+</span></span><span class="line"><span class="cl">│   ├── package.json
+</span></span><span class="line"><span class="cl">│   ├── service
+</span></span><span class="line"><span class="cl">│   │   ├── PetService.js
+</span></span><span class="line"><span class="cl">│   │   ├── StoreService.js
+</span></span><span class="line"><span class="cl">│   │   └── UserService.js
+</span></span><span class="line"><span class="cl">│   └── utils
+</span></span><span class="line"><span class="cl">│       └── writer.js</span></span></code></pre></div><p>Based on the README file, let&rsquo;s try the following:</p>
 <p>To run the server, run:</p>
-<pre><code>npm start</code></pre><p>To view the Swagger UI interface:</p>
-<pre><code>open http://localhost:8080/docs</code></pre><p>​
+<div class="highlight"><pre class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">npm start</span></span></code></pre></div><p>To view the Swagger UI interface:</p>
+<div class="highlight"><pre class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">open http://localhost:8080/docs</span></span></code></pre></div><p>​
 ​<img src="https://user-images.githubusercontent.com/8188/46378276-17534900-c669-11e8-9bba-0dc3226d191e.png" alt="image" loading="lazy">
 ​
 ​​And, we have a local API server running with the full interactive API documentation. The server exposes a very similar interface to SwaggerHub. But, the local server code can be updated with custom implementation for further testing.

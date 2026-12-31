@@ -707,7 +707,7 @@
 </span></span><span class="line"><span class="cl">	<span class="nt">&#34;meta&#34;</span><span class="p">:</span> <span class="p">{}</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div><h3 id="consuming-content-for-homepage">Consuming content for &ldquo;Homepage&rdquo;<a class="heading-anchor" href="#consuming-content-for-homepage" aria-label="Link to this section" aria-describedby="consuming-content-for-homepage"></a></h3>
 <p>Let&rsquo;s make a <code>curl</code> call to see if we can retrieve the Homepage content that we just created. Since we allowed retrieval calls (find and findOne) to be publicly accessible, we should not require an authenticated call.</p>
-<pre><code>curl -X GET http://localhost:1337/api/homepage</code></pre><p>We get a successful response which is identical to the response from create call we made earlier. It also means that the roles we set are working properly.</p>
+<div class="highlight"><pre class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">curl -X GET http://localhost:1337/api/homepage</span></span></code></pre></div><p>We get a successful response which is identical to the response from create call we made earlier. It also means that the roles we set are working properly.</p>
 <h3 id="creating-content-entries-for-bookshelf">Creating content entries for &ldquo;Bookshelf&rdquo;<a class="heading-anchor" href="#creating-content-entries-for-bookshelf" aria-label="Link to this section" aria-describedby="creating-content-entries-for-bookshelf"></a></h3>
 <p>Similar to Homepage, let&rsquo;s create a couple of bookshelf entries.</p>
 <div class="highlight"><pre class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">curl -X POST http://localhost:1337/api/bookshelves <span class="se">\
@@ -730,7 +730,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="s1">	}
 </span></span></span><span class="line"><span class="cl"><span class="s1">}&#39;</span></span></span></code></pre></div><h3 id="consuming-content-for-bookshelf">Consuming content for &ldquo;Bookshelf&rdquo;<a class="heading-anchor" href="#consuming-content-for-bookshelf" aria-label="Link to this section" aria-describedby="consuming-content-for-bookshelf"></a></h3>
 <p>Let&rsquo;s make a <code>curl</code> call to see if we can retrieve the Bookshelf content that we just created. Since we allowed retrieval calls (find and findOne) to be publicly accessible, we should not require an authenticated call.</p>
-<pre><code>curl -X GET http://localhost:1337/api/bookshelves</code></pre><p>The successful response for the above call:</p>
+<div class="highlight"><pre class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">curl -X GET http://localhost:1337/api/bookshelves</span></span></code></pre></div><p>The successful response for the above call:</p>
 <div class="highlight"><pre class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">	<span class="nt">&#34;data&#34;</span><span class="p">:</span> <span class="p">[{</span>
 </span></span><span class="line"><span class="cl">		<span class="nt">&#34;id&#34;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>

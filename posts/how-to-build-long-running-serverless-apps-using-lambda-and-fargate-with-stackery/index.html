@@ -185,6 +185,12 @@
       
       <li><a href="#the-deployment-process">The Deployment Process</a></li>
       
+      <li class="toc__sub"><a href="#prepare-the-app-for-deployment">Prepare the app for Deployment</a></li>
+      
+      <li class="toc__sub"><a href="#circular-dependency-issue">Circular Dependency Issue</a></li>
+      
+      <li class="toc__sub"><a href="#issue-resolution">Issue Resolution</a></li>
+      
       <li><a href="#implementing-logic-for-the-lambda-functions">Implementing logic for the Lambda functions</a></li>
       
       <li class="toc__sub"><a href="#processing-video-files-and-extracting-thumbnails">Processing video files and extracting thumbnails</a></li>
@@ -276,10 +282,10 @@
 <li>Create a new repository named <code>docker-ffmpeg-thumb</code></li>
 <li>Click on the new repository that was just created. This screen will list the <strong>Repository URI</strong> which you can use in the following command or you can click on the <strong>View Push Commands</strong> button to view the instructions to push the image to ECR.</li>
 </ul>
-<pre><code>$(aws ecr get-login --no-include-email --region us-east-1)
-docker pull rupakg/docker-ffmpeg-thumb
-docker tag rupakg/docker-ffmpeg-thumb:latest &lt;repository-uri&gt;
-docker push &lt;repository-uri&gt;/docker-ffmpeg-thumb:latest</code></pre><p>Now, you should have the docker image uploaded to AWS ECR.</p>
+<div class="highlight"><pre class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="k">$(</span>aws ecr get-login --no-include-email --region us-east-1<span class="k">)</span>
+</span></span><span class="line"><span class="cl">docker pull rupakg/docker-ffmpeg-thumb
+</span></span><span class="line"><span class="cl">docker tag rupakg/docker-ffmpeg-thumb:latest &lt;repository-uri&gt;
+</span></span><span class="line"><span class="cl">docker push &lt;repository-uri&gt;/docker-ffmpeg-thumb:latest</span></span></code></pre></div><p>Now, you should have the docker image uploaded to AWS ECR.</p>
 <h4 id="configure-the-aws-fargate-task">Configure the AWS Fargate Task<a class="heading-anchor" href="#configure-the-aws-fargate-task" aria-label="Link to this section" aria-describedby="configure-the-aws-fargate-task"></a></h4>
 <p>I have the docker image <a href="https://github.com/rupakg/docker-ffmpeg-thumb">rupakg/docker-ffmpeg-thumb</a> on DockerHub and we will be using it in the DockerTask. The stack has a DockerTask component (ECS Fargate Task), named <code>stackery-video-to-thumb-task-def</code> and is configured as follows:</p>
 <p><img src="https://user-images.githubusercontent.com/8188/46176805-9b2ebf00-c27e-11e8-9100-f2e9335ca3d1.png" alt="image" loading="lazy"></p>
@@ -287,11 +293,11 @@ docker push &lt;repository-uri&gt;/docker-ffmpeg-thumb:latest</code></pre><p>Now
 <p>And, then we also add some <strong>Environment Variables</strong>, that will be used to customize the ECS Task definition. The use of environment variables enables us to keep the ECS Task definition pretty generic and customizable.</p>
 <p><img src="https://user-images.githubusercontent.com/8188/46176820-a97cdb00-c27e-11e8-89a3-1c29b3647345.png" alt="image" loading="lazy"></p>
 <p>The environment variables we added with their initial values are as follows:</p>
-<pre><code>AWS_REGION - us-east-1
-INPUT_VIDEO_FILE_URL - https://s3.amazonaws.com/your-s3-bucket-name/test.mp4
-OUTPUT_S3_PATH - your-s3-bucket-name/your-thumbnail-folder-name
-OUTPUT_THUMBS_FILE_NAME  - test.png
-POSITION_TIME_DURATION - 00:01</code></pre><p>These environment variables are used in the docker image to keep the functionality very customizable.</p>
+<div class="highlight"><pre class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">AWS_REGION - us-east-1
+</span></span><span class="line"><span class="cl">INPUT_VIDEO_FILE_URL - https://s3.amazonaws.com/your-s3-bucket-name/test.mp4
+</span></span><span class="line"><span class="cl">OUTPUT_S3_PATH - your-s3-bucket-name/your-thumbnail-folder-name
+</span></span><span class="line"><span class="cl">OUTPUT_THUMBS_FILE_NAME  - test.png
+</span></span><span class="line"><span class="cl">POSITION_TIME_DURATION - 00:01</span></span></code></pre></div><p>These environment variables are used in the docker image to keep the functionality very customizable.</p>
 <p>Now let&rsquo;s add two Function components (Lambda Function) named <code>triggerOnUploadVideoStackery</code> with a <strong>Source Path</strong> of <code>src/triggerOnUploadVideoStackery</code> and <code>triggerOnThumbnailCreationStackery</code> with a <strong>Source Path</strong> of <code>triggerOnThumbnailCreationStackery</code> respectively. Set the <strong>Memory</strong> to <code>512</code> and leave the <strong>Timeout</strong> to its default value of <code>30</code>.</p>
 <p>Before we do anything else, let&rsquo;s <strong>commit</strong> the design to our underlying Github repo. Keep the default commit message or add your own.</p>
 <p><img src="https://user-images.githubusercontent.com/8188/46177738-062dc500-c282-11e8-913f-d9fe1e8aa825.png" alt="image" loading="lazy"></p>
@@ -388,7 +394,7 @@ POSITION_TIME_DURATION - 00:01</code></pre><p>These environment variables are us
 <p>If this first-step passes, then the next step is to Deploy. Stackery handles the actual deploy a little differently than other frameworks. The vision is of separation of concerns. Stackery leads the way till you have the CF template and builds working. It stops at creating a  <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html">CloudFormation Stack Change Set</a> for all the changes that are made and ready to be executed against an AWS account.</p>
 <p>As far as physically executing the changes into AWS, it takes a step back and allows the user to review the changes, choose the proper account and then execute the change set directly via the CloudFormation console. When you hit the Deploy button, Stackery will open the AWS CloudFormation console for you to take over. <strong>That is I feel a great balance in automating building apps but giving the user the final control.</strong></p>
 <p>In the process of executing the change set, AWS CloudFormation will validate the template for errors, runtime issues etc. and rollback the changeset if there are any issues. If everything goes fine, you will see a new Deployment on the Stackery Dashboard.</p>
-<h4 id="prepare-the-app-for-deployment">Prepare the app for Deployment<a class="heading-anchor" href="#prepare-the-app-for-deployment" aria-label="Link to this section" aria-describedby="prepare-the-app-for-deployment"></a></h4>
+<h3 id="prepare-the-app-for-deployment">Prepare the app for Deployment<a class="heading-anchor" href="#prepare-the-app-for-deployment" aria-label="Link to this section" aria-describedby="prepare-the-app-for-deployment"></a></h3>
 <p>We have been iterating over the design of our app and I think it is about time we should try deploying the solution. Although, we have not provided any custom logic to our Lambda functions yet, we would still benefit from trying to deploy the solution at its current form.</p>
 <p>To prepare our app for deployment, first switch to the <code>master</code> branch, then select an <strong>Environment</strong> (<code>development</code> in our case), and then hit the <strong>Prepare Deployment</strong> button on the Stackery Dashboard. Note that you can create and manage your own environments. Here is the current state of the application:</p>
 <p><img src="https://user-images.githubusercontent.com/8188/46882886-2fbc2400-ce1e-11e8-8c99-c218343a0771.png" alt="image" loading="lazy"></p>
@@ -398,12 +404,12 @@ POSITION_TIME_DURATION - 00:01</code></pre><p>These environment variables are us
 <p>But, alas - <strong>Houston we have a problem!</strong></p>
 <p><img src="https://user-images.githubusercontent.com/8188/46885423-ee2f7700-ce25-11e8-9890-ea92c9e2e980.png" alt="image" loading="lazy"></p>
 <p>The validation for the change set failed. Let&rsquo;s dig in and find out why.</p>
-<h4 id="circular-dependency-issue">Circular Dependency Issue<a class="heading-anchor" href="#circular-dependency-issue" aria-label="Link to this section" aria-describedby="circular-dependency-issue"></a></h4>
+<h3 id="circular-dependency-issue">Circular Dependency Issue<a class="heading-anchor" href="#circular-dependency-issue" aria-label="Link to this section" aria-describedby="circular-dependency-issue"></a></h3>
 <p>If you go down the page into the <strong>Template</strong> section and select the <strong>View processed template</strong> radio button, you will see the fully resolved CF template yaml file. Reviewing the file here are the circular dependencies that is the problem:</p>
 <p>On <a href="https://gist.github.com/rupakg/e2f32995a7648db76391ab647c4fc7e7#file-aws-cf-circular-dependency-issue-yml-L21">line 21</a>, the resource <code>functionF9A32476objectStore3B0DC7B6Permission</code> is being described. Then on <a href="https://gist.github.com/rupakg/e2f32995a7648db76391ab647c4fc7e7#file-aws-cf-circular-dependency-issue-yml-L141">line 141</a> the <code>rg-stackery-video-files S3 bucket</code> with Resource Id <code>objectStore6A12D98C</code> is being referenced as <code>{ bucketName: { Ref: objectStore6A12D98C } }</code>. Same on <a href="https://gist.github.com/rupakg/e2f32995a7648db76391ab647c4fc7e7#file-aws-cf-circular-dependency-issue-yml-L148">line 148</a>.</p>
 <p>Now, on <a href="https://gist.github.com/rupakg/e2f32995a7648db76391ab647c4fc7e7#file-aws-cf-circular-dependency-issue-yml-L201">line 201</a>, the bucket resource for the same bucket with Resource Id <code>objectStore6A12D98C</code>is being described. And, on <a href="https://gist.github.com/rupakg/e2f32995a7648db76391ab647c4fc7e7#file-aws-cf-circular-dependency-issue-yml-L221">line 221</a>, the <code>functionF9A32476objectStore3B0DC7B6Permission</code> resource is under a DependsOn clause.</p>
 <p>The bucket needs the permission to build and the permission references the bucket that it is providing permissions for. This is a classic circular dependency case. AWS has a documented the <a href="https://aws.amazon.com/premiumsupport/knowledge-center/unable-validate-circular-dependency-cloudformation/">issue regarding circular dependency involving Lambda, S3 buckets and CloudFormation</a>, that explain the above issue in further detail.</p>
-<h4 id="issue-resolution">Issue Resolution<a class="heading-anchor" href="#issue-resolution" aria-label="Link to this section" aria-describedby="issue-resolution"></a></h4>
+<h3 id="issue-resolution">Issue Resolution<a class="heading-anchor" href="#issue-resolution" aria-label="Link to this section" aria-describedby="issue-resolution"></a></h3>
 <p>The problem areas described above correlates to the following block of SAM template code:</p>
 <div class="highlight"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="w">  </span><span class="nt">function17279F64</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">Type</span><span class="p">:</span><span class="w"> </span><span class="l">AWS::Serverless::Function</span><span class="w">
@@ -552,16 +558,16 @@ POSITION_TIME_DURATION - 00:01</code></pre><p>These environment variables are us
 <p>Head over to the AWS S3 console and look for the output S3 bucket with a suffix <code>objectstore3b0dc7b6</code>. And you will see the thumbnail created as per our expectations. Click on the file and then click on the Link at the bottom of the page. You should be able to view the thumbnail on your browser.</p>
 <p>If you are interested in the Lambda logs head over to the AWS Lambda console and locate your two functions. And you can see the logs generated as per our code.</p>
 <p>The logs for the <code>triggerOnUploadVideoStackery</code> function:</p>
-<pre><code>...
-2018-10-16T18:58:47.329Z	828abf9a-d175-11e8-8f31-a3496c7e476b	A new video file &#39;bunny_00-03.mp4&#39; was uploaded to &#39;stackery-249834123825422-objectstore6a12d98c&#39; for processing.
-2018-10-16T18:58:47.329Z	828abf9a-d175-11e8-8f31-a3496c7e476b	Processing file &#39;https://s3.amazonaws.com/stackery-249834123825422-objectstore6a12d98c/bunny_00-03.mp4&#39; to extract frame from position &#39;00:03&#39; to generate thumbnail &#39;bunny.png&#39;.
-...
-END RequestId: 828abf9a-d175-11e8-8f31-a3496c7e476b
-REPORT RequestId: 828abf9a-d175-11e8-8f31-a3496c7e476b	Duration: 1439.70 ms	Billed Duration: 1500 ms Memory Size: 512 MB	Max Memory Used: 49 MB	</code></pre><p>The logs for the <code>triggerOnThumbnailCreationStackery</code> function:</p>
-<pre><code>...
-2018-10-16T18:59:52.206Z	a931c549-d175-11e8-8383-8731cad6c9dd	A new thumbnail file was generated at &#39;https://s3.amazonaws.com/stackery-249834123825422-objectstore3b0dc7b6/bunny.png&#39;.
-END RequestId: a931c549-d175-11e8-8383-8731cad6c9dd
-REPORT RequestId: a931c549-d175-11e8-8383-8731cad6c9dd	Duration: 5.69 ms	Billed Duration: 100 ms Memory Size: 512 MB	Max Memory Used: 39 MB	</code></pre><p>You can also view the traces in AWS X-Ray for the <code>triggerOnUploadVideoStackery</code> and <code>triggerOnThumbnailCreationStackery</code> functions respectively:</p>
+<div class="highlight"><pre class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">...
+</span></span><span class="line"><span class="cl">2018-10-16T18:58:47.329Z	828abf9a-d175-11e8-8f31-a3496c7e476b	A new video file &#39;bunny_00-03.mp4&#39; was uploaded to &#39;stackery-249834123825422-objectstore6a12d98c&#39; for processing.
+</span></span><span class="line"><span class="cl">2018-10-16T18:58:47.329Z	828abf9a-d175-11e8-8f31-a3496c7e476b	Processing file &#39;https://s3.amazonaws.com/stackery-249834123825422-objectstore6a12d98c/bunny_00-03.mp4&#39; to extract frame from position &#39;00:03&#39; to generate thumbnail &#39;bunny.png&#39;.
+</span></span><span class="line"><span class="cl">...
+</span></span><span class="line"><span class="cl">END RequestId: 828abf9a-d175-11e8-8f31-a3496c7e476b
+</span></span><span class="line"><span class="cl">REPORT RequestId: 828abf9a-d175-11e8-8f31-a3496c7e476b	Duration: 1439.70 ms	Billed Duration: 1500 ms Memory Size: 512 MB	Max Memory Used: 49 MB	</span></span></code></pre></div><p>The logs for the <code>triggerOnThumbnailCreationStackery</code> function:</p>
+<div class="highlight"><pre class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">...
+</span></span><span class="line"><span class="cl">2018-10-16T18:59:52.206Z	a931c549-d175-11e8-8383-8731cad6c9dd	A new thumbnail file was generated at &#39;https://s3.amazonaws.com/stackery-249834123825422-objectstore3b0dc7b6/bunny.png&#39;.
+</span></span><span class="line"><span class="cl">END RequestId: a931c549-d175-11e8-8383-8731cad6c9dd
+</span></span><span class="line"><span class="cl">REPORT RequestId: a931c549-d175-11e8-8383-8731cad6c9dd	Duration: 5.69 ms	Billed Duration: 100 ms Memory Size: 512 MB	Max Memory Used: 39 MB	</span></span></code></pre></div><p>You can also view the traces in AWS X-Ray for the <code>triggerOnUploadVideoStackery</code> and <code>triggerOnThumbnailCreationStackery</code> functions respectively:</p>
 <p><img src="https://user-images.githubusercontent.com/8188/47041225-3b795480-d156-11e8-8401-93dc980cabbb.png" alt="image" loading="lazy"></p>
 <p><img src="https://user-images.githubusercontent.com/8188/47041287-69f72f80-d156-11e8-887c-2b3c143027c5.png" alt="image" loading="lazy"></p>
 <h2 id="error-handling">Error Handling<a class="heading-anchor" href="#error-handling" aria-label="Link to this section" aria-describedby="error-handling"></a></h2>

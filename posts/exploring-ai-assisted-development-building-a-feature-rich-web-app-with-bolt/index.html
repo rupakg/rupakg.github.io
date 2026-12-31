@@ -227,16 +227,16 @@
 <p>💬 <strong>Prompt</strong>: <em>Add a feature to assign categories like Personal, Work etc. to a todo item. Create a separate screen to add, edit and delete categories.</em></p>
 <p>❌ First attempt, had some errors, which Bolt analyzed and proposed to fix.</p>
 <p>❌ Even with multiple attempts, Bolt could not fix the following error. It went into a loop showing the same errors and not able to fix the errors.</p>
-<pre><code>Error: A &lt;Select.Item /&gt; must have a value prop that is not an empty string. This is because the Select value can be set to an empty string to clear the selection and show the placeholder.</code></pre><p>👨🏼‍💻Intervention from an engineer who knew the code was required in this case. The fix was pretty simple, and I manually fixed the code.</p>
+<div class="highlight"><pre class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Error: A &lt;Select.Item /&gt; must have a value prop that is not an empty string. This is because the Select value can be set to an empty string to clear the selection and show the placeholder.</span></span></code></pre></div><p>👨🏼‍💻Intervention from an engineer who knew the code was required in this case. The fix was pretty simple, and I manually fixed the code.</p>
 <p>Updated the following lines from:</p>
-<pre><code>&lt;Select value={value || &#39;&#39;} onValueChange={(val) =&gt; onChange(val || null)}&gt;
-...
-...
-&lt;SelectItem value=&#34;&#34;&gt;No category&lt;/SelectItem&gt;</code></pre><p>to</p>
-<pre><code>&lt;Select value={value || &#39;&#39;} onValueChange={(val) =&gt; onChange(val === &#34;unassigned&#34; ? null : val)}&gt;
-...
-...
-&lt;SelectItem value=&#34;unassigned&#34;&gt;No category&lt;/SelectItem&gt;</code></pre><p>The above changes fixed the code and we have a working app again. 🎇</p>
+<div class="highlight"><pre class="chroma"><code class="language-jsx" data-lang="jsx"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">Select</span> <span class="na">value</span><span class="o">=</span><span class="p">{</span><span class="nx">value</span> <span class="o">||</span> <span class="s1">&#39;&#39;</span><span class="p">}</span> <span class="na">onValueChange</span><span class="o">=</span><span class="p">{(</span><span class="nx">val</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="nx">onChange</span><span class="p">(</span><span class="nx">val</span> <span class="o">||</span> <span class="kc">null</span><span class="p">)}&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">SelectItem</span> <span class="na">value</span><span class="o">=</span><span class="s">&#34;&#34;</span><span class="p">&gt;</span><span class="nx">No</span> <span class="nx">category</span><span class="p">&lt;/</span><span class="nt">SelectItem</span><span class="p">&gt;</span></span></span></code></pre></div><p>to</p>
+<div class="highlight"><pre class="chroma"><code class="language-jsx" data-lang="jsx"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">Select</span> <span class="na">value</span><span class="o">=</span><span class="p">{</span><span class="nx">value</span> <span class="o">||</span> <span class="s1">&#39;&#39;</span><span class="p">}</span> <span class="na">onValueChange</span><span class="o">=</span><span class="p">{(</span><span class="nx">val</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="nx">onChange</span><span class="p">(</span><span class="nx">val</span> <span class="o">===</span> <span class="s2">&#34;unassigned&#34;</span> <span class="o">?</span> <span class="kc">null</span> <span class="o">:</span> <span class="nx">val</span><span class="p">)}&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">SelectItem</span> <span class="na">value</span><span class="o">=</span><span class="s">&#34;unassigned&#34;</span><span class="p">&gt;</span><span class="nx">No</span> <span class="nx">category</span><span class="p">&lt;/</span><span class="nt">SelectItem</span><span class="p">&gt;</span></span></span></code></pre></div><p>The above changes fixed the code and we have a working app again. 🎇</p>
 <p><img src="https://github.com/user-attachments/assets/4688a4fc-6cdc-47ff-b1d3-55a2fa0e0c09" alt="Todo List app created using Bolt.new" loading="lazy"></p>
 <p>😢 Unfortunately, at this point I had used all my remaining tokens so I could not proceed further.</p>
 <p>🎉 But, overall, I had a blast building with Bolt.new. As you can see that in about 5 mins, I had a fully functioning app ready to go, built by just supplying some simple prompts. That is really cool and very powerful.</p>

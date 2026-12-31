@@ -198,8 +198,9 @@
 <p>I think most of the time, users need to manage Wordpress for adding/updating plugins, themes etc. Although, the same can be achieved via the WordPress UI, we will use it as a simple use case to demonstrate propagating code changes to the WordPress application.</p>
 <h2 id="get-panamax">Get Panamax<a class="heading-anchor" href="#get-panamax" aria-label="Link to this section" aria-describedby="get-panamax"></a></h2>
 <p>If you&rsquo;re on a Mac, installing <a href="http://panamax.io">Panamax</a> couldn&rsquo;t be easier:</p>
-<pre><code>$ brew install http://download.panamax.io/installer/brew/panamax.rb 
-$ panamax init</code></pre><p>If you are on Linux, it is easy too. Just follow the <a href="https://github.com/CenturyLinkLabs/panamax-ui/wiki/Installing-Panamax">instructions</a></a> on the wiki. It might also be helpful to peruse the <a href="http://panamax.io/documentation/">documentation</a></a> for Panamax.</p>
+<div class="highlight"><pre class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> brew install http://download.panamax.io/installer/brew/panamax.rb 
+</span></span><span class="line"><span class="cl"><span class="gp">$</span> panamax init
+</span></span></code></pre></div><p>If you are on Linux, it is easy too. Just follow the <a href="https://github.com/CenturyLinkLabs/panamax-ui/wiki/Installing-Panamax">instructions</a></a> on the wiki. It might also be helpful to peruse the <a href="http://panamax.io/documentation/">documentation</a></a> for Panamax.</p>
 <h2 id="the-workflow">The Workflow<a class="heading-anchor" href="#the-workflow" aria-label="Link to this section" aria-describedby="the-workflow"></a></h2>
 <p>We will create an application via Panamax, that will have two containers: one for MySQL, and the other for WordPress. WordPress will be linked to the MySQL container. All that part is done for you if you use the <a href="https://github.com/CenturyLinkLabs/panamax-public-templates/blob/master/wordpress.pmx">Wordpress template</a> we have.</p>
 <p>We will start with an example of how we can update themes and plugins, from our machine without using the WordPress web UI or without getting into the WordPress container.</p>
@@ -229,21 +230,22 @@ $ panamax init</code></pre><p>If you are on Linux, it is easy too. Just follow t
 <p>Just accessing the code from within the host VM or within the container, is not sufficient. We want to use our own machine, our own tools, our favorite editor, and manage our code. We need the code on our machine. Let&rsquo;s do that.</p>
 <p>We can modify the Vagrantfile that Panamax uses to build the host VM, to further share the <code>wp-content</code> folder from inside the host VM to the working folder outside on the physical machine i.e. the Mac in my case.</p>
 <p>Add the following lines into the Vagrantfile under <code>~/.panamax</code>, to create an NFS share mount:</p>
-<pre><code>Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
-  config.vm.network &amp;quot;private_network&amp;quot;, ip: &amp;quot;x.x.x.x&amp;quot;
-  config.vm.synced_folder &amp;quot;/my/local/path/wp-content&amp;quot;,
-    &amp;quot;/Users/username/src/wordpress/app/wp-content&amp;quot;,
-    id: &amp;quot;core&amp;quot;, nfs: true, mount_options: [&#39;nolock,vers=3,udp&#39;]
-end</code></pre><p>For the change in the Vagrantfile to have effect, we need to restart Panamax by running <code>panamax restart</code>.</p>
+<div class="highlight"><pre class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="no">Vagrant</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span><span class="no">VAGRANTFILE_API_VERSION</span><span class="p">)</span> <span class="k">do</span> <span class="o">|</span><span class="n">config</span><span class="o">|</span>
+</span></span><span class="line"><span class="cl">  <span class="n">config</span><span class="o">.</span><span class="n">vm</span><span class="o">.</span><span class="n">network</span> <span class="s2">&#34;private_network&#34;</span><span class="p">,</span> <span class="ss">ip</span><span class="p">:</span> <span class="s2">&#34;x.x.x.x&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="n">config</span><span class="o">.</span><span class="n">vm</span><span class="o">.</span><span class="n">synced_folder</span> <span class="s2">&#34;/my/local/path/wp-content&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;/Users/username/src/wordpress/app/wp-content&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">id</span><span class="p">:</span> <span class="s2">&#34;core&#34;</span><span class="p">,</span> <span class="ss">nfs</span><span class="p">:</span> <span class="kp">true</span><span class="p">,</span> <span class="ss">mount_options</span><span class="p">:</span> <span class="o">[</span><span class="s1">&#39;nolock,vers=3,udp&#39;</span><span class="o">]</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span></span></span></code></pre></div><p>For the change in the Vagrantfile to have effect, we need to restart Panamax by running <code>panamax restart</code>.</p>
 <p>Now, we can edit code in the working folder (<code>/my/local/path/wp-content</code> as configured in the Vagrantfile above) on the Mac, to propagate the changes to the shared folder (<code>/Users/username/src/wordpress/app/wp-content</code>) on the host VM.</p>
 <h3 id="injecting-code-into-the-container">Injecting code into the container<a class="heading-anchor" href="#injecting-code-into-the-container" aria-label="Link to this section" aria-describedby="injecting-code-into-the-container"></a></h3>
 <p>Before, we can mount a volume to map the host VM path to a container path, we need to make sure we have content in it.</p>
 <p>Create a code folder in the Panamax VM host, and put the relevant Wordpress code i.e. the contents of the <code>wp-content</code> folder in there. Get into the Panamax host VM by <code>panamax ssh</code>, and then execute the command at the terminal:</p>
-<pre><code>$ mkdir -p /home/core/src/wordpress/app
-$ cd /home/core/src/wordpress/app
-$ curl -O http://wordpress.org/wordpress-3.9.1.tar.gz
-$ tar -xzvf wordpress-3.9.1.tar.gz wordpress/wp-content -C --strip-components=1
-$ rm wordpress-3.9.1.tar.gz</code></pre><p>After that, we can <code>exit</code> out of the Panamax shell.</p>
+<div class="highlight"><pre class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> mkdir -p /home/core/src/wordpress/app
+</span></span><span class="line"><span class="cl"><span class="gp">$</span> <span class="nb">cd</span> /home/core/src/wordpress/app
+</span></span><span class="line"><span class="cl"><span class="gp">$</span> curl -O http://wordpress.org/wordpress-3.9.1.tar.gz
+</span></span><span class="line"><span class="cl"><span class="gp">$</span> tar -xzvf wordpress-3.9.1.tar.gz wordpress/wp-content -C --strip-components<span class="o">=</span><span class="m">1</span>
+</span></span><span class="line"><span class="cl"><span class="gp">$</span> rm wordpress-3.9.1.tar.gz
+</span></span></code></pre></div><p>After that, we can <code>exit</code> out of the Panamax shell.</p>
 <p>That will get the contents of the <code>wp-content</code> folder into the <code>/home/core/src/wordpress/app/wp-content</code> folder, and we will later volume mount that folder into the Wordpress container.</p>
 <p>Note, that the default Wordpress container has all the code that is necessary to run WordPress, but we are selectively replacing the contents of the <code>wp-content</code> folder from our working folder, so that we can change the code, without getting inside the container.</p>
 <h3 id="configuring-the-application">Configuring the application<a class="heading-anchor" href="#configuring-the-application" aria-label="Link to this section" aria-describedby="configuring-the-application"></a></h3>
@@ -260,23 +262,27 @@ $ rm wordpress-3.9.1.tar.gz</code></pre><p>After that, we can <code>exit</code> 
 <h3 id="installing-a-theme">Installing a theme<a class="heading-anchor" href="#installing-a-theme" aria-label="Link to this section" aria-describedby="installing-a-theme"></a></h3>
 <p>I picked one of the responsive themes from the WP Featured gallery named <a href="https://wordpress.org/themes/vantage">Vantage</a>.</p>
 <p>Let&rsquo;s download and copy the theme over to the <code>wp-content/themes</code> folder by:</p>
-<pre><code>$ cd /home/core/src/wordpress/app/wp-content/themes
-$ curl -O https://wordpress.org/themes/download/vantage.1.2.zip
-$ unzip vantage.1.2.zip
-$ rm vantage.1.2.zip</code></pre><p>Also, we wanted to cleanup the other two themes we don&rsquo;t need, so we will delete the <code>twentytwelve</code> and the <code>twentythirteen</code> themes by:</p>
-<pre><code>$ cd /home/core/src/wordpress/app/wp-content/themes
-$ rm -rf twentytwelve
-$ rm -rf twentythirteen</code></pre><p>Now, let&rsquo;s look at our Wordpress admin screens:</p>
+<div class="highlight"><pre class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> <span class="nb">cd</span> /home/core/src/wordpress/app/wp-content/themes
+</span></span><span class="line"><span class="cl"><span class="gp">$</span> curl -O https://wordpress.org/themes/download/vantage.1.2.zip
+</span></span><span class="line"><span class="cl"><span class="gp">$</span> unzip vantage.1.2.zip
+</span></span><span class="line"><span class="cl"><span class="gp">$</span> rm vantage.1.2.zip
+</span></span></code></pre></div><p>Also, we wanted to cleanup the other two themes we don&rsquo;t need, so we will delete the <code>twentytwelve</code> and the <code>twentythirteen</code> themes by:</p>
+<div class="highlight"><pre class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> <span class="nb">cd</span> /home/core/src/wordpress/app/wp-content/themes
+</span></span><span class="line"><span class="cl"><span class="gp">$</span> rm -rf twentytwelve
+</span></span><span class="line"><span class="cl"><span class="gp">$</span> rm -rf twentythirteen
+</span></span></code></pre></div><p>Now, let&rsquo;s look at our Wordpress admin screens:</p>
 <p><img src="https://user-images.githubusercontent.com/8188/44744282-caf97400-aad2-11e8-9ff3-395125613355.png" alt="Theme showing up on WordPress app as you can see we have our new theme installed" loading="lazy"></p>
 <p><strong>Fig 6</strong>: <em>Theme showing up on WordPress app as you can see we have our new theme installed</em></p>
 <h3 id="installing-a-plugin">Installing a plugin<a class="heading-anchor" href="#installing-a-plugin" aria-label="Link to this section" aria-describedby="installing-a-plugin"></a></h3>
 <p>I picked the <a href="http://wordpress.org/plugins/wp-mobile-detector/">WP Mobile Detector Mobile</a> plugin to be installed. Let&rsquo;s download and copy the theme over to the <code>wp-content/plugins</code> folder by:</p>
-<pre><code>$ cd /home/core/src/wordpress/app/wp-content/plugins
-$ curl -O http://downloads.wordpress.org/plugin/wp-mobile-detector.1.8.zip
-$ unzip wp-mobile-detector.1.8.zip
-$ rm wp-mobile-detector.1.8.zip</code></pre><p>Also, we wanted to cleanup the other plugin we don&rsquo;t need, so we will delete the <code>Hello Dolly</code> themes by:</p>
-<pre><code>$ cd /home/core/src/wordpress/app/wp-content/plugins
-$ rm -rf hello.php</code></pre><p><img src="https://user-images.githubusercontent.com/8188/44744365-fed49980-aad2-11e8-944d-dbed1cc34f6e.png" alt="Plugin showing up on Wordpress app Viola! We have our theme and plugin i.e. our custom code deployed to the containerized WordPress application running under Panamax" loading="lazy"></p>
+<div class="highlight"><pre class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> <span class="nb">cd</span> /home/core/src/wordpress/app/wp-content/plugins
+</span></span><span class="line"><span class="cl"><span class="gp">$</span> curl -O http://downloads.wordpress.org/plugin/wp-mobile-detector.1.8.zip
+</span></span><span class="line"><span class="cl"><span class="gp">$</span> unzip wp-mobile-detector.1.8.zip
+</span></span><span class="line"><span class="cl"><span class="gp">$</span> rm wp-mobile-detector.1.8.zip
+</span></span></code></pre></div><p>Also, we wanted to cleanup the other plugin we don&rsquo;t need, so we will delete the <code>Hello Dolly</code> themes by:</p>
+<div class="highlight"><pre class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="gp">$</span> <span class="nb">cd</span> /home/core/src/wordpress/app/wp-content/plugins
+</span></span><span class="line"><span class="cl"><span class="gp">$</span> rm -rf hello.php
+</span></span></code></pre></div><p><img src="https://user-images.githubusercontent.com/8188/44744365-fed49980-aad2-11e8-944d-dbed1cc34f6e.png" alt="Plugin showing up on Wordpress app Viola! We have our theme and plugin i.e. our custom code deployed to the containerized WordPress application running under Panamax" loading="lazy"></p>
 <p><strong>Fig 7</strong>: <em>Plugin showing up on Wordpress app</em></p>
 <p>Viola! We have our theme and plugin i.e. our custom code deployed to the containerized WordPress application running under Panamax.</p>
 <h2 id="word-of-caution">Word of caution<a class="heading-anchor" href="#word-of-caution" aria-label="Link to this section" aria-describedby="word-of-caution"></a></h2>
